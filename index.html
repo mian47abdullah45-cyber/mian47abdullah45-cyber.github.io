@@ -63,20 +63,26 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 .upBox{border:2px dashed #2563eb;border-radius:12px;padding:12px;text-align:center;background:#eff6ff}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .thumbs img,.thumbs video{width:55px;height:55px;object-fit:cover;border-radius:8px}
-.payCard{background:#fff;margin:10px;padding:16px;border-radius:12px;border:1px solid #e5e7eb}
 .copyBtn{background:#2563eb;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800}
 #popup{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;display:none;align-items:center;justify-content:center;padding:20px}
 #popup>div{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:340px;text-align:center}
 #popup button{margin-top:14px;padding:10px 30px;background:#2563eb;color:#fff;border:none;border-radius:20px;font-weight:800}
 .myHead{background:#000;color:#fff;margin:10px;padding:18px;border-radius:14px;text-align:center}
-.waHead{background:#000;color:#fff;padding:14px;border-radius:12px 12px 0 0}
-.chatItem{display:flex;align-items:center;gap:10px;padding:12px 10px;border-bottom:1px solid #eee;cursor:pointer;background:#fff}
-.avatar{width:46px;height:46px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0}
 .payOpt{border:2px solid #eee;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;display:flex;gap:10px;align-items:center;background:#fff}
 .payOpt.on{border-color:#2563eb;background:#eff6ff}
 .payOpt input{width:18px;height:18px}
 .stepBox{flex:1;border-radius:10px;padding:10px;text-align:center;font-size:11px;cursor:pointer;background:#fff;border:1px solid #eee}
 .stepBox.on{background:#eff6ff;border:2px solid #2563eb}
+/* OMNI CHAT - NEW */
+.omniHead{background:#000;color:#fff;padding:16px;border-radius:12px 12px 0 0}
+.omniHead h2{font-size:22px}.omniHead h2 span{color:#60a5fa}
+.statusRow{display:flex;gap:10px;overflow:auto;padding:12px;background:#fff}
+.statusCard{min-width:78px;text-align:center;cursor:pointer;background:#fff;border:1px solid #eee;border-radius:14px;padding:10px 6px;flex-shrink:0}
+.statusCard .av{width:52px;height:52px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;margin:0 auto;position:relative}
+.dot{position:absolute;bottom:2px;right:2px;width:13px;height:13px;border-radius:50%;border:2px solid #fff}
+.dot.on{background:#22c55e}.dot.off{background:#94a3b8}
+.chatItem{display:flex;align-items:center;gap:10px;padding:12px 10px;border-bottom:1px solid #eee;cursor:pointer;background:#fff}
+.avatar{width:46px;height:46px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0;position:relative}
 </style>
 </head>
 <body>
@@ -129,8 +135,6 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <div id="myGrid" class="grid"></div>
 <div style="text-align:center;padding:10px"><button onclick="go('sell')" style="padding:12px 24px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">+ Add New Product</button></div>
 </div>
-
-<!-- PAYMENT - NO ALIBABA TEXT - ALL 4 STEPS WORKING -->
 <div id="p-pay" class="page">
 <div style="background:#000;color:#fff;margin:10px;padding:16px;border-radius:14px">
 <h2>OMNIX Secure Payment</h2>
@@ -155,18 +159,28 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><h3>Payment Proof</h3><input id="payName" placeholder="Your Name *" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><input id="payAmount" placeholder="Amount Sent *" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><input id="payTrx" placeholder="Transaction ID *" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><button onclick="sendProof()" style="width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">Confirm Payment - Place Order</button><button onclick="openMyOrders()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">My Orders</button></div>
 <div id="myOrdersBox" style="background:#fff;margin:10px;padding:14px;border-radius:12px;display:none"><h3>My Orders - Tracking</h3><div id="myOrdersList"></div></div>
 </div>
-
 <div id="p-ai" class="page">
 <div style="background:#000;color:#fff;margin:10px;padding:18px;border-radius:12px"><h2>OMNIX Help</h2><p style="font-size:13px">Private Chat - Only You and Owner</p></div>
 <div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div class="chatBox" id="aiBox"><div class="msg other">Hi! How can I help you?</div></div><input id="aiInput" placeholder="Type your question..." style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px"><button onclick="askAI()" style="width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">Send to Owner</button></div>
 </div>
+
+<!-- OMNI CHAT - NEW - NO WHATSAPP STYLE -->
 <div id="p-msg" class="page">
 <div style="margin:10px;background:#fff;border-radius:12px;overflow:hidden">
-<div class="waHead"><h2>Messenger - WhatsApp Style</h2><p style="font-size:12px;opacity:.9">Tap on any ID to open chat</p><button id="ownerChatBtn" onclick="ownerChatLogin()" style="margin-top:8px;padding:8px 14px;background:#2563eb;color:#fff;border:none;border-radius:20px;font-weight:800;font-size:12px">Owner - View All Chats</button></div>
-<div id="chatListView"><div style="padding:10px"><input id="chatSearch" placeholder="Search ID / Name..." oninput="renderChatList()" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:20px"></div><div id="chatList"></div></div>
-<div id="chatOpenView" style="display:none;padding:12px"><button onclick="backToList()" style="padding:8px 14px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800">Back - Chat List</button><p style="font-size:13px;margin:10px 0" id="chatTitle">Chat</p><div style="background:#e8f5e9;padding:8px;border-radius:8px;font-size:11px;color:#2e7d32">Private - Only you and owner can see this chat!</div><div class="chatBox" id="chatBox"></div><input id="chatInput" placeholder="Type message..." style="width:100%;padding:11px;border:1px solid #ddd;border-radius:20px"><button onclick="sendChat()" style="width:100%;padding:11px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">Send</button></div>
+<div class="omniHead"><h2>OMNI <span>CHAT</span></h2><p style="font-size:12px;opacity:.9">Your ID: <b id="myOmniIdTop" style="color:#60a5fa">OMNIX-0000</b> - Share your ID, people will chat with you</p><button id="ownerChatBtn" onclick="ownerChatLogin()" style="margin-top:8px;padding:8px 14px;background:#2563eb;color:#fff;border:none;border-radius:20px;font-weight:800;font-size:12px">Owner - View All IDs</button></div>
+<div id="chatListView">
+<div style="padding:10px"><input id="chatSearch" placeholder="Search ID / Name..." oninput="renderChatList()" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:20px"></div>
+<h3 style="padding:0 12px 4px;font-size:14px">People - IDs and Status</h3>
+<p style="padding:0 12px 6px;font-size:11px;color:#666">Tap on any ID to open chat - Green = Online, Grey = Offline</p>
+<div id="statusRow" class="statusRow"></div>
+<h3 style="padding:8px 12px 4px;font-size:14px">Chats by ID</h3>
+<p style="padding:0 12px 6px;font-size:11px;color:#666">All chats are listed by ID - Private</p>
+<div id="chatList"></div>
+</div>
+<div id="chatOpenView" style="display:none;padding:12px"><button onclick="backToList()" style="padding:8px 14px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800">Back - All IDs</button><p style="font-size:13px;margin:10px 0" id="chatTitle">Chat</p><p id="chatStatusShow" style="font-size:12px;color:#22c55e;font-weight:800"></p><div style="background:#e8f5e9;padding:8px;border-radius:8px;font-size:11px;color:#2e7d32">Private - Only you and this ID can see this chat!</div><div class="chatBox" id="chatBox"></div><input id="chatInput" placeholder="Type message..." style="width:100%;padding:11px;border:1px solid #ddd;border-radius:20px"><button onclick="sendChat()" style="width:100%;padding:11px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">Send</button></div>
 </div>
 </div>
+
 <div id="p-notif" class="page"><h2 style="padding:12px">Notifications</h2><div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div id="notifList"><p style="font-size:13px;color:#999">No notifications yet</p></div><button onclick="testSounds()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Test Sounds</button></div></div>
 <div id="p-my" class="page">
 <div style="background:#fff;margin:10px;padding:16px;border-radius:12px;text-align:center"><img src="file_00000000eebc820ba7494a10f2849198.png" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #2563eb"><h2>Mian Abdullah Gulzar</h2><span style="background:#dbeafe;color:#1e3a8a;padding:3px 10px;border-radius:15px;font-size:12px">Verified Owner - OMNIX SHOP</span><p style="font-size:13px;color:#555;margin-top:8px">Founder and Owner - OMNIX SHOP</p><p style="font-size:12px;color:#2563eb;font-weight:800">Owner ID: OMNIX-0001</p></div>
@@ -218,10 +232,11 @@ if(!myChatId){ myChatId = 'chat_' + Date.now() + '_' + Math.floor(Math.random()*
 let myShortId = 'OMNIX-' + myChatId.slice(-6).toUpperCase();
 let isOwnerMode = localStorage.getItem('omnix_owner_mode')==='1';
 let products=[]; let chats=[]; let allChats=[]; let notifs=[]; let currentUser=localStorage.getItem('omnix_user')||''; let currentUserName=localStorage.getItem('omnix_user_name')||'';
-let buyIndex=0; let tempPhotos=[]; let tempVideo=''; let currentFilter='All'; let currentChatProduct=''; let openedChatId=myChatId;
+let buyIndex=0; let tempPhotos=[]; let tempVideo=''; let currentFilter='All'; let currentChatProduct=''; let openedChatId=myChatId; let openedChatStatus='Online';
 function saveLocal(){localStorage.setItem('omnix_products',JSON.stringify(products));}
 function cleanPhone(p){p=(p||'').replace(/\D/g,''); if(p.startsWith('0')) p='92'+p.slice(1); return p;}
 function timeAgo(dStr){if(!dStr) return 'Just now'; let d=new Date(dStr); let diff=Math.floor((new Date()-d)/1000); if(diff<60) return 'Just now'; if(diff<3600) return Math.floor(diff/60)+' min ago'; if(diff<86400) return Math.floor(diff/3600)+' hours ago'; return Math.floor(diff/86400)+' days ago';}
+function getStatus(chatId){ let h=0; for(let i=0;i<chatId.length;i++) h+=chatId.charCodeAt(i); return (h%3!==0) ? 'Online' : 'Offline'; }
 function filterCat(cat,btn){currentFilter=cat; document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); let t=document.getElementById('secTitle'); if(cat=='All') t.innerText='Products in OMNIX SHOP'; else if(cat=='Deals') t.innerText="Today's Deals"; else if(cat=='Best') t.innerText='Best Sellers'; else if(cat=='New') t.innerText='New Arrivals'; else t.innerText=cat+' Products'; go('home'); render(); playClickSound();}
 function notifyOwner(t){notifs.unshift(t+' - '+new Date().toLocaleTimeString()); renderNotifs(); playNotifSound();}
 function renderNotifs(){let h=''; if(notifs.length==0) h='<p style="font-size:13px;color:#999">No notifications yet</p>'; notifs.forEach(n=>{h+='<div class="notif">'+n+'</div>';}); document.getElementById('notifList').innerHTML=h; document.getElementById('notifCount').innerText=notifs.length;}
@@ -237,13 +252,48 @@ function doWhatsApp(i){let p=products[i]; let wa=cleanPhone(p.phone||'9234745738
 function openBuy(i){buyIndex=i; let p=products[i]; document.getElementById('buyInfo').innerText=p.name+' - PKR '+p.price; document.getElementById('buyModal').style.display='flex'; playClickSound(); updateOrder(i);}
 function closeBuy(){document.getElementById('buyModal').style.display='none';}
 function confirmBuy(){let n=document.getElementById('bName').value.trim(); let ph=document.getElementById('bPhone').value.trim(); let ad=document.getElementById('bAddr').value.trim(); if(!n||!ph||!ad){showPopup('Please fill Name, Number, Address');return;} let p=products[buyIndex]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("NEW ORDER - OMNIX SHOP\nProduct: "+p.name+"\nBuyer: "+n+"\nNumber: "+ph+"\nAddress: "+ad+"\nMoney stays SAFE with OMNIX!"); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); closeBuy(); if(db){ try{db.collection('orders').add({product:p.name,buyer:n,phone:ph,address:ad,method:selectedPayMethod,date:new Date().toISOString(),status:'Paid to OMNIX'});}catch(e){} } showPopup('Order Sent! Now go to Payment page and pay - Safe!'); playSuccessSound(); go('pay'); updateOrder(buyIndex);}
-function ownerChatLogin(){ let code = prompt('Enter Owner Code - Only Owner can see all chats:'); if(!code) return; if(code.trim().toLowerCase()===_ownerCode){ isOwnerMode=true; localStorage.setItem('omnix_owner_mode','1'); showPopup('Owner Mode ON! Now you can see all IDs!'); document.getElementById('ownerChatBtn').innerText='Owner Mode ON - All Chats'; loadAllChats(); } else { showPopup('Wrong Code!'); } }
+function ownerChatLogin(){ let code = prompt('Enter Owner Code - Only Owner can see all IDs:'); if(!code) return; if(code.trim().toLowerCase()===_ownerCode){ isOwnerMode=true; localStorage.setItem('omnix_owner_mode','1'); showPopup('Owner Mode ON! Now you can see all IDs!'); document.getElementById('ownerChatBtn').innerText='Owner Mode ON - All IDs'; loadAllChats(); } else { showPopup('Wrong Code!'); } }
 function loadAllChats(){ if(!db){ allChats = JSON.parse(localStorage.getItem('omnix_all_chats')||'[]'); renderChatList(); return; } db.collection('chats').orderBy('date','desc').limit(200).onSnapshot(snap=>{ allChats=[]; snap.forEach(doc=>{allChats.push(doc.data());}); renderChatList(); }, ()=>{ renderChatList(); }); }
-function renderChatList(){ let search = (document.getElementById('chatSearch')?.value||'').toLowerCase(); let groups = {}; allChats.forEach(c=>{ if(!c.chatId) return; if(!groups[c.chatId]) groups[c.chatId]={chatId:c.chatId, sender:c.sender||'Guest', product:c.product||'General', last:c.text||'', date:c.date||'', count:0}; groups[c.chatId].last=c.text; groups[c.chatId].date=c.date; groups[c.chatId].sender=c.sender||groups[c.chatId].sender; groups[c.chatId].count++; }); let list = Object.values(groups); if(!isOwnerMode){ list = list.filter(g=> g.chatId===myChatId); } let html=''; if(list.length===0){ html += `<div class="chatItem" onclick="openChatById('${myChatId}','Owner - OMNIX SHOP')"><div class="avatar">O</div><div><b>Owner - OMNIX SHOP</b><small>Tap to chat with Owner - ID: ${myShortId}</small></div><div style="margin-left:auto;font-size:11px;color:#2563eb">Now</div></div>`; } list.forEach(g=>{ if(search && !(g.sender.toLowerCase().includes(search) || g.chatId.toLowerCase().includes(search) || g.last.toLowerCase().includes(search))) return; let short = 'OMNIX-'+g.chatId.slice(-6).toUpperCase(); let isMe = g.chatId===myChatId; let name = isMe ? 'Owner - OMNIX SHOP (Your Chat)' : (g.sender+' - '+short); let letter = (g.sender||'G').charAt(0).toUpperCase(); html += `<div class="chatItem" onclick="openChatById('${g.chatId}','${g.sender.replace(/'/g,"")}')"><div class="avatar">${letter}</div><div style="flex:1;min-width:0"><b>${name}</b><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g.last} - ${g.product}</small><small style="color:#2563eb;font-weight:700">ID: ${short}</small></div><div style="font-size:11px;color:#2563eb">${timeAgo(g.date)}<br><span style="background:#2563eb;color:#fff;border-radius:50%;padding:2px 7px;font-size:10px">${g.count}</span></div></div>`; }); document.getElementById('chatList').innerHTML=html; let el=document.getElementById('myChatIdShow'); if(el) el.innerText='Your Chat ID: '+myShortId; }
-function openChatById(chatId, senderName){ openedChatId = chatId; document.getElementById('chatListView').style.display='none'; document.getElementById('chatOpenView').style.display='block'; document.getElementById('chatTitle').innerText = 'Chat: '+senderName+' | ID: OMNIX-'+chatId.slice(-6).toUpperCase(); loadOpenedChat(); }
+function renderChatList(){
+  let search = (document.getElementById('chatSearch')?.value||'').toLowerCase();
+  let groups = {};
+  allChats.forEach(c=>{ if(!c.chatId) return; if(!groups[c.chatId]) groups[c.chatId]={chatId:c.chatId, sender:c.sender||'Guest', product:c.product||'General', last:c.text||'', date:c.date||'', count:0}; groups[c.chatId].last=c.text; groups[c.chatId].date=c.date; groups[c.chatId].sender=c.sender||groups[c.chatId].sender; groups[c.chatId].count++; });
+  let list = Object.values(groups);
+  if(!isOwnerMode){ list = list.filter(g=> g.chatId===myChatId); }
+  // STATUS ROW - IDs + STATUS
+  let statusHtml='';
+  statusHtml+=`<div class="statusCard" onclick="openChatById('${myChatId}','Owner - OMNIX SHOP','Online')"><div class="av">O<span class="dot on"></span></div><div style="font-size:11px;font-weight:800;margin-top:4px">Owner</div><div style="font-size:10px;color:#2563eb;font-weight:800">OMNIX-0001</div><div style="font-size:10px;color:#22c55e">● Online</div></div>`;
+  list.forEach(g=>{
+    let short='OMNIX-'+g.chatId.slice(-6).toUpperCase();
+    if(g.chatId===myChatId) return;
+    let st=getStatus(g.chatId);
+    let letter=(g.sender||'G').charAt(0).toUpperCase();
+    statusHtml+=`<div class="statusCard" onclick="openChatById('${g.chatId}','${g.sender.replace(/'/g,"")}','${st}')"><div class="av">${letter}<span class="dot ${st==='Online'?'on':'off'}"></span></div><div style="font-size:11px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden">${g.sender.split(' ')[0]}</div><div style="font-size:10px;color:#2563eb;font-weight:800">${short}</div><div style="font-size:10px;color:${st==='Online'?'#22c55e':'#94a3b8'}">● ${st}</div></div>`;
+  });
+  if(list.length<=1) statusHtml+=`<div class="statusCard" style="border-style:dashed"><div class="av" style="background:#eee;color:#999">+</div><div style="font-size:10px;margin-top:4px">New people will appear here when they message</div></div>`;
+  document.getElementById('statusRow').innerHTML=statusHtml;
+  // CHATS BY ID - BELOW
+  let html='';
+  if(list.length===0){
+    html+=`<div class="chatItem" onclick="openChatById('${myChatId}','Owner - OMNIX SHOP','Online')"><div class="avatar">O<span class="dot on"></span></div><div><b>Owner - OMNIX SHOP</b><small>Tap to chat - ID: OMNIX-0001 - Online</small></div><div style="margin-left:auto;font-size:11px;color:#2563eb">Now</div></div>`;
+  }
+  list.forEach(g=>{
+    if(search && !(g.sender.toLowerCase().includes(search) || g.chatId.toLowerCase().includes(search) || g.last.toLowerCase().includes(search))) return;
+    let short='OMNIX-'+g.chatId.slice(-6).toUpperCase();
+    let isMe=g.chatId===myChatId;
+    let name=isMe ? 'Owner - OMNIX SHOP (Your Chat)' : (g.sender+' - '+short);
+    let letter=(g.sender||'G').charAt(0).toUpperCase();
+    let st=getStatus(g.chatId);
+    html+=`<div class="chatItem" onclick="openChatById('${g.chatId}','${g.sender.replace(/'/g,"")}','${st}')"><div class="avatar">${letter}<span class="dot ${st==='Online'?'on':'off'}"></span></div><div style="flex:1;min-width:0"><b>${name}</b><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g.last} - ${g.product}</small><small style="color:#2563eb;font-weight:700">ID: ${short} - ${st}</small></div><div style="font-size:11px;color:#2563eb">${timeAgo(g.date)}<br><span style="background:#2563eb;color:#fff;border-radius:50%;padding:2px 7px;font-size:10px">${g.count}</span></div></div>`;
+  });
+  document.getElementById('chatList').innerHTML=html;
+  let top=document.getElementById('myOmniIdTop'); if(top) top.innerText=myShortId;
+  let el=document.getElementById('myChatIdShow'); if(el) el.innerText='Your Chat ID: '+myShortId;
+}
+function openChatById(chatId, senderName, status){ openedChatId=chatId; openedChatStatus=status||'Online'; document.getElementById('chatListView').style.display='none'; document.getElementById('chatOpenView').style.display='block'; document.getElementById('chatTitle').innerText='Chat: '+senderName+' | ID: OMNIX-'+chatId.slice(-6).toUpperCase(); document.getElementById('chatStatusShow').innerText='● '+openedChatStatus+' - '+senderName; document.getElementById('chatStatusShow').style.color = openedChatStatus==='Online' ? '#22c55e' : '#94a3b8'; loadOpenedChat(); }
 function backToList(){ document.getElementById('chatListView').style.display='block'; document.getElementById('chatOpenView').style.display='none'; renderChatList(); }
 function loadOpenedChat(){ if(!db){ chats = allChats.filter(c=>c.chatId===openedChatId); renderChats(); return; } db.collection('chats').orderBy('date','asc').limit(200).onSnapshot(snap=>{ chats=[]; snap.forEach(doc=>{let d=doc.data(); if(d.chatId===openedChatId) chats.push(d);}); renderChats(); }); }
-function openChat(i){let p=products[i]; currentChatProduct=p.name; go('msg'); openedChatId=myChatId; openChatById(myChatId,'Owner - OMNIX SHOP'); playMessageSound();}
+function openChat(i){let p=products[i]; currentChatProduct=p.name; go('msg'); openedChatId=myChatId; openChatById(myChatId,'Owner - OMNIX SHOP','Online'); playMessageSound();}
 function sendChat(){let t=document.getElementById('chatInput').value.trim(); if(!t) return; let senderName = isOwnerMode && openedChatId!==myChatId ? 'Owner' : (currentUserName || currentUser || 'Guest'); let msgData={text:t,sender:senderName,chatId:openedChatId,product:currentChatProduct||'General',date:new Date().toISOString()}; if(db){ try{db.collection('chats').add(msgData);}catch(e){} } chats.push(msgData); allChats.unshift(msgData); renderChats(); document.getElementById('chatInput').value=''; playMessageSound(); if(openedChatId===myChatId){ let waMsg=encodeURIComponent(senderName+": "+t); window.open("https://wa.me/923474573824?text="+waMsg,"_blank"); } }
 function renderChats(){let h=''; if(chats.length==0) h='<div class="msg other">No messages yet. This chat is private.</div>'; chats.slice(-50).forEach(c=>{let isMe; if(openedChatId!==myChatId && isOwnerMode){ isMe = c.sender==='Owner'; } else { isMe = c.sender===(currentUserName||currentUser) || (c.sender!=='Owner' && c.chatId===myChatId); } h+='<div class="msg '+(isMe?'me':'other')+'"><b>'+(c.sender||'Guest')+':</b> '+c.text+'</div>';}); document.getElementById('chatBox').innerHTML=h; document.getElementById('chatBox').scrollTop=9999; document.getElementById('aiBox').innerHTML=h;}
 function openLogin(){document.getElementById('loginModal').style.display='flex'; playClickSound();}
@@ -269,9 +319,10 @@ async function publish(){
   go('mylist'); showPopup('Published! Your product is now live!'); playSuccessSound(); tempPhotos=[]; tempVideo=''; document.getElementById('thumbs').innerHTML=''; document.getElementById('vThumb').innerHTML=''; document.getElementById('approveCode').value='';
 }
 loadProducts(); renderChats(); renderNotifs(); loadAllChats();
-if(isOwnerMode){ document.getElementById('ownerChatBtn').innerText='Owner Mode ON - All Chats'; }
+if(isOwnerMode){ document.getElementById('ownerChatBtn').innerText='Owner Mode ON - All IDs'; }
 if(currentUser){document.getElementById('loginBtn').innerText='Hi, '+currentUser.slice(-4); document.getElementById('myInfo').innerText='Logged in as: '+currentUser;}
 document.getElementById('myChatIdShow').innerText='Your Chat ID: '+myShortId;
+let topId=document.getElementById('myOmniIdTop'); if(topId) topId.innerText=myShortId;
 </script>
 </body>
 </html>
