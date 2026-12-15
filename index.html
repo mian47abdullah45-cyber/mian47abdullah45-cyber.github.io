@@ -4,12 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OMNIX SHOP</title>
+<title>OMNIX SHOP - HD</title>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f2f5ff;padding-bottom:68px}
+body{background:#f0f2f5;padding-bottom:68px}
 header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-index:99}
 .topbar{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}
 .logo{font-size:26px;font-weight:900}.logo span{color:#2563eb}
@@ -30,9 +30,10 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 .heroR img{width:100%;height:100%;object-fit:cover}
 .sec{padding:12px 12px 0;font-size:18px;font-weight:900}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #eef2ff;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer}
-.card img.main{width:100%;height:170px;object-fit:cover;display:block}
-.card .cardBody{padding:10px}
+/* HD CARD */
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eef2ff;box-shadow:0 4px 16px rgba(0,0,0,.08);cursor:pointer}
+.card img.main{width:100%;height:180px;object-fit:cover;display:block;image-rendering:auto}
+.card .cardBody{padding:11px}
 .title{font-size:13px;height:36px;overflow:hidden;margin:4px 0;font-weight:700;line-height:1.3}
 .stars{font-size:11px;color:#f59e0b}
 .price{font-size:17px;font-weight:900;color:#2563eb}
@@ -50,9 +51,9 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 .modal>div{background:#fff;width:100%;max-width:420px;border-radius:16px;padding:18px;max-height:92vh;overflow:auto}
 .modal input,.modal textarea,.modal select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
 .modal button{width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px}
-.chatBox{height:300px;overflow:auto;background:#ece5dd;border-radius:10px;padding:10px;margin:8px 0}
-.msg{padding:8px 10px;border-radius:12px;margin:5px 0;max-width:85%;font-size:13px}
-.me{background:#dbeafe;margin-left:auto}.other{background:#fff;border:1px solid #eee}
+.chatBox{height:320px;overflow:auto;background:#fff;border-radius:10px;padding:10px;margin:8px 0}
+.msg{padding:9px 12px;border-radius:18px;margin:5px 0;max-width:80%;font-size:13px;line-height:1.4}
+.me{background:#0084ff;color:#fff;margin-left:auto;border-bottom-right-radius:4px}.other{background:#f0f0f0;color:#000;border-bottom-left-radius:4px}
 .notif{background:#dbeafe;border:1px solid #2563eb;padding:10px;border-radius:8px;margin:8px 0;font-size:12px}
 .sellform{background:#fff;margin:10px;padding:16px;border-radius:16px;border:2px solid #2563eb}
 .sellform input,.sellform textarea,.sellform select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
@@ -70,15 +71,19 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 .payOpt input{width:18px;height:18px}
 .stepBox{flex:1;border-radius:10px;padding:10px;text-align:center;font-size:11px;cursor:pointer;background:#fff;border:1px solid #eee}
 .stepBox.on{background:#eff6ff;border:2px solid #2563eb}
-.omniHead{background:#000;color:#fff;padding:16px;border-radius:12px 12px 0 0}
-.omniHead h2{font-size:22px}.omniHead h2 span{color:#60a5fa}
-.statusRow{display:flex;gap:10px;overflow:auto;padding:12px;background:#fff}
-.statusCard{min-width:78px;text-align:center;cursor:pointer;background:#fff;border:1px solid #eee;border-radius:14px;padding:10px 6px;flex-shrink:0}
-.statusCard .av{width:52px;height:52px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;margin:0 auto;position:relative}
-.dot{position:absolute;bottom:2px;right:2px;width:13px;height:13px;border-radius:50%;border:2px solid #fff}
-.dot.on{background:#22c55e}.dot.off{background:#94a3b8}
-.chatItem{display:flex;align-items:center;gap:10px;padding:12px 10px;border-bottom:1px solid #eee;cursor:pointer;background:#fff}
-.avatar{width:46px;height:46px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0;position:relative}
+/* FACEBOOK MESSENGER STYLE */
+.fbHead{background:#fff;padding:14px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.fbHead h2{font-size:24px;font-weight:900}.fbHead h2 span{color:#0084ff}
+.fbSearch{background:#f0f2f5;border-radius:20px;padding:10px 14px;margin:10px;display:flex;gap:8px}
+.fbSearch input{flex:1;border:none;outline:none;background:transparent;font-size:14px}
+.storyRow{display:flex;gap:12px;overflow:auto;padding:10px;background:#fff}
+.storyCard{min-width:70px;text-align:center;cursor:pointer;flex-shrink:0}
+.storyAv{width:56px;height:56px;border-radius:50%;background:linear-gradient(45deg,#0084ff,#00c6ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto;position:relative;border:3px solid #0084ff}
+.dot{position:absolute;bottom:1px;right:1px;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+.dot.on{background:#31a24c}.dot.off{background:#bcc0c4}
+.fbChatItem{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.fbAvatar{width:52px;height:52px;border-radius:50%;background:#0084ff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;flex-shrink:0;position:relative}
+.fbChatHead{background:#fff;padding:12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee}
 .profileDP{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #2563eb}
 .visitCard{background:#eff6ff;border:1px solid #dbeafe;border-radius:12px;padding:12px;margin:8px 0}
 .tierBox{background:#f8faff;border:1px solid #dbeafe;border-radius:10px;padding:10px;margin-top:10px}
@@ -94,7 +99,7 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <body>
 <div id="popup"><div><h3>OMNIX SHOP</h3><p id="popupMsg"></p><button onclick="closePopup()">OK</button></div></div>
 <header>
-<div class="topbar"><span>OMNIX SHOP</span><span onclick="go('notif')">🔔 <span id="notifCount">0</span> | <span onclick="openLogin()" id="loginBtn">Sign In</span></span></div>
+<div class="topbar"><span>OMNIX SHOP - HD</span><span onclick="go('notif')">🔔 <span id="notifCount">0</span> | <span onclick="openLogin()" id="loginBtn">Sign In</span></span></div>
 <div class="hrow"><div class="logo">OMNIX<span> SHOP</span></div><div class="search"><input id="q" placeholder="Search in OMNIX SHOP" oninput="render()"><button>Search</button></div></div>
 </header>
 <div id="homeOnly">
@@ -112,13 +117,13 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 </div>
 </div>
 <div id="p-home" class="page on">
-<div class="hero"><div class="heroL"><h1>Real Products<br><span>OMNIX SHOP</span></h1><p style="font-size:13px;color:#cbd5e1;margin-top:8px">Owner: Mian Abdullah Gulzar</p><a href="#grid">Start Shopping</a></div><div class="heroR"><img src="file_00000000eebc820ba7494a10f2849198.png"></div></div>
-<div class="sec">Real Categories - Real Products</div>
+<div class="hero"><div class="heroL"><h1>Real Products<br><span>OMNIX SHOP</span></h1><p style="font-size:13px;color:#cbd5e1;margin-top:8px">Owner: Mian Abdullah Gulzar - HD Quality</p><a href="#grid">Start Shopping</a></div><div class="heroR"><img src="file_00000000eebc820ba7494a10f2849198.png"></div></div>
+<div class="sec">Real Categories - HD Products</div>
 <div style="display:flex;gap:10px;overflow:auto;padding:10px">
-<div onclick="filterCat('Electronics',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">ELECTRONICS</b></div>
-<div onclick="filterCat('Watches',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">WATCHES</b></div>
-<div onclick="filterCat('Fashion',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">FASHION</b></div>
-<div onclick="filterCat('Beauty',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">BEAUTY</b></div>
+<div onclick="filterCat('Electronics',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800&q=90" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">ELECTRONICS</b></div>
+<div onclick="filterCat('Watches',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=90" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">WATCHES</b></div>
+<div onclick="filterCat('Fashion',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=90" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">FASHION</b></div>
+<div onclick="filterCat('Beauty',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=90" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">BEAUTY</b></div>
 </div>
 <div class="sec" id="secTitle">Products in OMNIX SHOP - Tap Product for Full Details</div>
 <div id="grid" class="grid"><p style="padding:20px">Loading products...</p></div>
@@ -126,7 +131,7 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <div id="p-detail" class="page">
 <div style="padding:10px;display:flex;gap:8px"><button onclick="go('home')" style="padding:8px 16px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800">← Back</button><button onclick="copyProduct(detailIndex)" style="padding:8px 16px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:20px;font-weight:800">📋 Copy Product</button><button onclick="copyLinkOnly()" style="padding:8px 16px;background:#2563eb;color:#fff;border:none;border-radius:20px;font-weight:800">🔗 Copy Link</button></div>
 <div style="background:#fff;margin:0 10px 10px;border-radius:16px;overflow:hidden">
-<img id="detailMain" src="" style="width:100%;height:320px;object-fit:cover;display:block">
+<img id="detailMain" src="" style="width:100%;height:340px;object-fit:cover;display:block">
 <div id="detailGal" class="galBig" style="padding:10px"></div>
 <div id="detailVideoBox" style="padding:0 10px 10px"></div>
 </div>
@@ -153,7 +158,7 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <div style="background:#fff;margin:10px;padding:14px;border-radius:14px">
 <button onclick="copyProduct(detailIndex)" style="width:100%;padding:12px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:22px;font-weight:800;margin-bottom:8px">📋 Copy Product Link - Share Karo</button>
 <button onclick="openBuy(detailIndex)" style="width:100%;padding:13px;background:#000;color:#fff;border:none;border-radius:22px;font-weight:800">Buy Now</button>
-<div style="display:flex;gap:8px;margin-top:8px"><button onclick="doWhatsApp(detailIndex)" style="flex:1;padding:12px;background:#fff;color:#2563eb;border:1px solid #2563eb;border-radius:22px;font-weight:800">WhatsApp</button><button onclick="openChat(detailIndex)" style="flex:1;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Chat</button></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button onclick="doWhatsApp(detailIndex)" style="flex:1;padding:12px;background:#fff;color:#2563eb;border:1px solid #2563eb;border-radius:22px;font-weight:800">WhatsApp</button><button onclick="openChat(detailIndex)" style="flex:1;padding:12px;background:#0084ff;color:#fff;border:none;border-radius:22px;font-weight:800">Messenger</button></div>
 <button onclick="go('pay');updateOrderWithQty(detailIndex,selectedQty)" style="width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:8px">Pay - All Banks / Cash</button>
 </div>
 </div>
@@ -177,7 +182,7 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <select id="pCat"><option>Fashion</option><option>Electronics</option><option>Watches</option><option>Beauty</option><option>Home</option><option>Sports</option><option>Bags</option></select>
 <textarea id="pDesc" placeholder="Description"></textarea>
 <p style="font-size:12px;background:#eff6ff;padding:8px;border-radius:8px">📦 Shipping Cost: Contact Supplier - Buyer will contact supplier for shipping cost.</p>
-<div class="upBox" onclick="document.getElementById('pFiles').click()"><div style="font-size:28px">📷</div><b>Tap - Add Photos (1-4)</b><div id="thumbs" class="thumbs"></div><input type="file" id="pFiles" accept="image/*" multiple style="display:none"></div>
+<div class="upBox" onclick="document.getElementById('pFiles').click()"><div style="font-size:28px">📷</div><b>Tap - Add Photos (1-4) - HD</b><div id="thumbs" class="thumbs"></div><input type="file" id="pFiles" accept="image/*" multiple style="display:none"></div>
 <div class="upBox" style="margin-top:10px" onclick="document.getElementById('pVideo').click()"><div style="font-size:28px">🎬</div><b>Tap - Add Short Video (Under 5MB)</b><div id="vThumb" class="thumbs"></div><input type="file" id="pVideo" accept="video/*" style="display:none"></div>
 <p id="videoInfo" style="font-size:11px;color:#2563eb"></p>
 <button id="pubBtn" onclick="publish()">Publish Product</button>
@@ -218,22 +223,30 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <div style="background:#000;color:#fff;margin:10px;padding:18px;border-radius:12px"><h2>OMNIX Help</h2><p style="font-size:13px">Private Chat - Only You and Owner</p></div>
 <div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div class="chatBox" id="aiBox"><div class="msg other">Hi! How can I help you?</div></div><input id="aiInput" placeholder="Type your question..." style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px"><button onclick="askAI()" style="width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">Send to Owner</button></div>
 </div>
+
+<!-- FACEBOOK MESSENGER - NEW -->
 <div id="p-msg" class="page">
-<div style="margin:10px;background:#fff;border-radius:12px;overflow:hidden">
-<div class="omniHead"><h2>OMNI <span>CHAT</span></h2><p style="font-size:12px;opacity:.9">Your ID: <b id="myOmniIdTop" style="color:#60a5fa">OMNIX-0000</b> - Private like WhatsApp - No one can see your chat!</p><button id="ownerChatBtn" onclick="ownerChatLogin()" style="margin-top:8px;padding:8px 14px;background:#2563eb;color:#fff;border:none;border-radius:20px;font-weight:800;font-size:12px">Owner - View All IDs</button><p style="font-size:11px;margin-top:6px;color:#93c5fd">🔒 PRIVATE: Each person sees ONLY their own chat. Tap ID to open chat.</p></div>
+<div style="margin:10px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)">
+<div class="fbHead"><h2>Messenger <span style="font-size:13px;color:#666">- OMNIX</span></h2><button id="ownerChatBtn" onclick="ownerChatLogin()" style="padding:7px 14px;background:#0084ff;color:#fff;border:none;border-radius:20px;font-weight:800;font-size:12px">Owner - View All IDs</button></div>
+<div style="padding:0 12px 6px;background:#fff;font-size:12px">Your ID: <b id="myOmniIdTop" style="color:#0084ff">OMNIX-0000</b> - 🔒 Private - Facebook Messenger Style</div>
 <div id="chatListView">
-<div style="padding:10px"><input id="chatSearch" placeholder="Search ID / Name..." oninput="renderChatList()" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:20px"></div>
-<h3 style="padding:0 12px 4px;font-size:14px">People - IDs and Status</h3>
-<p style="padding:0 12px 6px;font-size:11px;color:#666">Tap on any ID to open chat - Green = Online, Grey = Offline</p>
-<div id="statusRow" class="statusRow"></div>
-<h3 style="padding:8px 12px 4px;font-size:14px">Chats by ID - WhatsApp Style Private</h3>
-<p style="padding:0 12px 6px;font-size:11px;color:#666">You see ONLY your chats. Others cannot see yours.</p>
+<div class="fbSearch">🔍 <input id="chatSearch" placeholder="Search Messenger - ID / Name..." oninput="renderChatList()"></div>
+<h3 style="padding:0 12px;font-size:14px">Active Now - IDs & Status</h3>
+<div id="statusRow" class="storyRow"></div>
+<h3 style="padding:8px 12px 4px;font-size:14px">Chats - All IDs - Owner Can See All</h3>
+<p style="padding:0 12px 6px;font-size:11px;color:#666">Normal user sees ONLY own chat. Owner sees ALL IDs.</p>
 <div id="chatList"></div>
+<div style="background:#f0f2f5;margin:10px;padding:10px;border-radius:10px;font-size:12px"><b>Owner Dashboard - All User IDs:</b><div id="allIdsList" style="margin-top:6px">Login as Owner to see all IDs</div><button onclick="ownerChatLogin()" style="margin-top:6px;padding:7px 14px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800;font-size:12px">Owner Login - View All IDs</button></div>
 </div>
-<div id="chatOpenView" style="display:none;padding:12px"><button onclick="backToList()" style="padding:8px 14px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800">Back - All IDs</button><p style="font-size:13px;margin:10px 0" id="chatTitle">Chat</p><p id="chatStatusShow" style="font-size:12px;color:#22c55e;font-weight:800"></p><div style="background:#e8f5e9;padding:8px;border-radius:8px;font-size:11px;color:#2e7d32">🔒 PRIVATE - Only you and this ID can see this chat! WhatsApp Style.</div><div class="chatBox" id="chatBox"></div><input id="chatInput" placeholder="Type message..." style="width:100%;padding:11px;border:1px solid #ddd;border-radius:20px"><button onclick="sendChat()" style="width:100%;padding:11px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">Send</button></div>
+<div id="chatOpenView" style="display:none">
+<div class="fbChatHead"><button onclick="backToList()" style="padding:7px 12px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800">← Back</button><div id="chatAvatarHead" class="fbAvatar" style="width:40px;height:40px;font-size:16px">O</div><div><b id="chatTitle" style="font-size:14px">Chat</b><br><span id="chatStatusShow" style="font-size:12px;color:#31a24c;font-weight:700">● Active Now</span></div><button onclick="copyProduct(detailIndex)" style="margin-left:auto;padding:7px 12px;background:#fff;color:#0084ff;border:1px solid #0084ff;border-radius:20px;font-weight:800;font-size:12px">📋 Copy</button></div>
+<div class="chatBox" id="chatBox"></div>
+<div style="padding:10px;display:flex;gap:8px"><input id="chatInput" placeholder="Aa - Type message..." style="flex:1;padding:11px;border:none;background:#f0f2f5;border-radius:20px;outline:none"><button onclick="sendChat()" style="padding:11px 18px;background:#0084ff;color:#fff;border:none;border-radius:50%;font-weight:800">➤</button></div>
 </div>
 </div>
-<div id="p-notif" class="page"><h2 style="padding:12px">Notifications</h2><div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div id="notifList"><p style="font-size:13px;color:#999">No notifications yet</p></div><button onclick="testSounds()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Test New Calm Sound</button></div></div>
+</div>
+
+<div id="p-notif" class="page"><h2 style="padding:12px">Notifications</h2><div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div id="notifList"><p style="font-size:13px;color:#999">No notifications yet</p></div><button onclick="testSounds()" style="padding:10px 20px;background:#0084ff;color:#fff;border:none;border-radius:22px;font-weight:800">Test English Ringtone Sound</button></div></div>
 <div id="p-my" class="page">
 <div style="background:#fff;margin:10px;padding:16px;border-radius:12px;text-align:center">
 <img id="myDP" src="file_00000000eebc820ba7494a10f2849198.png" class="profileDP">
@@ -288,6 +301,18 @@ let banksByCountry = {
 };
 let selectedPayMethod='JazzCash'; let myOrders=JSON.parse(localStorage.getItem('omnix_orders')||'[]');
 let selectedQty=1; let selectedUnitPrice=0; let detailIndex=0;
+// FIX - EACH USER GETS UNIQUE ID - NO MORE 1 USER BUG
+let myChatId = localStorage.getItem('omnix_chatid_v2');
+if(!myChatId){
+  myChatId = 'user_' + Date.now() + '_' + Math.floor(Math.random()*900000+100000) + '_' + Math.floor(Math.random()*9000+1000);
+  localStorage.setItem('omnix_chatid_v2', myChatId);
+  localStorage.setItem('omnix_chatid', myChatId);
+} else {
+  localStorage.setItem('omnix_chatid', myChatId);
+}
+let myShortId = 'OMNIX-' + myChatId.replace(/\D/g,'').slice(-6);
+if(myShortId.length<8) myShortId='OMNIX-'+Math.floor(Math.random()*900000+100000);
+let isOwnerMode = localStorage.getItem('omnix_owner_mode')==='1';
 function getTiers(p){
   let p1=parseInt(p.price1||p.price||0)||0;
   let p10=parseInt(p.price10||0)||0;
@@ -309,7 +334,7 @@ function getDiscount(p,price){
   if(!p1||!price||price>=p1) return 0;
   return Math.round((1-price/p1)*100);
 }
-// COPY PRODUCT - NEW
+// COPY PRODUCT
 function copyProduct(i){
   let p=products[i];
   if(!p){ showPopup('Select a product first!'); return; }
@@ -328,7 +353,7 @@ function openDetail(i){
   detailIndex=i; let p=products[i];
   let tiers=getTiers(p);
   let imgs=p.imgs||[];
-  let first=imgs[0]||'https://via.placeholder.com/600?text=OMNIX';
+  let first=imgs[0]||'https://via.placeholder.com/800?text=OMNIX+HD';
   document.getElementById('detailMain').src=first;
   let galHtml='';
   imgs.forEach((im,gi)=>{
@@ -336,7 +361,7 @@ function openDetail(i){
   });
   document.getElementById('detailGal').innerHTML=galHtml;
   let vBox=document.getElementById('detailVideoBox');
-  if(p.video){ vBox.innerHTML=`<video src="${p.video}" controls playsinline style="width:100%;height:220px;border-radius:12px;background:#000"></video>`; } else { vBox.innerHTML=''; }
+  if(p.video){ vBox.innerHTML=`<video src="${p.video}" controls playsinline style="width:100%;height:240px;border-radius:12px;background:#000"></video>`; } else { vBox.innerHTML=''; }
   document.getElementById('detailName').innerText=p.name;
   let rating=(4.5 + (i%5)*0.1).toFixed(1);
   document.getElementById('detailStars').innerText=`★★★★★ ${rating} (${(p.sold||0)+12} Reviews) - ${p.sold||0} Sold`;
@@ -347,7 +372,7 @@ function openDetail(i){
     tierHtml+=`<div class="tierRow"><span>${t.qty} Pieces</span><span><b style="color:#2563eb">PKR ${t.price} / piece</b> ${disc>0?`<span style="background:#000;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px">-${disc}% OFF</span>`:''}</span></div>`;
   });
   document.getElementById('detailTier').innerHTML=tierHtml;
-  document.getElementById('detailDesc').innerText=p.desc||p.name+' - High Quality Real Product from OMNIX SHOP. Best price with bulk discount.';
+  document.getElementById('detailDesc').innerText=p.desc||p.name+' - High Quality Real HD Product from OMNIX SHOP. Best price with bulk discount.';
   document.getElementById('detailMeta').innerHTML=`Category: <b>${p.cat}</b> | Min. Order: <b>${p.moq||'1'} Piece</b> | Country: <b>${getFlag(p.country)}</b> | Posted: ${timeAgo(p.date)}`;
   document.getElementById('detailSupplier').innerHTML=`Supplier: <b>${p.seller}</b><br>Country: <b>${getFlag(p.country)}</b><br>Verified Supplier - OMNIX SHOP`;
   selectedQty=1; selectedUnitPrice=tiers[0].price;
@@ -399,7 +424,7 @@ function trackVisit(){
     visits[today]=(visits[today]||0)+1;
     localStorage.setItem('omnix_visits',JSON.stringify(visits));
     localStorage.setItem('omnix_last_visit',today);
-    if(db){ try{db.collection('visits').add({date:today,time:new Date().toISOString(),page:'home'});}catch(e){} }
+    if(db){ try{db.collection('visits').add({date:today,time:new Date().toISOString(),page:'home',userId:myChatId,shortId:myShortId});}catch(e){} }
   }
   showVisitStats();
 }
@@ -429,7 +454,7 @@ function showVisitStats(){
   let vd=document.getElementById('visitDays'); if(vd) vd.innerHTML=daysHtml;
   let box=document.getElementById('visitorBox');
   if(box){
-    let isOwner = localStorage.getItem('omnix_owner_mode')==='1' || (localStorage.getItem('omnix_user')||'').includes('Google');
+    let isOwner = localStorage.getItem('omnix_owner_mode')==='1';
     if(isOwner) box.style.display='block'; else box.style.display='none';
   }
 }
@@ -467,7 +492,7 @@ function openMyOrders(){ document.getElementById('myOrdersBox').style.display='b
 function confirmReceived(idx){ myOrders[idx].status='Delivered - Money Released to Seller'; localStorage.setItem('omnix_orders',JSON.stringify(myOrders)); openMyOrders(); showPopup('Thank you! Money is now released to seller!'); }
 function showPopup(msg){ document.getElementById('popupMsg').innerText=msg; document.getElementById('popup').style.display='flex'; }
 function closePopup(){ document.getElementById('popup').style.display='none'; }
-function copyText(t){ if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ showPopup('Copied: '+t); }); else showPopup(t); }
+function copyText(t){ if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ showPopup('Copied: '+t); playSuccessSound(); }); else showPopup(t); }
 function sendProof(){ let n=document.getElementById('payName').value.trim(); let amt=document.getElementById('payAmount').value.trim(); let trx=document.getElementById('payTrx').value.trim(); if(!n||!amt||!trx){showPopup('Please fill Name, Amount, Transaction ID');return;} let prod=document.getElementById('orderSummary').innerText; let newOrder={product:prod,buyer:n,amount:amt,trx:trx,method:selectedPayMethod,qty:selectedQty,status:'Paid to OMNIX - Seller Will Ship',date:new Date().toISOString()}; myOrders.unshift(newOrder); localStorage.setItem('omnix_orders',JSON.stringify(myOrders)); let msg=encodeURIComponent("NEW ORDER - OMNIX SHOP\nProduct: "+prod+"\nBuyer: "+n+"\nQty: "+selectedQty+"\nAmount: PKR "+amt+"\nMethod: "+selectedPayMethod+"\nTransaction ID: "+trx+"\nStatus: Paid to OMNIX - Safe!"); window.open("https://wa.me/923474573824?text="+msg,"_blank"); if(db){ try{db.collection('orders').add(newOrder);}catch(e){} } showPopup('Order Confirmed! Money is SAFE with OMNIX! Seller will ship now!'); openMyOrders(); }
 function saveProfile(){
   let n=document.getElementById('editName').value.trim();
@@ -485,34 +510,46 @@ function loadProfile(){
   if(dp) document.getElementById('myDP').src=dp;
   showVisitStats();
 }
-function playTone(f,s,d,vol){
+// ENGLISH RINGTONE - SOFT DING-DONG - IPHONE STYLE
+function playTone(f,s,d,vol,type){
   try{
     let ctx=new (window.AudioContext||window.webkitAudioContext)();
     let o=ctx.createOscillator(); let g=ctx.createGain();
     o.connect(g); g.connect(ctx.destination);
-    o.frequency.value=f; o.type='sine';
-    let v=vol||0.10;
+    o.frequency.value=f; o.type=type||'sine';
+    let v=vol||0.12;
     g.gain.setValueAtTime(0,ctx.currentTime+s);
-    g.gain.linearRampToValueAtTime(v,ctx.currentTime+s+0.08);
+    g.gain.linearRampToValueAtTime(v,ctx.currentTime+s+0.02);
     g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+s+d);
     o.start(ctx.currentTime+s); o.stop(ctx.currentTime+s+d);
   }catch(e){}
 }
-function playMessageSound(){ playTone(659.25,0,0.35,0.08); playTone(783.99,0.12,0.45,0.08); }
-function playNotifSound(){ playTone(523.25,0,0.4,0.07); playTone(659.25,0.15,0.4,0.07); playTone(783.99,0.30,0.55,0.07); }
-function playSuccessSound(){ playTone(523.25,0,0.35,0.08); playTone(659.25,0.14,0.35,0.08); playTone(783.99,0.28,0.55,0.08); playTone(1046.5,0.42,0.60,0.06); }
-function playClickSound(){ playTone(740,0,0.15,0.05); }
-function testSounds(){ playMessageSound(); setTimeout(()=>{playNotifSound();},700); setTimeout(()=>{playSuccessSound(); showPopup('New Calm Sound - Soft and Pleasant!');},1600); }
-let myChatId = localStorage.getItem('omnix_chatid');
-if(!myChatId){ myChatId = 'chat_' + Date.now() + '_' + Math.floor(Math.random()*1000000); localStorage.setItem('omnix_chatid', myChatId); }
-let myShortId = 'OMNIX-' + myChatId.slice(-6).toUpperCase();
-let isOwnerMode = localStorage.getItem('omnix_owner_mode')==='1';
+function playMessageSound(){
+  // English Ringtone - Ding Dong
+  playTone(880,0,0.5,0.10,'sine');
+  playTone(1174.66,0.12,0.5,0.08,'sine');
+  playTone(1567.98,0.25,0.4,0.06,'sine');
+}
+function playNotifSound(){
+  // Facebook Messenger Pop
+  playTone(1046.5,0,0.25,0.12,'sine');
+  playTone(1318.5,0.08,0.35,0.10,'sine');
+}
+function playSuccessSound(){
+  // Success Chime - English
+  playTone(523.25,0,0.4,0.10,'sine');
+  playTone(659.25,0.12,0.4,0.10,'sine');
+  playTone(783.99,0.24,0.5,0.10,'sine');
+  playTone(1046.5,0.36,0.6,0.08,'sine');
+}
+function playClickSound(){ playTone(880,0,0.12,0.04,'sine'); }
+function testSounds(){ playMessageSound(); setTimeout(()=>{playNotifSound();},800); setTimeout(()=>{playSuccessSound(); showPopup('English Ringtone Sound - Ding Dong!');},1700); }
 let products=[]; let chats=[]; let allChats=[]; let notifs=[]; let currentUser=localStorage.getItem('omnix_user')||''; let currentUserName=localStorage.getItem('omnix_user_name')||'';
-let buyIndex=0; let tempPhotos=[]; let tempVideo=''; let currentFilter='All'; let currentChatProduct=''; let openedChatId=myChatId; let openedChatStatus='Online';
+let buyIndex=0; let tempPhotos=[]; let tempVideo=''; let currentFilter='All'; let currentChatProduct=''; let openedChatId=myChatId; let openedChatStatus='Active Now';
 function saveLocal(){localStorage.setItem('omnix_products',JSON.stringify(products));}
 function cleanPhone(p){p=(p||'').replace(/\D/g,''); if(p.startsWith('0')) p='92'+p.slice(1); return p;}
 function timeAgo(dStr){if(!dStr) return 'Just now'; let d=new Date(dStr); let diff=Math.floor((new Date()-d)/1000); if(diff<60) return 'Just now'; if(diff<3600) return Math.floor(diff/60)+' min ago'; if(diff<86400) return Math.floor(diff/3600)+' hours ago'; return Math.floor(diff/86400)+' days ago';}
-function getStatus(chatId){ let h=0; for(let i=0;i<chatId.length;i++) h+=chatId.charCodeAt(i); return (h%3!==0) ? 'Online' : 'Offline'; }
+function getStatus(chatId){ let h=0; for(let i=0;i<chatId.length;i++) h+=chatId.charCodeAt(i); return (h%3!==0) ? 'Active Now' : 'Offline'; }
 function filterCat(cat,btn){currentFilter=cat; document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); let t=document.getElementById('secTitle'); if(cat=='All') t.innerText='Products in OMNIX SHOP - Tap Product for Full Details'; else if(cat=='Deals') t.innerText="Today's Deals"; else if(cat=='Best') t.innerText='Best Sellers'; else if(cat=='New') t.innerText='New Arrivals'; else t.innerText=cat+' Products'; go('home'); render(); playClickSound();}
 function notifyOwner(t){notifs.unshift(t+' - '+new Date().toLocaleTimeString()); renderNotifs(); playNotifSound();}
 function renderNotifs(){let h=''; if(notifs.length==0) h='<p style="font-size:13px;color:#999">No notifications yet</p>'; notifs.forEach(n=>{h+='<div class="notif">'+n+'</div>';}); document.getElementById('notifList').innerHTML=h; document.getElementById('notifCount').innerText=notifs.length;}
@@ -523,17 +560,17 @@ function render(){
   let q=(document.getElementById('q').value||'').toLowerCase(); let html='';
   let filtered=products.filter(p=>{if(q && !p.name.toLowerCase().includes(q)) return false; if(currentFilter=='All') return true; if(currentFilter=='Deals') return true; if(currentFilter=='Best') return true; if(currentFilter=='New'){let d=new Date(p.date); return (new Date()-d)/(1000*60*60*24)<7;} return p.cat==currentFilter;});
   filtered.forEach(p=>{
-    let i=products.indexOf(p); let imgs=p.imgs||[]; let first=imgs[0]||'https://via.placeholder.com/600?text=OMNIX';
+    let i=products.indexOf(p); let imgs=p.imgs||[]; let first=imgs[0]||'https://via.placeholder.com/800?text=OMNIX+HD';
     let tiers=getTiers(p);
     let p1=tiers[0].price;
     let rating=(4.5 + (i%5)*0.1).toFixed(1);
-    html+=`<div class="card" onclick="openDetail(${i})"><img class="main" src="${first}"><div class="cardBody"><div class="title">${p.name}</div><div class="stars">★★★★★ ${rating}</div><div style="margin-top:4px"><span class="price">PKR ${p1}</span></div><div class="meta"><span>${p.sold||0} Sold</span><span>${getFlag(p.country)}</span></div><div style="display:flex;gap:6px;margin-top:8px"><button onclick="event.stopPropagation();copyProduct(${i})" style="flex:1;padding:8px;background:#fff;color:#2563eb;border:1px solid #2563eb;border-radius:20px;font-weight:800;font-size:11px">📋 Copy</button><button onclick="event.stopPropagation();openDetail(${i})" style="flex:1;padding:8px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800;font-size:11px">View Details →</button></div></div></div>`;
+    html+=`<div class="card" onclick="openDetail(${i})"><img class="main" src="${first}" loading="lazy"><div class="cardBody"><div class="title">${p.name}</div><div class="stars">★★★★★ ${rating}</div><div style="margin-top:4px"><span class="price">PKR ${p1}</span></div><div class="meta"><span>${p.sold||0} Sold</span><span>${getFlag(p.country)}</span></div><div style="display:flex;gap:6px;margin-top:8px"><button onclick="event.stopPropagation();copyProduct(${i})" style="flex:1;padding:8px;background:#fff;color:#2563eb;border:1px solid #2563eb;border-radius:20px;font-weight:800;font-size:11px">📋 Copy</button><button onclick="event.stopPropagation();openDetail(${i})" style="flex:1;padding:8px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800;font-size:11px">View Details →</button></div></div></div>`;
   });
   document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No products yet - Owner will list soon!</p>';
   document.getElementById('gridCat').innerHTML=html; renderMyList();
 }
 function updateOrder(i){ updateOrderWithQty(i,1); }
-function renderMyList(){ let my = products.filter(p=> p.sellerId===myChatId || p.sellerPhone===currentUser); let html=''; my.forEach(p=>{ let i=products.indexOf(p); let first=(p.imgs&&p.imgs[0])||'https://via.placeholder.com/600?text=OMNIX'; let tiers=getTiers(p); html+=`<div class="card" onclick="openDetail(${i})"><img class="main" src="${first}"><div class="cardBody"><div class="title">${p.name}</div><div class="price">PKR ${tiers[0].price} / 1 Pc</div><div style="font-size:11px">10 Pcs: PKR ${tiers[1].price} | 50 Pcs: PKR ${tiers[2].price}</div><div class="meta"><span>${timeAgo(p.date)}</span><span>${p.sold||0} Sold</span></div><div class="btnRow"><button onclick="event.stopPropagation();copyProduct(${i})" class="copyB">📋 Copy</button><button class="del" onclick="event.stopPropagation();deleteProduct(${i})">Delete</button></div></div></div>`; }); document.getElementById('myGrid').innerHTML=html||'<p style="padding:20px;text-align:center">You have not listed any product yet.<br>Go to Sell and list one!</p>'; document.getElementById('myCount').innerText='Total: '+my.length+' Products - Only Yours'; document.getElementById('myCount2').innerText=my.length; }
+function renderMyList(){ let my = products.filter(p=> p.sellerId===myChatId || p.sellerPhone===currentUser); let html=''; my.forEach(p=>{ let i=products.indexOf(p); let first=(p.imgs&&p.imgs[0])||'https://via.placeholder.com/800?text=OMNIX+HD'; let tiers=getTiers(p); html+=`<div class="card" onclick="openDetail(${i})"><img class="main" src="${first}"><div class="cardBody"><div class="title">${p.name}</div><div class="price">PKR ${tiers[0].price} / 1 Pc</div><div style="font-size:11px">10 Pcs: PKR ${tiers[1].price} | 50 Pcs: PKR ${tiers[2].price}</div><div class="meta"><span>${timeAgo(p.date)}</span><span>${p.sold||0} Sold</span></div><div class="btnRow"><button onclick="event.stopPropagation();copyProduct(${i})" class="copyB">📋 Copy</button><button class="del" onclick="event.stopPropagation();deleteProduct(${i})">Delete</button></div></div></div>`; }); document.getElementById('myGrid').innerHTML=html||'<p style="padding:20px;text-align:center">You have not listed any product yet.<br>Go to Sell and list one!</p>'; document.getElementById('myCount').innerText='Total: '+my.length+' Products - Only Yours'; document.getElementById('myCount2').innerText=my.length; }
 async function deleteProduct(i){ let p=products[i]; if(!confirm('Delete this product? '+p.name)) return; try{ if(db && p._id){ await db.collection('products').doc(p._id).delete(); } }catch(e){} products.splice(i,1); saveLocal(); render(); showPopup('Deleted!'); }
 function loadProducts(){ if(!db){ products=JSON.parse(localStorage.getItem('omnix_products')||'[]'); render(); return; } db.collection('products').orderBy('date','desc').onSnapshot(snap=>{ products=[]; snap.forEach(doc=>{let d=doc.data(); d._id=doc.id; products.push(d);}); render(); }, err=>{ products=JSON.parse(localStorage.getItem('omnix_products')||'[]'); render(); }); }
 function doWhatsApp(i){let p=products[i]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("Hi "+p.seller+", I want to buy from OMNIX SHOP: "+p.name+" - Qty: "+selectedQty+" - Price: PKR "+selectedUnitPrice+" per piece - What is shipping cost?"); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); playMessageSound();}
@@ -565,61 +602,124 @@ function selectBuyQty(qty,price,el){
 }
 function closeBuy(){document.getElementById('buyModal').style.display='none';}
 function confirmBuy(){let n=document.getElementById('bName').value.trim(); let ph=document.getElementById('bPhone').value.trim(); let ad=document.getElementById('bAddr').value.trim(); if(!n||!ph||!ad){showPopup('Please fill Name, Number, Address');return;} let p=products[buyIndex]; let total=selectedQty*selectedUnitPrice; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("NEW ORDER - OMNIX SHOP\nProduct: "+p.name+"\nBuyer: "+n+"\nNumber: "+ph+"\nAddress: "+ad+"\nQty: "+selectedQty+" Pieces\nPrice per piece: PKR "+selectedUnitPrice+"\nTotal: PKR "+total+" + Shipping\nMoney stays SAFE with OMNIX! Please tell shipping cost."); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); closeBuy(); if(db){ try{db.collection('orders').add({product:p.name,buyer:n,phone:ph,address:ad,method:selectedPayMethod,qty:selectedQty,amount:total,date:new Date().toISOString(),status:'Paid to OMNIX'});}catch(e){} } showPopup('Order Sent! Qty: '+selectedQty+' - Total: PKR '+total+' + Shipping. Supplier will tell shipping cost!'); playSuccessSound(); go('pay'); updateOrderWithQty(buyIndex,selectedQty);}
-function ownerChatLogin(){ let code = prompt('Enter Owner Code - Only Owner can see all IDs:'); if(!code) return; if(code.trim().toLowerCase()===_ownerCode){ isOwnerMode=true; localStorage.setItem('omnix_owner_mode','1'); showPopup('Owner Mode ON! Now you can see all IDs + Visitors!'); document.getElementById('ownerChatBtn').innerText='Owner Mode ON - All IDs'; loadAllChats(); showVisitStats(); } else { showPopup('Wrong Code!'); } }
-function loadAllChats(){ if(!db){ allChats = JSON.parse(localStorage.getItem('omnix_all_chats')||'[]'); renderChatList(); return; } db.collection('chats').orderBy('date','desc').limit(200).onSnapshot(snap=>{ allChats=[]; snap.forEach(doc=>{allChats.push(doc.data());}); renderChatList(); }, ()=>{ renderChatList(); }); }
+function ownerChatLogin(){ let code = prompt('Enter Owner Code - Only Owner can see all IDs:'); if(!code) return; if(code.trim().toLowerCase()===_ownerCode){ isOwnerMode=true; localStorage.setItem('omnix_owner_mode','1'); showPopup('Owner Mode ON! Now you can see ALL User IDs!'); document.getElementById('ownerChatBtn').innerText='Owner Mode ON - All IDs'; loadAllChats(); showVisitStats(); } else { showPopup('Wrong Code!'); } }
+function loadAllChats(){
+  if(!db){ allChats = JSON.parse(localStorage.getItem('omnix_all_chats')||'[]'); renderChatList(); return; }
+  db.collection('chats').orderBy('date','desc').limit(300).onSnapshot(snap=>{ allChats=[]; snap.forEach(doc=>{allChats.push(doc.data());}); renderChatList(); }, ()=>{ renderChatList(); });
+  // ALSO LOAD ALL USER IDS FROM VISITS - REAL
+  if(db){ try{ db.collection('visits').orderBy('time','desc').limit(100).onSnapshot(snap=>{ let ids=[]; snap.forEach(doc=>{ let d=doc.data(); if(d.userId) ids.push({userId:d.userId, shortId:d.shortId||d.userId, date:d.date}); }); renderAllIds(ids); }); }catch(e){} }
+}
+function renderAllIds(ids){
+  let el=document.getElementById('allIdsList'); if(!el) return;
+  if(!isOwnerMode){ el.innerHTML='Login as Owner to see all IDs'; return; }
+  if(!ids || ids.length==0){ el.innerHTML='No users yet - Share link, users will appear here'; return; }
+  let uniq={}; ids.forEach(x=>{ uniq[x.userId]=x; });
+  let list=Object.values(uniq);
+  let h='<b>Total Users: '+list.length+'</b><br>';
+  list.forEach(u=>{
+    h+=`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eee;font-size:12px"><span>${u.shortId} - ${u.date||''}</span><button onclick="openChatById('${u.userId}','User ${u.shortId}','Active Now')" style="padding:3px 10px;background:#0084ff;color:#fff;border:none;border-radius:15px;font-size:11px">Chat</button></div>`;
+  });
+  el.innerHTML=h;
+}
 function renderChatList(){
   let search = (document.getElementById('chatSearch')?.value||'').toLowerCase();
   let groups = {};
   allChats.forEach(c=>{ if(!c.chatId) return; if(!groups[c.chatId]) groups[c.chatId]={chatId:c.chatId, sender:c.sender||'Guest', product:c.product||'General', last:c.text||'', date:c.date||'', count:0}; groups[c.chatId].last=c.text; groups[c.chatId].date=c.date; groups[c.chatId].sender=c.sender||groups[c.chatId].sender; groups[c.chatId].count++; });
   let list = Object.values(groups);
-  if(!isOwnerMode){ list = list.filter(g=> g.chatId===myChatId); }
+  // OWNER SEES ALL, NORMAL USER SEES ONLY OWN - REAL PRIVATE
+  if(!isOwnerMode){
+    // Show Owner chat + own chat
+    let own = list.filter(g=> g.chatId===myChatId);
+    if(own.length==0){
+      list = [];
+    } else {
+      list = own;
+    }
+  }
   let statusHtml='';
-  statusHtml+=`<div class="statusCard" onclick="openChatById('${myChatId}','Owner - OMNIX SHOP','Online')"><div class="av">O<span class="dot on"></span></div><div style="font-size:11px;font-weight:800;margin-top:4px">Owner</div><div style="font-size:10px;color:#2563eb;font-weight:800">OMNIX-0001</div><div style="font-size:10px;color:#22c55e">● Online</div></div>`;
-  list.forEach(g=>{
-    let short='OMNIX-'+g.chatId.slice(-6).toUpperCase();
-    if(g.chatId===myChatId) return;
-    let st=getStatus(g.chatId);
-    let letter=(g.sender||'G').charAt(0).toUpperCase();
-    statusHtml+=`<div class="statusCard" onclick="openChatById('${g.chatId}','${g.sender.replace(/'/g,"")}','${st}')"><div class="av">${letter}<span class="dot ${st==='Online'?'on':'off'}"></span></div><div style="font-size:11px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden">${g.sender.split(' ')[0]}</div><div style="font-size:10px;color:#2563eb;font-weight:800">${short}</div><div style="font-size:10px;color:${st==='Online'?'#22c55e':'#94a3b8'}">● ${st}</div></div>`;
-  });
-  if(list.length<=1) statusHtml+=`<div class="statusCard" style="border-style:dashed"><div class="av" style="background:#eee;color:#999">+</div><div style="font-size:10px;margin-top:4px">New people will appear here when they message</div></div>`;
+  statusHtml+=`<div class="storyCard" onclick="openChatById('${myChatId}','Owner - OMNIX SHOP','Active Now')"><div class="storyAv">O<span class="dot on"></span></div><div style="font-size:11px;font-weight:800;margin-top:4px">Owner</div><div style="font-size:10px;color:#0084ff;font-weight:800">OMNIX-0001</div><div style="font-size:10px;color:#31a24c">● Active Now</div></div>`;
+  // If owner, show all users in stories
+  if(isOwnerMode){
+    list.forEach(g=>{
+      if(g.chatId===myChatId) return;
+      let short='OMNIX-'+String(g.chatId).replace(/\D/g,'').slice(-6);
+      let st=getStatus(g.chatId);
+      let letter=(g.sender||'U').charAt(0).toUpperCase();
+      statusHtml+=`<div class="storyCard" onclick="openChatById('${g.chatId}','${g.sender.replace(/'/g,"")}','${st}')"><div class="storyAv">${letter}<span class="dot ${st==='Active Now'?'on':'off'}"></span></div><div style="font-size:11px;font-weight:800;margin-top:4px">${g.sender.split(' ')[0]}</div><div style="font-size:10px;color:#0084ff;font-weight:800">${short}</div><div style="font-size:10px;color:${st==='Active Now'?'#31a24c':'#bcc0c4'}">● ${st}</div></div>`;
+    });
+  } else {
+    statusHtml+=`<div class="storyCard" style="border:1px dashed #ddd;border-radius:14px;padding:6px"><div class="storyAv" style="background:#eee;color:#999;border-color:#eee">+</div><div style="font-size:10px;margin-top:4px">Your ID:<br>${myShortId}</div></div>`;
+  }
   document.getElementById('statusRow').innerHTML=statusHtml;
   let html='';
   if(list.length===0){
-    html+=`<div class="chatItem" onclick="openChatById('${myChatId}','Owner - OMNIX SHOP','Online')"><div class="avatar">O<span class="dot on"></span></div><div><b>Owner - OMNIX SHOP</b><small>Tap to chat - ID: OMNIX-0001 - Online - Private</small></div><div style="margin-left:auto;font-size:11px;color:#2563eb">Now</div></div>`;
+    html+=`<div class="fbChatItem" onclick="openChatById('${myChatId}','Owner - OMNIX SHOP','Active Now')"><div class="fbAvatar">O<span class="dot on"></span></div><div style="flex:1"><b>Owner - OMNIX SHOP</b><div style="font-size:12px;color:#666">Tap to chat - ID: OMNIX-0001 - Active Now</div></div><div style="font-size:11px;color:#0084ff">Now</div></div>`;
+    html+=`<div style="padding:12px;font-size:12px;color:#666;background:#f0f2f5;margin:10px;border-radius:10px">Your ID is <b>${myShortId}</b> - This ID is saved in your phone. Owner can see your ID. When you message, Owner will see you.</div>`;
   }
   list.forEach(g=>{
     if(search && !(g.sender.toLowerCase().includes(search) || g.chatId.toLowerCase().includes(search) || g.last.toLowerCase().includes(search))) return;
-    let short='OMNIX-'+g.chatId.slice(-6).toUpperCase();
+    let short='OMNIX-'+String(g.chatId).replace(/\D/g,'').slice(-6);
     let isMe=g.chatId===myChatId;
     let name=isMe ? 'Owner - OMNIX SHOP (Your Chat)' : (g.sender+' - '+short);
     let letter=(g.sender||'G').charAt(0).toUpperCase();
     let st=getStatus(g.chatId);
-    html+=`<div class="chatItem" onclick="openChatById('${g.chatId}','${g.sender.replace(/'/g,"")}','${st}')"><div class="avatar">${letter}<span class="dot ${st==='Online'?'on':'off'}"></span></div><div style="flex:1;min-width:0"><b>${name}</b><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g.last} - ${g.product}</small><small style="color:#2563eb;font-weight:700">ID: ${short} - ${st} - Tap ID to Open</small></div><div style="font-size:11px;color:#2563eb">${timeAgo(g.date)}<br><span style="background:#2563eb;color:#fff;border-radius:50%;padding:2px 7px;font-size:10px">${g.count}</span></div></div>`;
+    html+=`<div class="fbChatItem" onclick="openChatById('${g.chatId}','${g.sender.replace(/'/g,"")}','${st}')"><div class="fbAvatar">${letter}<span class="dot ${st==='Active Now'?'on':'off'}"></span></div><div style="flex:1;min-width:0"><b>${name}</b><div style="font-size:12px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g.last} - ${g.product}</div><div style="font-size:11px;color:#0084ff;font-weight:700">ID: ${short} - ${st} - Tap to Open</div></div><div style="font-size:11px;color:#0084ff;text-align:right">${timeAgo(g.date)}<br><span style="background:#0084ff;color:#fff;border-radius:50%;padding:2px 7px;font-size:10px">${g.count}</span></div></div>`;
   });
   document.getElementById('chatList').innerHTML=html;
   let top=document.getElementById('myOmniIdTop'); if(top) top.innerText=myShortId;
-  let el=document.getElementById('myChatIdShow'); if(el) el.innerText='Your Chat ID: '+myShortId;
+  let el=document.getElementById('myChatIdShow'); if(el) el.innerText='Your Chat ID: '+myShortId+' - This is your real ID, saved in your phone';
   let pid=document.getElementById('profileIdShow'); if(pid) pid.innerText=myShortId;
 }
-function openChatById(chatId, senderName, status){ openedChatId=chatId; openedChatStatus=status||'Online'; document.getElementById('chatListView').style.display='none'; document.getElementById('chatOpenView').style.display='block'; document.getElementById('chatTitle').innerText='Chat: '+senderName+' | ID: OMNIX-'+chatId.slice(-6).toUpperCase(); document.getElementById('chatStatusShow').innerText='● '+openedChatStatus+' - '+senderName; document.getElementById('chatStatusShow').style.color = openedChatStatus==='Online' ? '#22c55e' : '#94a3b8'; loadOpenedChat(); }
+function openChatById(chatId, senderName, status){
+  openedChatId=chatId; openedChatStatus=status||'Active Now';
+  document.getElementById('chatListView').style.display='none'; document.getElementById('chatOpenView').style.display='block';
+  document.getElementById('chatTitle').innerText=senderName+' | ID: OMNIX-'+String(chatId).replace(/\D/g,'').slice(-6);
+  document.getElementById('chatStatusShow').innerText='● '+openedChatStatus;
+  document.getElementById('chatStatusShow').style.color = openedChatStatus==='Active Now' ? '#31a24c' : '#bcc0c4';
+  let av=document.getElementById('chatAvatarHead'); if(av) av.innerText=(senderName||'U').charAt(0).toUpperCase();
+  loadOpenedChat();
+}
 function backToList(){ document.getElementById('chatListView').style.display='block'; document.getElementById('chatOpenView').style.display='none'; renderChatList(); }
 function loadOpenedChat(){
   if(!db){ chats = allChats.filter(c=>c.chatId===openedChatId); renderChats(); return; }
-  db.collection('chats').orderBy('date','asc').limit(200).onSnapshot(snap=>{ chats=[]; snap.forEach(doc=>{let d=doc.data(); if(d.chatId===openedChatId) chats.push(d);}); renderChats(); });
+  db.collection('chats').orderBy('date','asc').limit(300).onSnapshot(snap=>{ chats=[]; snap.forEach(doc=>{let d=doc.data(); if(d.chatId===openedChatId) chats.push(d);}); renderChats(); });
 }
-function openChat(i){let p=products[i]; currentChatProduct=p.name; go('msg'); openedChatId=myChatId; openChatById(myChatId,'Owner - OMNIX SHOP','Online'); playMessageSound();}
-function sendChat(){let t=document.getElementById('chatInput').value.trim(); if(!t) return; let senderName = isOwnerMode && openedChatId!==myChatId ? 'Owner' : (currentUserName || currentUser || 'Guest'); let msgData={text:t,sender:senderName,chatId:openedChatId,product:currentChatProduct||'General',date:new Date().toISOString()}; if(db){ try{db.collection('chats').add(msgData);}catch(e){} } chats.push(msgData); allChats.unshift(msgData); renderChats(); document.getElementById('chatInput').value=''; playMessageSound(); if(openedChatId===myChatId){ let waMsg=encodeURIComponent(senderName+": "+t); window.open("https://wa.me/923474573824?text="+waMsg,"_blank"); } }
-function renderChats(){let h=''; if(chats.length==0) h='<div class="msg other">No messages yet. This chat is private - WhatsApp Style.</div>'; chats.slice(-50).forEach(c=>{let isMe; if(openedChatId!==myChatId && isOwnerMode){ isMe = c.sender==='Owner'; } else { isMe = c.sender===(currentUserName||currentUser) || (c.sender!=='Owner' && c.chatId===myChatId); } h+='<div class="msg '+(isMe?'me':'other')+'"><b>'+(c.sender||'Guest')+' - ID: OMNIX-'+openedChatId.slice(-6).toUpperCase()+':</b> '+c.text+'</div>';}); document.getElementById('chatBox').innerHTML=h; document.getElementById('chatBox').scrollTop=9999; document.getElementById('aiBox').innerHTML=h;}
+function openChat(i){let p=products[i]; currentChatProduct=p.name; go('msg'); openedChatId=myChatId; openChatById(myChatId,'Owner - OMNIX SHOP','Active Now'); playMessageSound();}
+function sendChat(){
+  let t=document.getElementById('chatInput').value.trim(); if(!t) return;
+  let senderName = isOwnerMode && openedChatId!==myChatId ? 'Owner' : (currentUserName || currentUser || 'Guest');
+  let msgData={text:t,sender:senderName,chatId:openedChatId,product:currentChatProduct||'General',date:new Date().toISOString(),userShortId:myShortId};
+  if(db){ try{db.collection('chats').add(msgData);}catch(e){} }
+  chats.push(msgData); allChats.unshift(msgData); renderChats();
+  document.getElementById('chatInput').value=''; playMessageSound();
+  if(openedChatId===myChatId){ let waMsg=encodeURIComponent(senderName+": "+t+" | ID: "+myShortId); window.open("https://wa.me/923474573824?text="+waMsg,"_blank"); }
+}
+function renderChats(){
+  let h=''; if(chats.length==0) h='<div class="msg other">No messages yet. This chat is private - Facebook Messenger Style. Your ID: '+myShortId+'</div>';
+  chats.slice(-100).forEach(c=>{
+    let isMe;
+    if(openedChatId!==myChatId && isOwnerMode){ isMe = c.sender==='Owner'; }
+    else { isMe = c.sender===(currentUserName||currentUser) || (c.sender!=='Owner' && c.chatId===myChatId); }
+    h+='<div class="msg '+(isMe?'me':'other')+'"><b style="font-size:11px">'+(c.sender||'Guest')+':</b><br>'+c.text+'</div>';
+  });
+  document.getElementById('chatBox').innerHTML=h; document.getElementById('chatBox').scrollTop=9999; document.getElementById('aiBox').innerHTML=h;
+}
 function openLogin(){document.getElementById('loginModal').style.display='flex'; playClickSound();}
 function closeLogin(){document.getElementById('loginModal').style.display='none';}
 function sendOTP(){let ph=document.getElementById('loginPhone').value; if(ph.length<7){showPopup('Enter correct number');return;} showPopup('OTP Sent! Demo OTP: 1234'); playMessageSound();}
-function verifyOTP(){let otp=document.getElementById('loginOTP').value; let ph=document.getElementById('loginPhone').value; let cc=document.getElementById('loginCountry').value; if(otp!=='1234'){showPopup('Wrong OTP - Use 1234');return;} currentUser=cc+' '+ph; currentUserName='User '+ph.slice(-4); localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName); document.getElementById('loginBtn').innerText='Hi, '+ph.slice(-4); document.getElementById('myInfo').innerText='Logged in as: '+currentUser; closeLogin(); showPopup('Login Successful! Now set your Profile DP!'); playSuccessSound(); renderMyList(); go('my');}
-function loginGoogle(){currentUser='Google User'; currentUserName='Google User'; localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName); document.getElementById('loginBtn').innerText='Hi, Google'; document.getElementById('myInfo').innerText='Logged in with Google'; closeLogin(); showPopup('Google Login Successful! Now set your Profile DP!'); playSuccessSound(); go('my');}
-function askAI(){let q=document.getElementById('aiInput').value.trim(); if(!q) return; let box=document.getElementById('aiBox'); box.innerHTML+='<div class="msg me">'+q+'</div>'; document.getElementById('aiInput').value=''; playMessageSound(); let msg=encodeURIComponent((currentUserName||'Guest')+": "+q+" | Chat ID: "+myShortId); window.open("https://wa.me/923474573824?text="+msg,"_blank"); if(db){ try{db.collection('chats').add({text:q,sender:currentUserName||'Guest',chatId:myChatId,product:'Help',date:new Date().toISOString()});}catch(e){} }}
-function compressFile(f,cb){let r=new FileReader(); r.onload=ev=>{let img=new Image(); img.onload=()=>{let c=document.createElement('canvas'); let max=700; let w=img.width,h=img.height; if(w>max){h=h*max/w;w=max;} c.width=w;c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); cb(c.toDataURL('image/jpeg',0.6));}; img.src=ev.target.result;}; r.readAsDataURL(f);}
-document.getElementById('dpInput').addEventListener('change',function(e){let f=e.target.files[0]; if(!f) return; compressFile(f,url=>{ document.getElementById('myDP').src=url; localStorage.setItem('omnix_profile_dp',url); showPopup('DP Changed! Your profile is now real!'); });});
-document.getElementById('pFiles').addEventListener('change',function(e){let files=Array.from(e.target.files).slice(0,4); tempPhotos=[]; document.getElementById('thumbs').innerHTML=''; if(files.length==0) return; showPopup(files.length+' Photos Selected!'); files.forEach(f=>{compressFile(f,url=>{tempPhotos.push(url); let im=document.createElement('img'); im.src=url; document.getElementById('thumbs').appendChild(im);});});});
+function verifyOTP(){
+  let otp=document.getElementById('loginOTP').value; let ph=document.getElementById('loginPhone').value; let cc=document.getElementById('loginCountry').value;
+  if(otp!=='1234'){showPopup('Wrong OTP - Use 1234');return;}
+  currentUser=cc+' '+ph; currentUserName='User '+ph.slice(-4);
+  localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName);
+  document.getElementById('loginBtn').innerText='Hi, '+ph.slice(-4); document.getElementById('myInfo').innerText='Logged in as: '+currentUser;
+  closeLogin(); showPopup('Login Successful! Your ID: '+myShortId); playSuccessSound(); renderMyList(); go('my');
+}
+function loginGoogle(){currentUser='Google User'; currentUserName='Google User'; localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName); document.getElementById('loginBtn').innerText='Hi, Google'; document.getElementById('myInfo').innerText='Logged in with Google'; closeLogin(); showPopup('Google Login Successful! Your ID: '+myShortId); playSuccessSound(); go('my');}
+function askAI(){let q=document.getElementById('aiInput').value.trim(); if(!q) return; let box=document.getElementById('aiBox'); box.innerHTML+='<div class="msg me">'+q+'</div>'; document.getElementById('aiInput').value=''; playMessageSound(); let msg=encodeURIComponent((currentUserName||'Guest')+": "+q+" | Chat ID: "+myShortId); window.open("https://wa.me/923474573824?text="+msg,"_blank"); if(db){ try{db.collection('chats').add({text:q,sender:currentUserName||'Guest',chatId:myChatId,product:'Help',date:new Date().toISOString(),userShortId:myShortId});}catch(e){} }}
+function compressFile(f,cb){let r=new FileReader(); r.onload=ev=>{let img=new Image(); img.onload=()=>{let c=document.createElement('canvas'); let max=1000; let w=img.width,h=img.height; if(w>max){h=h*max/w;w=max;} c.width=w;c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); cb(c.toDataURL('image/jpeg',0.85));}; img.src=ev.target.result;}; r.readAsDataURL(f);}
+document.getElementById('dpInput').addEventListener('change',function(e){let f=e.target.files[0]; if(!f) return; compressFile(f,url=>{ document.getElementById('myDP').src=url; localStorage.setItem('omnix_profile_dp',url); showPopup('DP Changed! Your profile is now real HD!'); });});
+document.getElementById('pFiles').addEventListener('change',function(e){let files=Array.from(e.target.files).slice(0,4); tempPhotos=[]; document.getElementById('thumbs').innerHTML=''; if(files.length==0) return; showPopup(files.length+' HD Photos Selected!'); files.forEach(f=>{compressFile(f,url=>{tempPhotos.push(url); let im=document.createElement('img'); im.src=url; document.getElementById('thumbs').appendChild(im);});});});
 document.getElementById('pVideo').addEventListener('change',function(e){
   let f=e.target.files[0]; if(!f) return;
   let sizeMB=(f.size/(1024*1024)).toFixed(1);
@@ -658,7 +758,7 @@ trackVisit();
 loadProducts(); renderChats(); renderNotifs(); loadAllChats(); loadBanks(); loadProfile();
 if(isOwnerMode){ document.getElementById('ownerChatBtn').innerText='Owner Mode ON - All IDs'; }
 if(currentUser){document.getElementById('loginBtn').innerText='Hi, '+currentUser.slice(-4); document.getElementById('myInfo').innerText='Logged in as: '+currentUser;}
-document.getElementById('myChatIdShow').innerText='Your Chat ID: '+myShortId;
+document.getElementById('myChatIdShow').innerText='Your Chat ID: '+myShortId+' - This is your real ID, saved in your phone';
 let topId=document.getElementById('myOmniIdTop'); if(topId) topId.innerText=myShortId;
 </script>
 </body>
