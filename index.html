@@ -25,9 +25,8 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 .heroLeft{flex:1;padding:18px}
 .heroLeft h1{font-size:26px}.heroLeft h1 span{color:#60a5fa}
 .heroLeft a{background:#2563eb;color:#fff;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:800;display:inline-block;margin-top:12px}
-.heroRight{width:45%}
+.heroRight{width:45%;background:#111827;display:flex;align-items:center;justify-content:center}
 .heroRight img{width:100%;height:100%;object-fit:cover}
-/* COMPANIES FRAMES */
 .compSec{padding:12px}
 .compTitle{font-size:18px;font-weight:900;color:#0a0f1e;margin-bottom:10px}
 .compRow{display:flex;gap:10px;overflow:auto}
@@ -85,6 +84,8 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <div class="topbar"><span>OMNIX SHOP</span><span onclick="go('notif')">🔔 <span id="notifCount">0</span> | <span onclick="openLogin()" id="loginBtn">Sign In</span></span></div>
 <div style="display:flex;align-items:center;gap:12px"><div class="logo">OMNIX<span> SHOP</span></div><div class="search" style="flex:1"><input id="q" placeholder="Search in OMNIX SHOP" oninput="render()"><button>Search</button></div></div>
 </header>
+<!-- SIRF HOME PE DIKHEGA - BAQI PAGE PE NAHI -->
+<div id="homeOnly">
 <div class="hadithTicker"><span>The truthful merchant will be with the Prophets, the truthful, and the martyrs. - Hadith - OMNIX SHOP - Owner: Mian Abdullah Gulzar -</span></div>
 <div class="subnav">
 <button class="on" onclick="filterCat('All',this)">All Categories</button>
@@ -95,16 +96,16 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <button onclick="filterCat('Electronics',this)">Electronics</button>
 <button onclick="filterCat('Bags',this)">Bags</button>
 </div>
+</div>
 <div id="p-home" class="page on">
-<div class="hero"><div class="heroLeft"><h1>Real Products<br><span>OMNIX SHOP</span></h1><a href="#grid">Start Shopping →</a><br><small style="color:#93c5fd">Owner: Mian Abdullah Gulzar</small></div><div class="heroRight"><img src="owner.jpg?v=3" onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800'"></div></div>
-<!-- COMPANIES FRAMES - REAL SUPPLIER -->
+<div class="hero"><div class="heroLeft"><h1>Real Products<br><span>OMNIX SHOP</span></h1><a href="#grid">Start Shopping →</a><br><small style="color:#93c5fd">Owner: Mian Abdullah Gulzar</small></div><div class="heroRight"><img src="owner.jpg?v=5" onerror="this.style.display='none'"></div></div>
 <div class="compSec">
 <div class="compTitle">Our Companies - Real Suppliers</div>
 <div class="compRow">
-<div class="compFrame"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400"><b>OMNIX FASHION</b><span>Real Supplier</span></div>
-<div class="compFrame"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400"><b>OMNIX ELECTRONICS</b><span>Real Supplier</span></div>
-<div class="compFrame"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400"><b>OMNIX GENERAL STORE</b><span>Real Supplier</span></div>
-<div class="compFrame"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"><b>OMNIX LIFESTYLE</b><span>Real Supplier</span></div>
+<div class="compFrame"><img src="owner.jpg?v=5" onerror="this.src='https://via.placeholder.com/300?text=OMNIX'"><b>OMNIX FASHION</b><span>Real Supplier</span></div>
+<div class="compFrame"><img src="owner.jpg?v=5" onerror="this.src='https://via.placeholder.com/300?text=OMNIX'"><b>OMNIX ELECTRONICS</b><span>Real Supplier</span></div>
+<div class="compFrame"><img src="owner.jpg?v=5" onerror="this.src='https://via.placeholder.com/300?text=OMNIX'"><b>OMNIX GENERAL STORE</b><span>Real Supplier</span></div>
+<div class="compFrame"><img src="owner.jpg?v=5" onerror="this.src='https://via.placeholder.com/300?text=OMNIX'"><b>OMNIX LIFESTYLE</b><span>Real Supplier</span></div>
 </div>
 </div>
 <div class="sec" id="secTitle">Products in OMNIX SHOP</div>
@@ -145,10 +146,10 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 </div>
 <div id="p-notif" class="page">
 <h2 style="padding:12px">Notifications</h2>
-<div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div id="notifList"><p style="font-size:13px;color:#999">No notifications yet</p></div></div>
+<div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div id="notifList"><p style="font-size:13px;color:#999">No notifications yet</p></div><button onclick="testSounds()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Test All Sounds - Message / Notification / Success</button></div>
 </div>
 <div id="p-my" class="page">
-<div style="background:#fff;margin:10px;padding:16px;border-radius:12px;text-align:center"><img src="owner.jpg?v=3" onerror="this.style.display='none'" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #2563eb"><h2>Mian Abdullah Gulzar</h2><span style="background:#dbeafe;color:#1e3a8a;padding:3px 10px;border-radius:15px;font-size:12px">Verified Owner - OMNIX SHOP</span><p style="font-size:13px;color:#555;margin-top:8px">Founder and Owner - OMNIX SHOP</p></div>
+<div style="background:#fff;margin:10px;padding:16px;border-radius:12px;text-align:center"><img src="owner.jpg?v=5" onerror="this.style.display='none'" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #2563eb"><h2>Mian Abdullah Gulzar</h2><span style="background:#dbeafe;color:#1e3a8a;padding:3px 10px;border-radius:15px;font-size:12px">Verified Owner - OMNIX SHOP</span><p style="font-size:13px;color:#555;margin-top:8px">Founder and Owner - OMNIX SHOP</p></div>
 <div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><h3>My Account</h3><p id="myInfo" style="font-size:13px">Not logged in</p><button onclick="openLogin()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Login Now</button></div>
 </div>
 <div class="modal" id="loginModal"><div>
@@ -193,32 +194,40 @@ function showPopup(msg){ document.getElementById('popupMsg').innerText=msg; docu
 function closePopup(){ document.getElementById('omnixPopup').style.display='none'; }
 function copyText(t){ navigator.clipboard.writeText(t).then(()=>{ showPopup('Copied: '+t); }); }
 function sendProof(){ let n=document.getElementById('payName').value.trim(); let amt=document.getElementById('payAmount').value.trim(); let trx=document.getElementById('payTrx').value.trim(); if(!n||!amt||!trx){showPopup('Please fill Name, Amount, Transaction ID');return;} let msg=encodeURIComponent("PAYMENT PROOF - OMNIX SHOP\nName: "+n+"\nAmount: PKR "+amt+"\nTransaction ID: "+trx); window.open("https://wa.me/923474573824?text="+msg,"_blank"); notifyOwner('Payment Proof: '+n+' - PKR '+amt); showPopup('Proof Sent!'); }
+// ===== NAYE SOUNDS - MESSAGE ALAG, NOTIFICATION ALAG, SUCCESS ALAG =====
+function playTone(freq, start, dur, type){ try{ let ctx=new (window.AudioContext||window.webkitAudioContext)(); let o=ctx.createOscillator(); let g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=freq; o.type=type||'sine'; g.gain.setValueAtTime(0,ctx.currentTime+start); g.gain.linearRampToValueAtTime(0.35,ctx.currentTime+start+0.02); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+start+dur); o.start(ctx.currentTime+start); o.stop(ctx.currentTime+start+dur); }catch(e){} }
+function playMessageSound(){ playTone(880,0,0.15,'sine'); playTone(1100,0.12,0.2,'sine'); }
+function playNotifSound(){ playTone(523.25,0,0.25,'sine'); playTone(659.25,0.15,0.25,'sine'); playTone(783.99,0.3,0.4,'sine'); playTone(1046.5,0.45,0.5,'sine'); }
+function playSuccessSound(){ playTone(659.25,0,0.2,'triangle'); playTone(783.99,0.15,0.2,'triangle'); playTone(1046.5,0.3,0.5,'triangle'); }
+function playClickSound(){ playTone(600,0,0.08,'sine'); }
+function testSounds(){ playMessageSound(); setTimeout(()=>{playNotifSound();},800); setTimeout(()=>{playSuccessSound(); showPopup('Sounds Working! Message = Ding, Notification = Chime, Success = Melody');},1800); }
 let products=[]; let chats=[]; let notifs=[]; let currentUser=localStorage.getItem('omnix_user')||''; let currentUserName=localStorage.getItem('omnix_user_name')||'';
 let buyIndex=0; let tempPhotos=[]; let tempVideo=''; let currentFilter='All'; let currentChatProduct='';
 function saveLocal(){localStorage.setItem('omnix_products',JSON.stringify(products));}
 function cleanPhone(p){p=(p||'').replace(/\D/g,''); if(p.startsWith('0')) p='92'+p.slice(1); return p;}
 function timeAgo(dStr){if(!dStr) return 'Just now'; let d=new Date(dStr); let diff=Math.floor((new Date()-d)/1000); if(diff<60) return 'Just now'; if(diff<3600) return Math.floor(diff/60)+' min ago'; if(diff<86400) return Math.floor(diff/3600)+' hours ago'; return Math.floor(diff/86400)+' days ago';}
-function filterCat(cat,btn){currentFilter=cat; document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); let t=document.getElementById('secTitle'); if(cat=='All') t.innerText='Products in OMNIX SHOP'; else if(cat=='Deals') t.innerText="Today's Deals"; else if(cat=='Best') t.innerText='Best Sellers'; else if(cat=='New') t.innerText='New Arrivals'; else t.innerText=cat+' Products'; go('home'); render();}
-function notifyOwner(t){notifs.unshift(t+' - '+new Date().toLocaleTimeString()); renderNotifs();}
+function filterCat(cat,btn){currentFilter=cat; document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); let t=document.getElementById('secTitle'); if(cat=='All') t.innerText='Products in OMNIX SHOP'; else if(cat=='Deals') t.innerText="Today's Deals"; else if(cat=='Best') t.innerText='Best Sellers'; else if(cat=='New') t.innerText='New Arrivals'; else t.innerText=cat+' Products'; go('home'); render(); playClickSound();}
+function notifyOwner(t){notifs.unshift(t+' - '+new Date().toLocaleTimeString()); renderNotifs(); playNotifSound();}
 function renderNotifs(){let h=''; if(notifs.length==0) h='<p style="font-size:13px;color:#999">No notifications yet</p>'; notifs.forEach(n=>{h+='<div class="notif">'+n+'</div>';}); document.getElementById('notifList').innerHTML=h; document.getElementById('notifCount').innerText=notifs.length;}
-function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on')); let pg=document.getElementById('p-'+id); if(pg) pg.classList.add('on'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); window.scrollTo(0,0);}
+// HOME ONLY - UPAR WALI LINE SIRF HOME PE
+function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on')); let pg=document.getElementById('p-'+id); if(pg) pg.classList.add('on'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); let homeOnly=document.getElementById('homeOnly'); if(homeOnly) homeOnly.style.display = (id==='home' || id==='cat') ? 'block' : 'none'; window.scrollTo(0,0); playClickSound();}
 function getFlag(country){ if(!country) return '🇵🇰 Pakistan - PK'; let parts=country.split('|'); return parts[1]+' '+parts[2]+' - '+parts[0]; }
 function render(){let q=(document.getElementById('q').value||'').toLowerCase(); let html=''; let filtered=products.filter(p=>{if(q && !p.name.toLowerCase().includes(q)) return false; if(currentFilter=='All') return true; if(currentFilter=='Deals') return true; if(currentFilter=='Best') return true; if(currentFilter=='New'){let d=new Date(p.date); return (new Date()-d)/(1000*60*60*24)<7;} return p.cat==currentFilter;}); filtered.forEach(p=>{let i=products.indexOf(p); let img=(p.imgs && p.imgs[0])?p.imgs[0]:'https://via.placeholder.com/600?text=OMNIX'; let media=''; if(p.video){media=`<video src="${p.video}" controls poster="${img}" style="width:100%;height:170px;object-fit:contain"></video>`;}else{media=`<img src="${img}">`;} html+=`<div class="card"><span class="badge">Verified Supplier</span>${media}<div class="title">${p.name}</div><div class="price">PKR ${p.price}</div><div class="countryTag">${getFlag(p.country)} - Live From ${p.country?p.country.split('|')[2]:'Pakistan'}</div><div class="moq">Min. Order: ${p.moq||'1'} Piece</div><div class="supplier">Supplier: ${p.seller}</div><div class="meta"><span>${timeAgo(p.date)}</span><span>${p.sold||0} Sold</span></div><div class="btnRow"><button class="waBtn" onclick="doWhatsApp(${i})">WhatsApp</button><button class="buyBtn" onclick="openBuy(${i})">Buy Now</button></div><div class="btnRow"><button class="chatBtn" onclick="openChat(${i})">Chat</button></div><div class="btnRow"><button class="payBtn" onclick="go('pay')">Pay - JazzCash / Bank</button></div></div>`;}); document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No products yet - Owner will list soon!</p>'; document.getElementById('gridCat').innerHTML=html;}
 function loadProducts(){ if(!db){ products=JSON.parse(localStorage.getItem('omnix_products')||'[]'); render(); return; } db.collection('products').orderBy('date','desc').onSnapshot(snap=>{ products=[]; snap.forEach(doc=>{let d=doc.data(); d._id=doc.id; products.push(d);}); render(); }, err=>{ products=JSON.parse(localStorage.getItem('omnix_products')||'[]'); render(); }); }
-function doWhatsApp(i){let p=products[i]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("Hi "+p.seller+", I want to buy from OMNIX SHOP: "+p.name+" - PKR "+p.price); window.open("https://wa.me/"+wa+"?text="+msg,"_blank");}
-function openBuy(i){buyIndex=i; let p=products[i]; document.getElementById('buyInfo').innerText=p.name+' - PKR '+p.price; document.getElementById('buyModal').style.display='flex';}
+function doWhatsApp(i){let p=products[i]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("Hi "+p.seller+", I want to buy from OMNIX SHOP: "+p.name+" - PKR "+p.price); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); playMessageSound();}
+function openBuy(i){buyIndex=i; let p=products[i]; document.getElementById('buyInfo').innerText=p.name+' - PKR '+p.price; document.getElementById('buyModal').style.display='flex'; playClickSound();}
 function closeBuy(){document.getElementById('buyModal').style.display='none';}
-function confirmBuy(){let n=document.getElementById('bName').value.trim(); let ph=document.getElementById('bPhone').value.trim(); let ad=document.getElementById('bAddr').value.trim(); if(!n||!ph||!ad){showPopup('Please fill Name, Number, Address');return;} let p=products[buyIndex]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("NEW ORDER FROM OMNIX SHOP\nProduct: "+p.name+"\nBuyer: "+n+"\nNumber: "+ph+"\nAddress: "+ad); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); closeBuy(); if(db){db.collection('orders').add({product:p.name,buyer:n,phone:ph,address:ad,date:new Date().toISOString()});} showPopup('Order Sent!'); go('pay');}
-function openChat(i){let p=products[i]; currentChatProduct=p.name; go('msg'); document.getElementById('chatTitle').innerText='Chat for: '+p.name; loadRealChats();}
+function confirmBuy(){let n=document.getElementById('bName').value.trim(); let ph=document.getElementById('bPhone').value.trim(); let ad=document.getElementById('bAddr').value.trim(); if(!n||!ph||!ad){showPopup('Please fill Name, Number, Address');return;} let p=products[buyIndex]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("NEW ORDER FROM OMNIX SHOP\nProduct: "+p.name+"\nBuyer: "+n+"\nNumber: "+ph+"\nAddress: "+ad); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); closeBuy(); if(db){db.collection('orders').add({product:p.name,buyer:n,phone:ph,address:ad,date:new Date().toISOString()});} showPopup('Order Sent!'); playSuccessSound(); go('pay');}
+function openChat(i){let p=products[i]; currentChatProduct=p.name; go('msg'); document.getElementById('chatTitle').innerText='Chat for: '+p.name; loadRealChats(); playMessageSound();}
 function loadRealChats(){ if(!db) return; db.collection('chats').orderBy('date','asc').limit(50).onSnapshot(snap=>{ chats=[]; snap.forEach(doc=>{chats.push(doc.data());}); renderChats(); }); }
-function sendChat(){let t=document.getElementById('chatInput').value.trim(); if(!t) return; let senderName = currentUserName || currentUser || 'Guest'; let msgData={text:t,sender:senderName,product:currentChatProduct||'General',date:new Date().toISOString()}; if(db){db.collection('chats').add(msgData);} chats.push(msgData); renderChats(); document.getElementById('chatInput').value=''; let waMsg=encodeURIComponent(senderName+": "+t); window.open("https://wa.me/923474573824?text="+waMsg,"_blank");}
+function sendChat(){let t=document.getElementById('chatInput').value.trim(); if(!t) return; let senderName = currentUserName || currentUser || 'Guest'; let msgData={text:t,sender:senderName,product:currentChatProduct||'General',date:new Date().toISOString()}; if(db){db.collection('chats').add(msgData);} chats.push(msgData); renderChats(); document.getElementById('chatInput').value=''; playMessageSound(); let waMsg=encodeURIComponent(senderName+": "+t); window.open("https://wa.me/923474573824?text="+waMsg,"_blank");}
 function renderChats(){let h=''; if(chats.length==0) h='<div class="msg other">No messages yet.</div>'; chats.slice(-30).forEach(c=>{let isMe = c.sender===(currentUserName||currentUser); h+='<div class="msg '+(isMe?'me':'other')+'"><b>'+(c.sender||'Guest')+':</b> '+c.text+'</div>';}); document.getElementById('chatBox').innerHTML=h;}
-function openLogin(){document.getElementById('loginModal').style.display='flex';}
+function openLogin(){document.getElementById('loginModal').style.display='flex'; playClickSound();}
 function closeLogin(){document.getElementById('loginModal').style.display='none';}
-function sendOTP(){let ph=document.getElementById('loginPhone').value; if(ph.length<7){showPopup('Enter correct number');return;} showPopup('OTP Sent! Demo OTP: 1234');}
-function verifyOTP(){let otp=document.getElementById('loginOTP').value; let ph=document.getElementById('loginPhone').value; let cc=document.getElementById('loginCountry').value; if(otp!=='1234'){showPopup('Wrong OTP - Use 1234');return;} currentUser=cc+' '+ph; currentUserName='User '+ph.slice(-4); localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName); document.getElementById('loginBtn').innerText='Hi, '+ph.slice(-4); document.getElementById('myInfo').innerText='Logged in as: '+currentUser; closeLogin(); showPopup('Login Successful!');}
-function loginGoogle(){currentUser='Google User'; currentUserName='Google User'; localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName); document.getElementById('loginBtn').innerText='Hi, Google'; document.getElementById('myInfo').innerText='Logged in with Google'; closeLogin(); showPopup('Google Login Successful!');}
-function askAI(){let q=document.getElementById('aiInput').value.trim(); if(!q) return; let box=document.getElementById('aiBox'); box.innerHTML+='<div class="msg me">'+q+'</div>'; document.getElementById('aiInput').value=''; let msg=encodeURIComponent((currentUserName||'Guest')+": "+q); window.open("https://wa.me/923474573824?text="+msg,"_blank"); if(db){db.collection('chats').add({text:q,sender:currentUserName||'Guest',product:'Help',date:new Date().toISOString()});}}
+function sendOTP(){let ph=document.getElementById('loginPhone').value; if(ph.length<7){showPopup('Enter correct number');return;} showPopup('OTP Sent! Demo OTP: 1234'); playMessageSound();}
+function verifyOTP(){let otp=document.getElementById('loginOTP').value; let ph=document.getElementById('loginPhone').value; let cc=document.getElementById('loginCountry').value; if(otp!=='1234'){showPopup('Wrong OTP - Use 1234');return;} currentUser=cc+' '+ph; currentUserName='User '+ph.slice(-4); localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName); document.getElementById('loginBtn').innerText='Hi, '+ph.slice(-4); document.getElementById('myInfo').innerText='Logged in as: '+currentUser; closeLogin(); showPopup('Login Successful!'); playSuccessSound();}
+function loginGoogle(){currentUser='Google User'; currentUserName='Google User'; localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName); document.getElementById('loginBtn').innerText='Hi, Google'; document.getElementById('myInfo').innerText='Logged in with Google'; closeLogin(); showPopup('Google Login Successful!'); playSuccessSound();}
+function askAI(){let q=document.getElementById('aiInput').value.trim(); if(!q) return; let box=document.getElementById('aiBox'); box.innerHTML+='<div class="msg me">'+q+'</div>'; document.getElementById('aiInput').value=''; playMessageSound(); let msg=encodeURIComponent((currentUserName||'Guest')+": "+q); window.open("https://wa.me/923474573824?text="+msg,"_blank"); if(db){db.collection('chats').add({text:q,sender:currentUserName||'Guest',product:'Help',date:new Date().toISOString()});}}
 function compressFile(f,cb){let r=new FileReader(); r.onload=ev=>{let img=new Image(); img.onload=()=>{let c=document.createElement('canvas'); let max=800; let w=img.width,h=img.height; if(w>max){h=h*max/w;w=max;} c.width=w;c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); cb(c.toDataURL('image/jpeg',0.7));}; img.src=ev.target.result;}; r.readAsDataURL(f);}
 document.getElementById('pFiles').addEventListener('change',function(e){let files=Array.from(e.target.files).slice(0,8); tempPhotos=[]; document.getElementById('thumbs').innerHTML=''; files.forEach(f=>{compressFile(f,url=>{tempPhotos.push(url); let im=document.createElement('img'); im.src=url; document.getElementById('thumbs').appendChild(im);});});});
 document.getElementById('pVideo').addEventListener('change',function(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=ev=>{tempVideo=ev.target.result; let v=document.createElement('video'); v.src=tempVideo; v.controls=true; document.getElementById('vThumb').innerHTML=''; document.getElementById('vThumb').appendChild(v);}; r.readAsDataURL(f);});
@@ -234,7 +243,7 @@ async function publish(){
   document.getElementById('pubBtn').innerText='Publishing...';
   try{ if(db){ await db.collection('products').add(newP); } else { products.unshift(newP); saveLocal(); render(); } }catch(e){ products.unshift(newP); saveLocal(); render(); }
   document.getElementById('pubBtn').innerText='Publish - Live For Everyone';
-  go('home'); notifyOwner('New Product by Owner: '+n); showPopup('Published!'); tempPhotos=[]; tempVideo=''; document.getElementById('thumbs').innerHTML=''; document.getElementById('vThumb').innerHTML=''; document.getElementById('approveCode').value='';
+  go('home'); notifyOwner('New Product by Owner: '+n); showPopup('Published!'); playSuccessSound(); tempPhotos=[]; tempVideo=''; document.getElementById('thumbs').innerHTML=''; document.getElementById('vThumb').innerHTML=''; document.getElementById('approveCode').value='';
 }
 loadProducts(); renderChats(); renderNotifs(); loadRealChats();
 if(currentUser){document.getElementById('loginBtn').innerText='Hi, '+currentUser.slice(-4); document.getElementById('myInfo').innerText='Logged in as: '+currentUser;}
