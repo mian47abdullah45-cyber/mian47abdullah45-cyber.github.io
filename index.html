@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,29 +30,18 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 .heroR img{width:100%;height:100%;object-fit:cover}
 .sec{padding:12px 12px 0;font-size:18px;font-weight:900}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eef2ff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.card .imgWrap{position:relative;background:#f8faff}
-.card img.main{width:100%;height:180px;object-fit:cover;display:block}
-.card video{width:100%;height:180px;object-fit:cover;background:#000;display:block}
+.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #eef2ff;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer}
+.card img.main{width:100%;height:170px;object-fit:cover;display:block}
 .card .cardBody{padding:10px}
-.card .topRow{display:flex;justify-content:space-between;align-items:center}
-.card .offTag{background:#000;color:#fff;font-size:10px;padding:3px 7px;border-radius:20px;font-weight:800}
-.card .stockTag{font-size:10px;color:#16a34a;font-weight:800}
-.gal{display:flex;gap:5px;margin-top:8px;overflow:auto}
-.gal img{width:38px;height:38px;object-fit:cover;border-radius:8px;border:2px solid #eee;cursor:pointer}
-.gal img.on{border-color:#2563eb}
-.badge{background:#2563eb;color:#fff;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:700}
-.title{font-size:13px;height:36px;overflow:hidden;margin:7px 0 4px;font-weight:700;line-height:1.3}
+.title{font-size:13px;height:36px;overflow:hidden;margin:4px 0;font-weight:700;line-height:1.3}
 .stars{font-size:11px;color:#f59e0b}
-.price{font-size:18px;font-weight:900;color:#2563eb}
-.oldPrice{font-size:11px;color:#999;text-decoration:line-through;margin-left:4px}
-.moq{font-size:11px;color:#666}.sup{font-size:11px;color:#2563eb;font-weight:700}
-.tag{font-size:11px;background:#eff6ff;border:1px solid #dbeafe;padding:4px 8px;border-radius:20px;display:inline-block;margin:4px 0}
+.price{font-size:17px;font-weight:900;color:#2563eb}
 .meta{font-size:11px;color:#666;display:flex;justify-content:space-between;margin-top:4px}
 .btnRow{display:flex;gap:5px;margin-top:9px}
-.btnRow button{flex:1;border:none;padding:10px 2px;border-radius:25px;font-size:11px;font-weight:900;cursor:pointer}
+.btnRow button{flex:1;border:none;padding:9px 2px;border-radius:25px;font-size:11px;font-weight:900;cursor:pointer}
 .wa{background:#fff;color:#2563eb;border:1px solid #2563eb!important}
 .buy{background:#000;color:#fff}.chatB{background:#2563eb;color:#fff}.payB{background:#2563eb;color:#fff}.del{background:#000;color:#fff!important}
+.copyB{background:#fff;color:#2563eb;border:1px solid #2563eb!important}
 .page{display:none}.page.on{display:block}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-between;padding:6px 2px 8px;z-index:100}
 .bottom button{background:none;border:none;font-size:9px;color:#94a3b8;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;flex:1;min-width:0}
@@ -91,14 +81,14 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 .avatar{width:46px;height:46px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0;position:relative}
 .profileDP{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #2563eb}
 .visitCard{background:#eff6ff;border:1px solid #dbeafe;border-radius:12px;padding:12px;margin:8px 0}
-/* TIER PRICE - NEW */
-.tierBox{background:#f8faff;border:1px solid #dbeafe;border-radius:10px;padding:8px;margin-top:8px}
-.tierRow{display:flex;justify-content:space-between;padding:4px 0;font-size:11px;border-bottom:1px dashed #e5e7eb}
+.tierBox{background:#f8faff;border:1px solid #dbeafe;border-radius:10px;padding:10px;margin-top:10px}
+.tierRow{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;border-bottom:1px dashed #e5e7eb}
 .tierRow:last-child{border-bottom:none}
-.tierRow b{color:#2563eb}
-.qtyRow{display:flex;gap:5px;margin-top:8px}
-.qtyBtn{flex:1;border:1px solid #ddd;background:#fff;padding:8px 2px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer}
+.qtyBtn{flex:1;border:1px solid #ddd;background:#fff;padding:9px 2px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer}
 .qtyBtn.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.galBig{display:flex;gap:8px;overflow:auto;margin-top:10px}
+.galBig img{width:70px;height:70px;object-fit:cover;border-radius:10px;border:2px solid #eee;cursor:pointer}
+.galBig img.on{border-color:#2563eb}
 </style>
 </head>
 <body>
@@ -125,13 +115,47 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <div class="hero"><div class="heroL"><h1>Real Products<br><span>OMNIX SHOP</span></h1><p style="font-size:13px;color:#cbd5e1;margin-top:8px">Owner: Mian Abdullah Gulzar</p><a href="#grid">Start Shopping</a></div><div class="heroR"><img src="file_00000000eebc820ba7494a10f2849198.png"></div></div>
 <div class="sec">Real Categories - Real Products</div>
 <div style="display:flex;gap:10px;overflow:auto;padding:10px">
-<div onclick="filterCat('Electronics',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">ELECTRONICS</b><br><small style="font-size:10px;color:#2563eb">Real Products</small></div>
-<div onclick="filterCat('Watches',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">WATCHES</b><br><small style="font-size:10px;color:#2563eb">Real Products</small></div>
-<div onclick="filterCat('Fashion',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">FASHION</b><br><small style="font-size:10px;color:#2563eb">Real Products</small></div>
-<div onclick="filterCat('Beauty',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">BEAUTY</b><br><small style="font-size:10px;color:#2563eb">Real Products</small></div>
+<div onclick="filterCat('Electronics',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">ELECTRONICS</b></div>
+<div onclick="filterCat('Watches',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">WATCHES</b></div>
+<div onclick="filterCat('Fashion',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">FASHION</b></div>
+<div onclick="filterCat('Beauty',null)" style="min-width:140px;background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">BEAUTY</b></div>
 </div>
-<div class="sec" id="secTitle">Products in OMNIX SHOP - More Quantity = Less Price</div>
+<div class="sec" id="secTitle">Products in OMNIX SHOP - Tap Product for Full Details</div>
 <div id="grid" class="grid"><p style="padding:20px">Loading products...</p></div>
+</div>
+<div id="p-detail" class="page">
+<div style="padding:10px;display:flex;gap:8px"><button onclick="go('home')" style="padding:8px 16px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800">← Back</button><button onclick="copyProduct(detailIndex)" style="padding:8px 16px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:20px;font-weight:800">📋 Copy Product</button><button onclick="copyLinkOnly()" style="padding:8px 16px;background:#2563eb;color:#fff;border:none;border-radius:20px;font-weight:800">🔗 Copy Link</button></div>
+<div style="background:#fff;margin:0 10px 10px;border-radius:16px;overflow:hidden">
+<img id="detailMain" src="" style="width:100%;height:320px;object-fit:cover;display:block">
+<div id="detailGal" class="galBig" style="padding:10px"></div>
+<div id="detailVideoBox" style="padding:0 10px 10px"></div>
+</div>
+<div style="background:#fff;margin:10px;padding:14px;border-radius:14px">
+<div style="display:flex;justify-content:space-between"><span style="background:#2563eb;color:#fff;font-size:11px;padding:4px 10px;border-radius:20px">Verified Supplier</span><span style="font-size:11px;color:#16a34a;font-weight:800">● In Stock</span></div>
+<h2 id="detailName" style="margin:8px 0">Product Name</h2>
+<p id="detailStars" style="color:#f59e0b;font-size:13px"></p>
+<p style="margin:6px 0"><span id="detailPrice" style="font-size:22px;font-weight:900;color:#2563eb">PKR 0</span> <span style="font-size:12px;color:#666">/ 1 Piece</span></p>
+<div id="detailTier" class="tierBox"></div>
+<div style="margin-top:12px"><b>Select Quantity:</b><div style="display:flex;gap:6px;margin-top:8px"><button class="qtyBtn on" onclick="selectDetailQty(1,this)">1 Pc</button><button class="qtyBtn" onclick="selectDetailQty(10,this)">10 Pcs</button><button class="qtyBtn" onclick="selectDetailQty(50,this)">50 Pcs</button><button class="qtyBtn" onclick="selectDetailQty(100,this)">100 Pcs</button></div>
+<p id="detailTotal" style="font-size:15px;margin-top:10px"></p>
+<p id="detailSave" style="font-size:12px;color:#16a34a;font-weight:800"></p>
+</div>
+</div>
+<div style="background:#fff;margin:10px;padding:14px;border-radius:14px">
+<h3>Product Details</h3><p id="detailDesc" style="font-size:13px;color:#555;margin-top:6px"></p>
+<p id="detailMeta" style="font-size:13px;margin-top:8px"></p>
+</div>
+<div style="background:#fff;margin:10px;padding:14px;border-radius:14px">
+<h3>Supplier Information</h3><p id="detailSupplier" style="font-size:13px;margin-top:6px"></p>
+<p style="font-size:12px;color:#666;margin-top:6px">📦 Shipping Cost: Contact Supplier - Supplier will tell shipping cost.</p>
+<button onclick="contactSupplierShip()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:8px">Contact Supplier for Shipping Cost</button>
+</div>
+<div style="background:#fff;margin:10px;padding:14px;border-radius:14px">
+<button onclick="copyProduct(detailIndex)" style="width:100%;padding:12px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:22px;font-weight:800;margin-bottom:8px">📋 Copy Product Link - Share Karo</button>
+<button onclick="openBuy(detailIndex)" style="width:100%;padding:13px;background:#000;color:#fff;border:none;border-radius:22px;font-weight:800">Buy Now</button>
+<div style="display:flex;gap:8px;margin-top:8px"><button onclick="doWhatsApp(detailIndex)" style="flex:1;padding:12px;background:#fff;color:#2563eb;border:1px solid #2563eb;border-radius:22px;font-weight:800">WhatsApp</button><button onclick="openChat(detailIndex)" style="flex:1;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Chat</button></div>
+<button onclick="go('pay');updateOrderWithQty(detailIndex,selectedQty)" style="width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:8px">Pay - All Banks / Cash</button>
+</div>
 </div>
 <div id="p-cat" class="page"><h2 style="padding:12px">Categories</h2><div id="gridCat" class="grid"></div></div>
 <div id="p-sell" class="page">
@@ -141,19 +165,18 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <select id="sCountry"><option value="PK|Pakistan">Pakistan - PK</option><option value="AE|UAE">UAE - AE</option><option value="SA|Saudi Arabia">Saudi Arabia - SA</option><option value="IN|India">India - IN</option><option value="GB|UK">UK - GB</option><option value="US|USA">USA - US</option><option value="CN|China">China - CN</option><option value="TR|Turkey">Turkey - TR</option></select>
 <input id="approveCode" placeholder="Seller Code *" type="password">
 <input id="pName" placeholder="Product Name *">
-<!-- TIER PRICE INPUTS - NEW -->
 <div style="background:#eff6ff;border:1px solid #dbeafe;border-radius:12px;padding:12px;margin:6px 0">
 <h3 style="font-size:14px">💰 Tier Price - More Quantity = Less Price</h3>
 <p style="font-size:11px;color:#666">Example: 1 piece = 1000, 10 pieces = 900, 50 pieces = 750</p>
 <input id="pPrice1" placeholder="Price for 1 Piece * Example: 1000">
-<input id="pPrice10" placeholder="Price for 10 Pieces - Per Piece * Example: 900 - Discount">
-<input id="pPrice50" placeholder="Price for 50 Pieces - Per Piece * Example: 750 - More Discount">
-<input id="pPrice100" placeholder="Price for 100 Pieces - Per Piece * Example: 650 - Best Price">
+<input id="pPrice10" placeholder="Price for 10 Pieces - Per Piece * Example: 900">
+<input id="pPrice50" placeholder="Price for 50 Pieces - Per Piece * Example: 750">
+<input id="pPrice100" placeholder="Price for 100 Pieces - Per Piece * Example: 650">
 </div>
 <input id="pMoq" placeholder="Min Order * Example: 1">
 <select id="pCat"><option>Fashion</option><option>Electronics</option><option>Watches</option><option>Beauty</option><option>Home</option><option>Sports</option><option>Bags</option></select>
 <textarea id="pDesc" placeholder="Description"></textarea>
-<p style="font-size:12px;background:#eff6ff;padding:8px;border-radius:8px">📦 Shipping Cost: Contact Supplier - Buyer will contact supplier for shipping cost. Supplier will tell shipping cost.</p>
+<p style="font-size:12px;background:#eff6ff;padding:8px;border-radius:8px">📦 Shipping Cost: Contact Supplier - Buyer will contact supplier for shipping cost.</p>
 <div class="upBox" onclick="document.getElementById('pFiles').click()"><div style="font-size:28px">📷</div><b>Tap - Add Photos (1-4)</b><div id="thumbs" class="thumbs"></div><input type="file" id="pFiles" accept="image/*" multiple style="display:none"></div>
 <div class="upBox" style="margin-top:10px" onclick="document.getElementById('pVideo').click()"><div style="font-size:28px">🎬</div><b>Tap - Add Short Video (Under 5MB)</b><div id="vThumb" class="thumbs"></div><input type="file" id="pVideo" accept="video/*" style="display:none"></div>
 <p id="videoInfo" style="font-size:11px;color:#2563eb"></p>
@@ -238,7 +261,7 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 </div>
 </div>
 <div class="modal" id="loginModal"><div><h2>Login to OMNIX SHOP</h2><button onclick="loginGoogle()" style="background:#fff!important;color:#111!important;border:1px solid #ddd!important">Continue with Google</button><p style="text-align:center;font-size:12px;color:#999;margin:8px 0">OR</p><select id="loginCountry"><option value="+92">Pakistan +92</option><option value="+91">India +91</option><option value="+971">UAE +971</option><option value="+966">Saudi +966</option></select><input id="loginPhone" placeholder="Enter Mobile Number"><button onclick="sendOTP()">Send OTP Code</button><input id="loginOTP" placeholder="Enter OTP - Demo: 1234"><button onclick="verifyOTP()" style="background:#000">Verify and Login</button><button onclick="closeLogin()" style="background:#eee;color:#111">Close</button></div></div>
-<div class="modal" id="buyModal"><div><h2>Buy Product - Tier Price</h2><p id="buyInfo"></p><p id="buyTierInfo" style="font-size:12px;background:#eff6ff;padding:10px;border-radius:10px"></p><p style="font-size:12px">Select Quantity:</p><div id="buyQtyRow" style="display:flex;gap:5px;margin:8px 0"></div><p style="font-size:13px">Total: <b id="buyTotal" style="color:#2563eb">PKR 0</b> <span style="font-size:11px;color:#666">+ Shipping - Supplier will tell</span></p><input id="bName" placeholder="Your Name *"><input id="bPhone" placeholder="Your Number *"><input id="bAddr" placeholder="Your City / Address *"><p style="font-size:12px;background:#eff6ff;padding:8px;border-radius:8px">Secure Payment: Money stays safe with OMNIX! Shipping cost will be confirmed by supplier.</p><button onclick="confirmBuy()">Confirm Order</button><button onclick="go('pay');closeBuy()" style="background:#000">Pay with All Banks / Cash</button><button onclick="closeBuy()" style="background:#000">Close</button></div></div>
+<div class="modal" id="buyModal"><div><h2>Buy Product - Tier Price</h2><p id="buyInfo"></p><p id="buyTierInfo" style="font-size:12px;background:#eff6ff;padding:10px;border-radius:10px"></p><p style="font-size:12px">Select Quantity:</p><div id="buyQtyRow" style="display:flex;gap:5px;margin:8px 0"></div><p style="font-size:13px">Total: <b id="buyTotal" style="color:#2563eb">PKR 0</b> <span style="font-size:11px;color:#666">+ Shipping - Supplier will tell</span></p><input id="bName" placeholder="Your Name *"><input id="bPhone" placeholder="Your Number *"><input id="bAddr" placeholder="Your City / Address *"><p style="font-size:12px;background:#eff6ff;padding:8px;border-radius:8px">Secure Payment: Money stays safe with OMNIX! Shipping cost will be confirmed by supplier.</p><button onclick="confirmBuy()">Confirm Order</button><button onclick="copyProduct(buyIndex)" style="background:#fff;color:#2563eb;border:2px solid #2563eb">📋 Copy Product</button><button onclick="go('pay');closeBuy()" style="background:#000">Pay with All Banks / Cash</button><button onclick="closeBuy()" style="background:#000">Close</button></div></div>
 <nav class="bottom">
 <button class="on" onclick="go('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg><span>Home</span></button>
 <button onclick="go('cat',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Categories</span></button>
@@ -264,8 +287,7 @@ let banksByCountry = {
  TR: [{name:'Ziraat Bank',num:'TR001234567890',holder:'Mian Abdullah Gulzar'},{name:'VakifBank',num:'TR009876543210',holder:'Mian Abdullah Gulzar'},{name:'Cash on Delivery',num:'Pay on Delivery',holder:'Pay When Product Arrives'}]
 };
 let selectedPayMethod='JazzCash'; let myOrders=JSON.parse(localStorage.getItem('omnix_orders')||'[]');
-let selectedQty=1; let selectedUnitPrice=0;
-// TIER PRICE FUNCTIONS
+let selectedQty=1; let selectedUnitPrice=0; let detailIndex=0;
 function getTiers(p){
   let p1=parseInt(p.price1||p.price||0)||0;
   let p10=parseInt(p.price10||0)||0;
@@ -287,22 +309,79 @@ function getDiscount(p,price){
   if(!p1||!price||price>=p1) return 0;
   return Math.round((1-price/p1)*100);
 }
-function selectQtyOnCard(idx,qty,el){
-  let p=products[idx];
-  let price=getPriceForQty(p,qty);
-  let total=price*qty;
-  let disc=getDiscount(p,price);
-  let totalEl=document.getElementById('total_'+(p._id||idx));
-  if(totalEl) totalEl.innerHTML=`Total for ${qty} pcs: <b style="color:#2563eb">PKR ${total}</b> ${disc>0?`<span style="background:#000;color:#fff;padding:2px 7px;border-radius:10px;font-size:10px">-${disc}% OFF</span>`:''} <br><span style="font-size:11px;color:#666">Per Piece: PKR ${price} + Shipping - Supplier will tell</span>`;
-  let parent=el.parentElement;
-  parent.querySelectorAll('.qtyBtn').forEach(b=>b.classList.remove('on'));
-  el.classList.add('on');
-  selectedQty=qty; selectedUnitPrice=price;
-  updateOrderWithQty(idx,qty);
+// COPY PRODUCT - NEW
+function copyProduct(i){
+  let p=products[i];
+  if(!p){ showPopup('Select a product first!'); return; }
+  let tiers=getTiers(p);
+  let text="OMNIX SHOP - "+p.name+"\nPrice: PKR "+tiers[0].price+" / 1 Piece\n10 Pcs: PKR "+tiers[1].price+" / piece\n50 Pcs: PKR "+tiers[2].price+" / piece\n100 Pcs: PKR "+tiers[3].price+" / piece\nSeller: "+p.seller+"\nShipping: Contact Supplier\nOrder on OMNIX SHOP - "+window.location.href;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>{ showPopup('Copied! Ab WhatsApp par paste kar ke kisi ko bhi bhejo!'); playSuccessSound(); });
+  } else { showPopup(text); }
+}
+function copyLinkOnly(){
+  let text=window.location.href;
+  if(navigator.clipboard) navigator.clipboard.writeText(text).then(()=>{ showPopup('Link Copied! Ab share kar do!'); playSuccessSound(); });
+  else showPopup(text);
+}
+function openDetail(i){
+  detailIndex=i; let p=products[i];
+  let tiers=getTiers(p);
+  let imgs=p.imgs||[];
+  let first=imgs[0]||'https://via.placeholder.com/600?text=OMNIX';
+  document.getElementById('detailMain').src=first;
+  let galHtml='';
+  imgs.forEach((im,gi)=>{
+    galHtml+=`<img src="${im}" class="${gi==0?'on':''}" onclick="changeDetailPic('${im}',this)">`;
+  });
+  document.getElementById('detailGal').innerHTML=galHtml;
+  let vBox=document.getElementById('detailVideoBox');
+  if(p.video){ vBox.innerHTML=`<video src="${p.video}" controls playsinline style="width:100%;height:220px;border-radius:12px;background:#000"></video>`; } else { vBox.innerHTML=''; }
+  document.getElementById('detailName').innerText=p.name;
+  let rating=(4.5 + (i%5)*0.1).toFixed(1);
+  document.getElementById('detailStars').innerText=`★★★★★ ${rating} (${(p.sold||0)+12} Reviews) - ${p.sold||0} Sold`;
+  document.getElementById('detailPrice').innerText='PKR '+tiers[0].price;
+  let tierHtml='<b style="font-size:14px">💰 Tier Price - More Quantity = Less Price</b>';
+  tiers.forEach(t=>{
+    let disc=getDiscount(p,t.price);
+    tierHtml+=`<div class="tierRow"><span>${t.qty} Pieces</span><span><b style="color:#2563eb">PKR ${t.price} / piece</b> ${disc>0?`<span style="background:#000;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px">-${disc}% OFF</span>`:''}</span></div>`;
+  });
+  document.getElementById('detailTier').innerHTML=tierHtml;
+  document.getElementById('detailDesc').innerText=p.desc||p.name+' - High Quality Real Product from OMNIX SHOP. Best price with bulk discount.';
+  document.getElementById('detailMeta').innerHTML=`Category: <b>${p.cat}</b> | Min. Order: <b>${p.moq||'1'} Piece</b> | Country: <b>${getFlag(p.country)}</b> | Posted: ${timeAgo(p.date)}`;
+  document.getElementById('detailSupplier').innerHTML=`Supplier: <b>${p.seller}</b><br>Country: <b>${getFlag(p.country)}</b><br>Verified Supplier - OMNIX SHOP`;
+  selectedQty=1; selectedUnitPrice=tiers[0].price;
+  updateDetailTotal();
+  document.querySelectorAll('#p-detail .qtyBtn').forEach((b,idx)=>{ b.classList.toggle('on', idx==0); });
+  go('detail');
+  window.scrollTo(0,0);
   playClickSound();
 }
+function changeDetailPic(src,el){
+  document.getElementById('detailMain').src=src;
+  document.querySelectorAll('#detailGal img').forEach(i=>i.classList.remove('on'));
+  el.classList.add('on');
+}
+function selectDetailQty(qty,el){
+  selectedQty=qty;
+  let p=products[detailIndex];
+  selectedUnitPrice=getPriceForQty(p,qty);
+  document.querySelectorAll('#p-detail .qtyBtn').forEach(b=>b.classList.remove('on'));
+  if(el) el.classList.add('on');
+  updateDetailTotal();
+  updateOrderWithQty(detailIndex,qty);
+  playClickSound();
+}
+function updateDetailTotal(){
+  let p=products[detailIndex]; if(!p) return;
+  let total=selectedQty*selectedUnitPrice;
+  let p1=parseInt(p.price1||p.price||0)||0;
+  let save=(p1*selectedQty)-total;
+  document.getElementById('detailTotal').innerHTML=`Total for ${selectedQty} pcs: <b style="color:#2563eb">PKR ${total}</b> <span style="font-size:12px;color:#666">+ Shipping - Supplier will tell</span>`;
+  document.getElementById('detailSave').innerText= save>0 ? `You Save: PKR ${save} - Discount Applied!` : 'Single Piece Price - Select 10+ for Discount!';
+}
 function updateOrderWithQty(idx,qty){
-  let p=products[idx]; buyIndex=idx;
+  let p=products[idx]; if(!p) return; buyIndex=idx;
   let price=getPriceForQty(p,qty);
   let total=price*qty;
   selectedQty=qty; selectedUnitPrice=price;
@@ -434,7 +513,7 @@ function saveLocal(){localStorage.setItem('omnix_products',JSON.stringify(produc
 function cleanPhone(p){p=(p||'').replace(/\D/g,''); if(p.startsWith('0')) p='92'+p.slice(1); return p;}
 function timeAgo(dStr){if(!dStr) return 'Just now'; let d=new Date(dStr); let diff=Math.floor((new Date()-d)/1000); if(diff<60) return 'Just now'; if(diff<3600) return Math.floor(diff/60)+' min ago'; if(diff<86400) return Math.floor(diff/3600)+' hours ago'; return Math.floor(diff/86400)+' days ago';}
 function getStatus(chatId){ let h=0; for(let i=0;i<chatId.length;i++) h+=chatId.charCodeAt(i); return (h%3!==0) ? 'Online' : 'Offline'; }
-function filterCat(cat,btn){currentFilter=cat; document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); let t=document.getElementById('secTitle'); if(cat=='All') t.innerText='Products in OMNIX SHOP - More Quantity = Less Price'; else if(cat=='Deals') t.innerText="Today's Deals"; else if(cat=='Best') t.innerText='Best Sellers'; else if(cat=='New') t.innerText='New Arrivals'; else t.innerText=cat+' Products'; go('home'); render(); playClickSound();}
+function filterCat(cat,btn){currentFilter=cat; document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); let t=document.getElementById('secTitle'); if(cat=='All') t.innerText='Products in OMNIX SHOP - Tap Product for Full Details'; else if(cat=='Deals') t.innerText="Today's Deals"; else if(cat=='Best') t.innerText='Best Sellers'; else if(cat=='New') t.innerText='New Arrivals'; else t.innerText=cat+' Products'; go('home'); render(); playClickSound();}
 function notifyOwner(t){notifs.unshift(t+' - '+new Date().toLocaleTimeString()); renderNotifs(); playNotifSound();}
 function renderNotifs(){let h=''; if(notifs.length==0) h='<p style="font-size:13px;color:#999">No notifications yet</p>'; notifs.forEach(n=>{h+='<div class="notif">'+n+'</div>';}); document.getElementById('notifList').innerHTML=h; document.getElementById('notifCount').innerText=notifs.length;}
 function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on')); let pg=document.getElementById('p-'+id); if(pg) pg.classList.add('on'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); let homeOnly=document.getElementById('homeOnly'); if(homeOnly) homeOnly.style.display = (id==='home' || id==='cat') ? 'block' : 'none'; if(id==='mylist') renderMyList(); if(id==='msg'){ backToList(); loadAllChats(); } if(id==='my'){ loadProfile(); showVisitStats(); } window.scrollTo(0,0); playClickSound();}
@@ -445,24 +524,16 @@ function render(){
   let filtered=products.filter(p=>{if(q && !p.name.toLowerCase().includes(q)) return false; if(currentFilter=='All') return true; if(currentFilter=='Deals') return true; if(currentFilter=='Best') return true; if(currentFilter=='New'){let d=new Date(p.date); return (new Date()-d)/(1000*60*60*24)<7;} return p.cat==currentFilter;});
   filtered.forEach(p=>{
     let i=products.indexOf(p); let imgs=p.imgs||[]; let first=imgs[0]||'https://via.placeholder.com/600?text=OMNIX';
-    let gal=''; imgs.forEach((im,gi)=>{ gal+=`<img src="${im}" class="${gi==0?'on':''}" onclick="changePic('${p._id||i}','${im}',this)">`; });
-    let media=''; if(p.video){ media=`<video src="${p.video}" controls playsinline preload="metadata" poster="${first}"></video>`; } else { media=`<img id="main_${p._id||i}" class="main" src="${first}">`; }
     let tiers=getTiers(p);
     let p1=tiers[0].price;
-    let tierHtml='<div class="tierBox"><b style="font-size:12px">💰 Tier Price - More = Less Price</b>';
-    tiers.forEach(t=>{
-      let disc=getDiscount(p,t.price);
-      tierHtml+=`<div class="tierRow"><span>${t.qty} Pieces</span><span><b>PKR ${t.price} / piece</b> ${disc>0?`<span style="background:#000;color:#fff;padding:2px 6px;border-radius:10px;font-size:10px">-${disc}% OFF</span>`:''}</span></div>`;
-    });
-    tierHtml+='</div>';
     let rating=(4.5 + (i%5)*0.1).toFixed(1);
-    html+=`<div class="card"><div class="imgWrap">${media}<div style="position:absolute;top:8px;left:8px"><span class="badge">Verified</span></div><div style="position:absolute;top:8px;right:8px"><span class="offTag">Bulk Discount</span></div></div><div class="cardBody"><div class="topRow"><span class="stockTag">● In Stock</span><span style="font-size:11px;color:#666">${p.sold||0} Sold</span></div>${imgs.length>1?'<div class="gal">'+gal+'</div>':''}<div class="title">${p.name}</div><div class="stars">★★★★★ ${rating} (${(p.sold||0)+12} Reviews)</div><div style="margin-top:4px"><span class="price">PKR ${p1}</span><span style="font-size:11px;color:#666"> / 1 Piece</span></div>${tierHtml}<div style="font-size:11px;font-weight:800;margin-top:8px">Select Quantity:</div><div class="qtyRow"><button class="qtyBtn on" onclick="selectQtyOnCard(${i},1,this)">1 Pc</button><button class="qtyBtn" onclick="selectQtyOnCard(${i},10,this)">10 Pcs</button><button class="qtyBtn" onclick="selectQtyOnCard(${i},50,this)">50 Pcs</button><button class="qtyBtn" onclick="selectQtyOnCard(${i},100,this)">100 Pcs</button></div><div id="total_${p._id||i}" style="font-size:12px;margin-top:6px">Total for 1 pc: <b style="color:#2563eb">PKR ${p1}</b><br><span style="font-size:11px;color:#666">+ Shipping - Supplier will tell</span></div><div class="tag">${getFlag(p.country)} - Free Delivery</div><div class="moq">Min. Order: ${p.moq||'1'} Piece</div><div class="sup">Supplier: ${p.seller}</div><div class="meta"><span>${timeAgo(p.date)}</span><span>📦 Shipping: Contact Supplier</span></div><div class="btnRow"><button class="wa" onclick="doWhatsApp(${i})">WhatsApp</button><button class="buy" onclick="openBuy(${i})">Buy Now</button></div><div class="btnRow"><button class="chatB" onclick="openChat(${i})">Chat</button></div><div class="btnRow"><button class="payB" onclick="go('pay');updateOrderWithQty(${i},selectedQty||1)">Pay</button></div></div></div>`;
+    html+=`<div class="card" onclick="openDetail(${i})"><img class="main" src="${first}"><div class="cardBody"><div class="title">${p.name}</div><div class="stars">★★★★★ ${rating}</div><div style="margin-top:4px"><span class="price">PKR ${p1}</span></div><div class="meta"><span>${p.sold||0} Sold</span><span>${getFlag(p.country)}</span></div><div style="display:flex;gap:6px;margin-top:8px"><button onclick="event.stopPropagation();copyProduct(${i})" style="flex:1;padding:8px;background:#fff;color:#2563eb;border:1px solid #2563eb;border-radius:20px;font-weight:800;font-size:11px">📋 Copy</button><button onclick="event.stopPropagation();openDetail(${i})" style="flex:1;padding:8px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800;font-size:11px">View Details →</button></div></div></div>`;
   });
   document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No products yet - Owner will list soon!</p>';
   document.getElementById('gridCat').innerHTML=html; renderMyList();
 }
 function updateOrder(i){ updateOrderWithQty(i,1); }
-function renderMyList(){ let my = products.filter(p=> p.sellerId===myChatId || p.sellerPhone===currentUser); let html=''; my.forEach(p=>{ let i=products.indexOf(p); let first=(p.imgs&&p.imgs[0])||'https://via.placeholder.com/600?text=OMNIX'; let tiers=getTiers(p); html+=`<div class="card"><div class="imgWrap"><img class="main" src="${first}"></div><div class="cardBody"><span class="badge" style="background:#000">My Product</span><div class="title">${p.name}</div><div class="price">PKR ${tiers[0].price} / 1 Pc</div><div style="font-size:11px">10 Pcs: PKR ${tiers[1].price} | 50 Pcs: PKR ${tiers[2].price} | 100 Pcs: PKR ${tiers[3].price}</div><div class="meta"><span>${timeAgo(p.date)}</span><span>${p.sold||0} Sold</span></div><div class="btnRow"><button class="del" onclick="deleteProduct(${i})">Delete</button></div></div></div>`; }); document.getElementById('myGrid').innerHTML=html||'<p style="padding:20px;text-align:center">You have not listed any product yet.<br>Go to Sell and list one!</p>'; document.getElementById('myCount').innerText='Total: '+my.length+' Products - Only Yours'; document.getElementById('myCount2').innerText=my.length; }
+function renderMyList(){ let my = products.filter(p=> p.sellerId===myChatId || p.sellerPhone===currentUser); let html=''; my.forEach(p=>{ let i=products.indexOf(p); let first=(p.imgs&&p.imgs[0])||'https://via.placeholder.com/600?text=OMNIX'; let tiers=getTiers(p); html+=`<div class="card" onclick="openDetail(${i})"><img class="main" src="${first}"><div class="cardBody"><div class="title">${p.name}</div><div class="price">PKR ${tiers[0].price} / 1 Pc</div><div style="font-size:11px">10 Pcs: PKR ${tiers[1].price} | 50 Pcs: PKR ${tiers[2].price}</div><div class="meta"><span>${timeAgo(p.date)}</span><span>${p.sold||0} Sold</span></div><div class="btnRow"><button onclick="event.stopPropagation();copyProduct(${i})" class="copyB">📋 Copy</button><button class="del" onclick="event.stopPropagation();deleteProduct(${i})">Delete</button></div></div></div>`; }); document.getElementById('myGrid').innerHTML=html||'<p style="padding:20px;text-align:center">You have not listed any product yet.<br>Go to Sell and list one!</p>'; document.getElementById('myCount').innerText='Total: '+my.length+' Products - Only Yours'; document.getElementById('myCount2').innerText=my.length; }
 async function deleteProduct(i){ let p=products[i]; if(!confirm('Delete this product? '+p.name)) return; try{ if(db && p._id){ await db.collection('products').doc(p._id).delete(); } }catch(e){} products.splice(i,1); saveLocal(); render(); showPopup('Deleted!'); }
 function loadProducts(){ if(!db){ products=JSON.parse(localStorage.getItem('omnix_products')||'[]'); render(); return; } db.collection('products').orderBy('date','desc').onSnapshot(snap=>{ products=[]; snap.forEach(doc=>{let d=doc.data(); d._id=doc.id; products.push(d);}); render(); }, err=>{ products=JSON.parse(localStorage.getItem('omnix_products')||'[]'); render(); }); }
 function doWhatsApp(i){let p=products[i]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("Hi "+p.seller+", I want to buy from OMNIX SHOP: "+p.name+" - Qty: "+selectedQty+" - Price: PKR "+selectedUnitPrice+" per piece - What is shipping cost?"); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); playMessageSound();}
@@ -569,7 +640,8 @@ async function publish(){
   let pr10=document.getElementById('pPrice10').value.trim()||pr1;
   let pr50=document.getElementById('pPrice50').value.trim()||pr10;
   let pr100=document.getElementById('pPrice100').value.trim()||pr50;
-  let newP={name:n,price:pr1,price1:pr1,price10:pr10,price50:pr50,price100:pr100,ship:'Contact Supplier',moq:moq,cat:ct,seller:seller,phone:sPhone,sellerPhone:sPhone,sellerId:myChatId,country:country,imgs:tempPhotos,video:tempVideo||"",date:new Date().toISOString(),sold:0};
+  let desc=document.getElementById('pDesc').value.trim();
+  let newP={name:n,price:pr1,price1:pr1,price10:pr10,price50:pr50,price100:pr100,desc:desc,ship:'Contact Supplier',moq:moq,cat:ct,seller:seller,phone:sPhone,sellerPhone:sPhone,sellerId:myChatId,country:country,imgs:tempPhotos,video:tempVideo||"",date:new Date().toISOString(),sold:0};
   document.getElementById('pubBtn').innerText='Publishing...';
   try{
     if(db){
@@ -580,7 +652,7 @@ async function publish(){
     } else { products.unshift(newP); saveLocal(); render(); }
   }catch(e){ products.unshift(newP); saveLocal(); render(); }
   document.getElementById('pubBtn').innerText='Publish Product';
-  go('mylist'); showPopup('Published! Tier Price Saved! 1 Pc = '+pr1+', 10 Pcs = '+pr10+', 50 Pcs = '+pr50); playSuccessSound(); tempPhotos=[]; tempVideo=''; document.getElementById('thumbs').innerHTML=''; document.getElementById('vThumb').innerHTML=''; document.getElementById('videoInfo').innerText=''; document.getElementById('approveCode').value='';
+  go('mylist'); showPopup('Published! Tier Price Saved!'); playSuccessSound(); tempPhotos=[]; tempVideo=''; document.getElementById('thumbs').innerHTML=''; document.getElementById('vThumb').innerHTML=''; document.getElementById('videoInfo').innerText=''; document.getElementById('approveCode').value='';
 }
 trackVisit();
 loadProducts(); renderChats(); renderNotifs(); loadAllChats(); loadBanks(); loadProfile();
