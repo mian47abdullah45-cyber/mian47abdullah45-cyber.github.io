@@ -25,13 +25,13 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 .heroLeft{flex:1;padding:18px}
 .heroLeft h1{font-size:26px}.heroLeft h1 span{color:#60a5fa}
 .heroLeft a{background:#2563eb;color:#fff;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:800;display:inline-block;margin-top:12px}
-.heroRight{width:45%;background:#111827;display:flex;align-items:center;justify-content:center}
-.heroRight img{width:100%;height:100%;object-fit:cover}
+.heroRight{width:45%;background:#111827}
+.heroRight img{width:100%;height:100%;object-fit:cover;display:block}
 .compSec{padding:12px}
 .compTitle{font-size:18px;font-weight:900;color:#0a0f1e;margin-bottom:10px}
 .compRow{display:flex;gap:10px;overflow:auto}
 .compFrame{min-width:150px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;text-align:center;padding-bottom:10px}
-.compFrame img{width:100%;height:100px;object-fit:cover}
+.compFrame img{width:100%;height:100px;object-fit:cover;display:block}
 .compFrame b{font-size:13px;display:block;margin-top:6px}
 .compFrame span{background:#2563eb;color:#fff;font-size:10px;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:4px}
 .sec{padding:12px 12px 0;font-size:18px;font-weight:900;color:#0a0f1e}
@@ -84,7 +84,6 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <div class="topbar"><span>OMNIX SHOP</span><span onclick="go('notif')">🔔 <span id="notifCount">0</span> | <span onclick="openLogin()" id="loginBtn">Sign In</span></span></div>
 <div style="display:flex;align-items:center;gap:12px"><div class="logo">OMNIX<span> SHOP</span></div><div class="search" style="flex:1"><input id="q" placeholder="Search in OMNIX SHOP" oninput="render()"><button>Search</button></div></div>
 </header>
-<!-- SIRF HOME PE DIKHEGA - BAQI PAGE PE NAHI -->
 <div id="homeOnly">
 <div class="hadithTicker"><span>The truthful merchant will be with the Prophets, the truthful, and the martyrs. - Hadith - OMNIX SHOP - Owner: Mian Abdullah Gulzar -</span></div>
 <div class="subnav">
@@ -98,14 +97,18 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 </div>
 </div>
 <div id="p-home" class="page on">
-<div class="hero"><div class="heroLeft"><h1>Real Products<br><span>OMNIX SHOP</span></h1><a href="#grid">Start Shopping →</a><br><small style="color:#93c5fd">Owner: Mian Abdullah Gulzar</small></div><div class="heroRight"><img src="owner.jpg?v=5" onerror="this.style.display='none'"></div></div>
+<!-- HERO - TUMHARI PIC - AGAR NA HO TO SHOP PIC -->
+<div class="hero"><div class="heroLeft"><h1>Real Products<br><span>OMNIX SHOP</span></h1><a href="#grid">Start Shopping →</a><br><small style="color:#93c5fd">Owner: Mian Abdullah Gulzar</small></div><div class="heroRight"><img src="owner.jpg?v=6" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80'"></div></div>
+<!-- COMPANIES - MERI MARZI SE REAL PICS -->
 <div class="compSec">
 <div class="compTitle">Our Companies - Real Suppliers</div>
 <div class="compRow">
-<div class="compFrame"><img src="owner.jpg?v=5" onerror="this.src='https://via.placeholder.com/300?text=OMNIX'"><b>OMNIX FASHION</b><span>Real Supplier</span></div>
-<div class="compFrame"><img src="owner.jpg?v=5" onerror="this.src='https://via.placeholder.com/300?text=OMNIX'"><b>OMNIX ELECTRONICS</b><span>Real Supplier</span></div>
-<div class="compFrame"><img src="owner.jpg?v=5" onerror="this.src='https://via.placeholder.com/300?text=OMNIX'"><b>OMNIX GENERAL STORE</b><span>Real Supplier</span></div>
-<div class="compFrame"><img src="owner.jpg?v=5" onerror="this.src='https://via.placeholder.com/300?text=OMNIX'"><b>OMNIX LIFESTYLE</b><span>Real Supplier</span></div>
+<div class="compFrame"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=80" onerror="this.src='owner.jpg'"><b>OMNIX FASHION</b><span>Real Supplier</span></div>
+<div class="compFrame"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80" onerror="this.src='owner.jpg'"><b>OMNIX ELECTRONICS</b><span>Real Supplier</span></div>
+<div class="compFrame"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80" onerror="this.src='owner.jpg'"><b>OMNIX GENERAL STORE</b><span>Real Supplier</span></div>
+<div class="compFrame"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" onerror="this.src='owner.jpg'"><b>OMNIX LIFESTYLE</b><span>Real Supplier</span></div>
+<div class="compFrame"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80" onerror="this.src='owner.jpg'"><b>OMNIX WATCHES</b><span>Real Supplier</span></div>
+<div class="compFrame"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80" onerror="this.src='owner.jpg'"><b>OMNIX BAGS</b><span>Real Supplier</span></div>
 </div>
 </div>
 <div class="sec" id="secTitle">Products in OMNIX SHOP</div>
@@ -146,10 +149,10 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 </div>
 <div id="p-notif" class="page">
 <h2 style="padding:12px">Notifications</h2>
-<div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div id="notifList"><p style="font-size:13px;color:#999">No notifications yet</p></div><button onclick="testSounds()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Test All Sounds - Message / Notification / Success</button></div>
+<div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div id="notifList"><p style="font-size:13px;color:#999">No notifications yet</p></div><button onclick="testSounds()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Test All Sounds</button></div>
 </div>
 <div id="p-my" class="page">
-<div style="background:#fff;margin:10px;padding:16px;border-radius:12px;text-align:center"><img src="owner.jpg?v=5" onerror="this.style.display='none'" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #2563eb"><h2>Mian Abdullah Gulzar</h2><span style="background:#dbeafe;color:#1e3a8a;padding:3px 10px;border-radius:15px;font-size:12px">Verified Owner - OMNIX SHOP</span><p style="font-size:13px;color:#555;margin-top:8px">Founder and Owner - OMNIX SHOP</p></div>
+<div style="background:#fff;margin:10px;padding:16px;border-radius:12px;text-align:center"><img src="owner.jpg?v=6" onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400'" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #2563eb"><h2>Mian Abdullah Gulzar</h2><span style="background:#dbeafe;color:#1e3a8a;padding:3px 10px;border-radius:15px;font-size:12px">Verified Owner - OMNIX SHOP</span><p style="font-size:13px;color:#555;margin-top:8px">Founder and Owner - OMNIX SHOP</p></div>
 <div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><h3>My Account</h3><p id="myInfo" style="font-size:13px">Not logged in</p><button onclick="openLogin()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Login Now</button></div>
 </div>
 <div class="modal" id="loginModal"><div>
@@ -194,13 +197,12 @@ function showPopup(msg){ document.getElementById('popupMsg').innerText=msg; docu
 function closePopup(){ document.getElementById('omnixPopup').style.display='none'; }
 function copyText(t){ navigator.clipboard.writeText(t).then(()=>{ showPopup('Copied: '+t); }); }
 function sendProof(){ let n=document.getElementById('payName').value.trim(); let amt=document.getElementById('payAmount').value.trim(); let trx=document.getElementById('payTrx').value.trim(); if(!n||!amt||!trx){showPopup('Please fill Name, Amount, Transaction ID');return;} let msg=encodeURIComponent("PAYMENT PROOF - OMNIX SHOP\nName: "+n+"\nAmount: PKR "+amt+"\nTransaction ID: "+trx); window.open("https://wa.me/923474573824?text="+msg,"_blank"); notifyOwner('Payment Proof: '+n+' - PKR '+amt); showPopup('Proof Sent!'); }
-// ===== NAYE SOUNDS - MESSAGE ALAG, NOTIFICATION ALAG, SUCCESS ALAG =====
 function playTone(freq, start, dur, type){ try{ let ctx=new (window.AudioContext||window.webkitAudioContext)(); let o=ctx.createOscillator(); let g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=freq; o.type=type||'sine'; g.gain.setValueAtTime(0,ctx.currentTime+start); g.gain.linearRampToValueAtTime(0.35,ctx.currentTime+start+0.02); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+start+dur); o.start(ctx.currentTime+start); o.stop(ctx.currentTime+start+dur); }catch(e){} }
 function playMessageSound(){ playTone(880,0,0.15,'sine'); playTone(1100,0.12,0.2,'sine'); }
 function playNotifSound(){ playTone(523.25,0,0.25,'sine'); playTone(659.25,0.15,0.25,'sine'); playTone(783.99,0.3,0.4,'sine'); playTone(1046.5,0.45,0.5,'sine'); }
 function playSuccessSound(){ playTone(659.25,0,0.2,'triangle'); playTone(783.99,0.15,0.2,'triangle'); playTone(1046.5,0.3,0.5,'triangle'); }
 function playClickSound(){ playTone(600,0,0.08,'sine'); }
-function testSounds(){ playMessageSound(); setTimeout(()=>{playNotifSound();},800); setTimeout(()=>{playSuccessSound(); showPopup('Sounds Working! Message = Ding, Notification = Chime, Success = Melody');},1800); }
+function testSounds(){ playMessageSound(); setTimeout(()=>{playNotifSound();},800); setTimeout(()=>{playSuccessSound(); showPopup('Sounds Working!');},1800); }
 let products=[]; let chats=[]; let notifs=[]; let currentUser=localStorage.getItem('omnix_user')||''; let currentUserName=localStorage.getItem('omnix_user_name')||'';
 let buyIndex=0; let tempPhotos=[]; let tempVideo=''; let currentFilter='All'; let currentChatProduct='';
 function saveLocal(){localStorage.setItem('omnix_products',JSON.stringify(products));}
@@ -209,7 +211,6 @@ function timeAgo(dStr){if(!dStr) return 'Just now'; let d=new Date(dStr); let di
 function filterCat(cat,btn){currentFilter=cat; document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); let t=document.getElementById('secTitle'); if(cat=='All') t.innerText='Products in OMNIX SHOP'; else if(cat=='Deals') t.innerText="Today's Deals"; else if(cat=='Best') t.innerText='Best Sellers'; else if(cat=='New') t.innerText='New Arrivals'; else t.innerText=cat+' Products'; go('home'); render(); playClickSound();}
 function notifyOwner(t){notifs.unshift(t+' - '+new Date().toLocaleTimeString()); renderNotifs(); playNotifSound();}
 function renderNotifs(){let h=''; if(notifs.length==0) h='<p style="font-size:13px;color:#999">No notifications yet</p>'; notifs.forEach(n=>{h+='<div class="notif">'+n+'</div>';}); document.getElementById('notifList').innerHTML=h; document.getElementById('notifCount').innerText=notifs.length;}
-// HOME ONLY - UPAR WALI LINE SIRF HOME PE
 function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on')); let pg=document.getElementById('p-'+id); if(pg) pg.classList.add('on'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); let homeOnly=document.getElementById('homeOnly'); if(homeOnly) homeOnly.style.display = (id==='home' || id==='cat') ? 'block' : 'none'; window.scrollTo(0,0); playClickSound();}
 function getFlag(country){ if(!country) return '🇵🇰 Pakistan - PK'; let parts=country.split('|'); return parts[1]+' '+parts[2]+' - '+parts[0]; }
 function render(){let q=(document.getElementById('q').value||'').toLowerCase(); let html=''; let filtered=products.filter(p=>{if(q && !p.name.toLowerCase().includes(q)) return false; if(currentFilter=='All') return true; if(currentFilter=='Deals') return true; if(currentFilter=='Best') return true; if(currentFilter=='New'){let d=new Date(p.date); return (new Date()-d)/(1000*60*60*24)<7;} return p.cat==currentFilter;}); filtered.forEach(p=>{let i=products.indexOf(p); let img=(p.imgs && p.imgs[0])?p.imgs[0]:'https://via.placeholder.com/600?text=OMNIX'; let media=''; if(p.video){media=`<video src="${p.video}" controls poster="${img}" style="width:100%;height:170px;object-fit:contain"></video>`;}else{media=`<img src="${img}">`;} html+=`<div class="card"><span class="badge">Verified Supplier</span>${media}<div class="title">${p.name}</div><div class="price">PKR ${p.price}</div><div class="countryTag">${getFlag(p.country)} - Live From ${p.country?p.country.split('|')[2]:'Pakistan'}</div><div class="moq">Min. Order: ${p.moq||'1'} Piece</div><div class="supplier">Supplier: ${p.seller}</div><div class="meta"><span>${timeAgo(p.date)}</span><span>${p.sold||0} Sold</span></div><div class="btnRow"><button class="waBtn" onclick="doWhatsApp(${i})">WhatsApp</button><button class="buyBtn" onclick="openBuy(${i})">Buy Now</button></div><div class="btnRow"><button class="chatBtn" onclick="openChat(${i})">Chat</button></div><div class="btnRow"><button class="payBtn" onclick="go('pay')">Pay - JazzCash / Bank</button></div></div>`;}); document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No products yet - Owner will list soon!</p>'; document.getElementById('gridCat').innerHTML=html;}
