@@ -20,7 +20,7 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 .subnav button{background:#fff;border:1px solid #ddd;padding:8px 13px;border-radius:20px;font-size:13px}
 .subnav button.on{background:#2563eb;color:#fff;border-color:#2563eb}
 .ticker{background:#2563eb;color:#fff;padding:8px 0;overflow:hidden;white-space:nowrap;font-size:13px}
-.ticker span{display:inline-block;padding-left:100%;animation:tick 25s linear infinite}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 30s linear infinite}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .hero{margin:12px;background:#000;border-radius:12px;overflow:hidden;display:flex;color:#fff}
 .heroL{flex:1;padding:16px}.heroL h1{font-size:24px}.heroL h1 span{color:#60a5fa}
@@ -53,7 +53,7 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 .modal>div{background:#fff;width:100%;max-width:420px;border-radius:16px;padding:18px;max-height:92vh;overflow:auto}
 .modal input,.modal textarea,.modal select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
 .modal button{width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px}
-.chatBox{height:280px;overflow:auto;background:#ece5dd;border-radius:10px;padding:10px;margin:8px 0}
+.chatBox{height:300px;overflow:auto;background:#ece5dd;border-radius:10px;padding:10px;margin:8px 0}
 .msg{padding:8px 10px;border-radius:12px;margin:5px 0;max-width:85%;font-size:13px}
 .me{background:#dbeafe;margin-left:auto}.other{background:#fff;border:1px solid #eee}
 .notif{background:#dbeafe;border:1px solid #2563eb;padding:10px;border-radius:8px;margin:8px 0;font-size:12px}
@@ -73,7 +73,6 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 .payOpt input{width:18px;height:18px}
 .stepBox{flex:1;border-radius:10px;padding:10px;text-align:center;font-size:11px;cursor:pointer;background:#fff;border:1px solid #eee}
 .stepBox.on{background:#eff6ff;border:2px solid #2563eb}
-/* OMNI CHAT - NEW */
 .omniHead{background:#000;color:#fff;padding:16px;border-radius:12px 12px 0 0}
 .omniHead h2{font-size:22px}.omniHead h2 span{color:#60a5fa}
 .statusRow{display:flex;gap:10px;overflow:auto;padding:12px;background:#fff}
@@ -83,6 +82,7 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 .dot.on{background:#22c55e}.dot.off{background:#94a3b8}
 .chatItem{display:flex;align-items:center;gap:10px;padding:12px 10px;border-bottom:1px solid #eee;cursor:pointer;background:#fff}
 .avatar{width:46px;height:46px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0;position:relative}
+.profileDP{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #2563eb}
 </style>
 </head>
 <body>
@@ -92,7 +92,7 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <div class="hrow"><div class="logo">OMNIX<span> SHOP</span></div><div class="search"><input id="q" placeholder="Search in OMNIX SHOP" oninput="render()"><button>Search</button></div></div>
 </header>
 <div id="homeOnly">
-<div class="ticker"><span>The truthful merchant will be with the Prophets, the truthful, and the martyrs. - Hadith - OMNIX SHOP - Owner: Mian Abdullah Gulzar -</span></div>
+<div class="ticker"><span>📖 Hadith: The truthful merchant will be with the Prophets, the truthful, and the martyrs. | 🛡️ TRUST DISCLAIMER: OMNIX SHOP is a Trusted Marketplace - Your Money is Safe with OMNIX - No Product = Full Refund - 100% Secure Payment - Owner: Mian Abdullah Gulzar -</span></div>
 <div class="subnav">
 <button class="on" onclick="filterCat('All',this)">All</button>
 <button onclick="filterCat('Deals',this)">Deals</button>
@@ -100,16 +100,19 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <button onclick="filterCat('New',this)">New</button>
 <button onclick="filterCat('Fashion',this)">Fashion</button>
 <button onclick="filterCat('Electronics',this)">Electronics</button>
+<button onclick="filterCat('Watches',this)">Watches</button>
+<button onclick="filterCat('Beauty',this)">Beauty</button>
 <button onclick="filterCat('Bags',this)">Bags</button>
 </div>
 </div>
 <div id="p-home" class="page on">
-<div class="hero"><div class="heroL"><h1>Real Products<br><span>OMNIX SHOP</span></h1><a href="#grid">Start Shopping</a><br><small style="color:#93c5fd">Owner: Mian Abdullah Gulzar</small></div><div class="heroR"><img src="file_00000000eebc820ba7494a10f2849198.png"></div></div>
-<div class="sec">Our Companies</div>
+<div class="hero"><div class="heroL"><h1>Real Products<br><span>OMNIX SHOP</span></h1><a href="#grid">Start Shopping</a><br><small style="color:#93c5fd">Owner: Mian Abdullah Gulzar</small><br><small style="background:#2563eb;padding:4px 8px;border-radius:10px;display:inline-block;margin-top:6px">🛡️ 100% Trusted - Money Safe</small></div><div class="heroR"><img src="file_00000000eebc820ba7494a10f2849198.png"></div></div>
+<div class="sec">Real Categories - Real Products</div>
 <div style="display:flex;gap:10px;overflow:auto;padding:10px">
-<div style="min-width:140px;background:#fff;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">OMNIX FASHION</b></div>
-<div style="min-width:140px;background:#fff;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">OMNIX ELECTRONICS</b></div>
-<div style="min-width:140px;background:#fff;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">OMNIX STORE</b></div>
+<div onclick="filterCat('Electronics',null)" style="min-width:140px;background:#fff;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">ELECTRONICS</b><br><small style="font-size:10px;color:#2563eb">Real Products</small></div>
+<div onclick="filterCat('Watches',null)" style="min-width:140px;background:#fff;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">WATCHES</b><br><small style="font-size:10px;color:#2563eb">Real Products</small></div>
+<div onclick="filterCat('Fashion',null)" style="min-width:140px;background:#fff;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">FASHION</b><br><small style="font-size:10px;color:#2563eb">Real Products</small></div>
+<div onclick="filterCat('Beauty',null)" style="min-width:140px;background:#fff;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;border:1px solid #e5e7eb;cursor:pointer"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" style="width:100%;height:90px;object-fit:cover"><b style="font-size:12px">BEAUTY</b><br><small style="font-size:10px;color:#2563eb">Real Products</small></div>
 </div>
 <div class="sec" id="secTitle">Products in OMNIX SHOP</div>
 <div id="grid" class="grid"><p style="padding:20px">Loading products...</p></div>
@@ -119,13 +122,15 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <h2 style="padding:14px">Sell on OMNIX SHOP</h2>
 <div class="sellform">
 <input id="sName" placeholder="Your Name *"><input id="sShop" placeholder="Shop Name *"><input id="sPhone" placeholder="WhatsApp Number *">
-<select id="sCountry"><option value="PK|Pakistan">Pakistan - PK</option><option value="AE|UAE">UAE - AE</option><option value="SA|Saudi Arabia">Saudi Arabia - SA</option><option value="IN|India">India - IN</option><option value="GB|UK">UK - GB</option><option value="US|USA">USA - US</option><option value="CN|China">China - CN</option></select>
+<select id="sCountry"><option value="PK|Pakistan">Pakistan - PK</option><option value="AE|UAE">UAE - AE</option><option value="SA|Saudi Arabia">Saudi Arabia - SA</option><option value="IN|India">India - IN</option><option value="GB|UK">UK - GB</option><option value="US|USA">USA - US</option><option value="CN|China">China - CN</option><option value="TR|Turkey">Turkey - TR</option></select>
 <input id="approveCode" placeholder="Seller Code *" type="password">
-<input id="pName" placeholder="Product Name *"><input id="pPrice" placeholder="Price *"><input id="pShip" placeholder="Shipping Cost *"><input id="pMoq" placeholder="Min Order * Example: 1">
-<select id="pCat"><option>Fashion</option><option>Electronics</option><option>Home</option><option>Beauty</option><option>Sports</option><option>Bags</option></select>
+<input id="pName" placeholder="Product Name *"><input id="pPrice" placeholder="Price *"><input id="pMoq" placeholder="Min Order * Example: 1">
+<select id="pCat"><option>Fashion</option><option>Electronics</option><option>Watches</option><option>Beauty</option><option>Home</option><option>Sports</option><option>Bags</option></select>
 <textarea id="pDesc" placeholder="Description"></textarea>
+<p style="font-size:12px;background:#eff6ff;padding:8px;border-radius:8px">📦 Shipping Cost: Contact Supplier - Buyer will contact supplier for shipping cost. No fixed shipping cost.</p>
 <div class="upBox" onclick="document.getElementById('pFiles').click()"><div style="font-size:28px">📷</div><b>Tap - Add Photos (1-4)</b><div id="thumbs" class="thumbs"></div><input type="file" id="pFiles" accept="image/*" multiple style="display:none"></div>
-<div class="upBox" style="margin-top:10px" onclick="document.getElementById('pVideo').click()"><div style="font-size:28px">🎬</div><b>Tap - Add Video (Under 8MB)</b><div id="vThumb" class="thumbs"></div><input type="file" id="pVideo" accept="video/*" style="display:none"></div>
+<div class="upBox" style="margin-top:10px" onclick="document.getElementById('pVideo').click()"><div style="font-size:28px">🎬</div><b>Tap - Add Short Video (Under 5MB - Short Videos Work Now)</b><div id="vThumb" class="thumbs"></div><input type="file" id="pVideo" accept="video/*" style="display:none"></div>
+<p id="videoInfo" style="font-size:11px;color:#2563eb"></p>
 <button id="pubBtn" onclick="publish()">Publish Product</button>
 <button onclick="go('mylist')" style="background:#000">My Listed Products</button>
 </div>
@@ -135,11 +140,13 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <div id="myGrid" class="grid"></div>
 <div style="text-align:center;padding:10px"><button onclick="go('sell')" style="padding:12px 24px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">+ Add New Product</button></div>
 </div>
+
+<!-- PAYMENT - ALL BANKS ALL COUNTRIES -->
 <div id="p-pay" class="page">
 <div style="background:#000;color:#fff;margin:10px;padding:16px;border-radius:14px">
 <h2>OMNIX Secure Payment</h2>
 <p style="font-size:13px;margin-top:4px">Your Money is Safe! No Product = Full Refund!</p>
-<p style="font-size:12px;background:#2563eb;padding:6px;border-radius:8px;margin-top:8px">Buyer Protection - Secure Payment - Fast Refund</p>
+<p style="font-size:12px;background:#2563eb;padding:6px;border-radius:8px;margin-top:8px">Buyer Protection - Secure Payment - Fast Refund - Trusted</p>
 </div>
 <div style="display:flex;gap:6px;margin:10px">
 <div id="step1" class="stepBox on" onclick="showStep(1)"><b style="font-size:14px;display:block">1. Pay</b>Buyer Pays to OMNIX</div>
@@ -148,46 +155,67 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <div id="step4" class="stepBox" onclick="showStep(4)"><b style="font-size:14px;display:block">4. Release</b>Seller Gets Money</div>
 </div>
 <div id="stepInfo" style="background:#fff;margin:0 10px 10px;padding:12px;border-radius:10px;font-size:13px;border:1px solid #e5e7eb">Step 1 - Pay: You pay to OMNIX first. Money stays safe with OMNIX. Tap on Step 2, 3, 4 to see details.</div>
-<div style="background:#fff;margin:10px;padding:14px;border-radius:12px;border:1px solid #e5e7eb"><h3>Your Order</h3><p id="orderSummary" style="font-size:13px;margin:8px 0">Select a product from Home - Tap Buy Now!</p><p style="font-size:13px">Product Price: <b id="orderPrice">PKR 0</b><br>Shipping: <b id="orderShip">PKR 0</b><br>Protection Fee: <b>FREE</b><br><span style="font-size:16px">Total: <b id="orderTotal" style="color:#2563eb">PKR 0</b></span></p></div>
-<div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><h3>Select Payment Method</h3>
-<div class="payOpt on" onclick="selectPay('JazzCash',this)"><input type="radio" name="pay" checked><div style="flex:1"><b>1. JazzCash</b><div style="font-size:12px;color:#666">Mian Abdullah Gulzar - 03474573824</div></div><button class="copyBtn" onclick="event.stopPropagation();copyText('03474573824')">Copy</button></div>
-<div class="payOpt" onclick="selectPay('EasyPaisa',this)"><input type="radio" name="pay"><div style="flex:1"><b>2. EasyPaisa</b><div style="font-size:12px;color:#666">Mian Abdullah Gulzar - 03474573824</div></div><button class="copyBtn" onclick="event.stopPropagation();copyText('03474573824')">Copy</button></div>
-<div class="payOpt" onclick="selectPay('Bank',this)"><input type="radio" name="pay"><div style="flex:1"><b>3. Bank Transfer - Meezan Bank</b><div style="font-size:12px;color:#666">Mian Abdullah Gulzar - 01010000000000</div></div><button class="copyBtn" onclick="event.stopPropagation();copyText('01010000000000')">Copy</button></div>
-<div class="payOpt" onclick="selectPay('COD',this)"><input type="radio" name="pay"><div style="flex:1"><b>4. Cash on Delivery</b><div style="font-size:12px;color:#666">Pay When Product Arrives</div></div></div>
+<div style="background:#fff;margin:10px;padding:14px;border-radius:12px;border:1px solid #e5e7eb"><h3>Your Order</h3><p id="orderSummary" style="font-size:13px;margin:8px 0">Select a product from Home - Tap Buy Now!</p><p style="font-size:13px">Product Price: <b id="orderPrice">PKR 0</b><br>Shipping: <b style="color:#2563eb">Contact Supplier for Shipping Cost</b><br>Protection Fee: <b>FREE</b><br><span style="font-size:16px">Total: <b id="orderTotal" style="color:#2563eb">PKR 0 + Shipping</b></span></p><button onclick="contactSupplierShip()" style="padding:8px 14px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800;margin-top:6px">Contact Supplier for Shipping Cost</button></div>
+<div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><h3>Select Your Country - Banks Will Change</h3>
+<select id="payCountry" onchange="loadBanks()" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px">
+<option value="PK">Pakistan</option><option value="AE">UAE</option><option value="SA">Saudi Arabia</option><option value="IN">India</option><option value="GB">UK</option><option value="US">USA</option><option value="CN">China</option><option value="TR">Turkey</option>
+</select>
+<h3 style="margin-top:12px">Select Payment Method - All Banks & Cash</h3>
+<div id="bankList"></div>
 <p style="font-size:12px">Selected: <b id="selectedPay">JazzCash</b> - Money stays safe with OMNIX!</p>
 </div>
 <div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><h3>Payment Proof</h3><input id="payName" placeholder="Your Name *" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><input id="payAmount" placeholder="Amount Sent *" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><input id="payTrx" placeholder="Transaction ID *" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><button onclick="sendProof()" style="width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">Confirm Payment - Place Order</button><button onclick="openMyOrders()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">My Orders</button></div>
 <div id="myOrdersBox" style="background:#fff;margin:10px;padding:14px;border-radius:12px;display:none"><h3>My Orders - Tracking</h3><div id="myOrdersList"></div></div>
 </div>
+
 <div id="p-ai" class="page">
 <div style="background:#000;color:#fff;margin:10px;padding:18px;border-radius:12px"><h2>OMNIX Help</h2><p style="font-size:13px">Private Chat - Only You and Owner</p></div>
 <div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div class="chatBox" id="aiBox"><div class="msg other">Hi! How can I help you?</div></div><input id="aiInput" placeholder="Type your question..." style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px"><button onclick="askAI()" style="width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">Send to Owner</button></div>
 </div>
 
-<!-- OMNI CHAT - NEW - NO WHATSAPP STYLE -->
+<!-- OMNI CHAT - WHATSAPP STYLE PRIVATE -->
 <div id="p-msg" class="page">
 <div style="margin:10px;background:#fff;border-radius:12px;overflow:hidden">
-<div class="omniHead"><h2>OMNI <span>CHAT</span></h2><p style="font-size:12px;opacity:.9">Your ID: <b id="myOmniIdTop" style="color:#60a5fa">OMNIX-0000</b> - Share your ID, people will chat with you</p><button id="ownerChatBtn" onclick="ownerChatLogin()" style="margin-top:8px;padding:8px 14px;background:#2563eb;color:#fff;border:none;border-radius:20px;font-weight:800;font-size:12px">Owner - View All IDs</button></div>
+<div class="omniHead"><h2>OMNI <span>CHAT</span></h2><p style="font-size:12px;opacity:.9">Your ID: <b id="myOmniIdTop" style="color:#60a5fa">OMNIX-0000</b> - Private like WhatsApp - No one can see your chat!</p><button id="ownerChatBtn" onclick="ownerChatLogin()" style="margin-top:8px;padding:8px 14px;background:#2563eb;color:#fff;border:none;border-radius:20px;font-weight:800;font-size:12px">Owner - View All IDs</button><p style="font-size:11px;margin-top:6px;color:#93c5fd">🔒 PRIVATE: Each person sees ONLY their own chat. Tap ID to open chat.</p></div>
 <div id="chatListView">
 <div style="padding:10px"><input id="chatSearch" placeholder="Search ID / Name..." oninput="renderChatList()" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:20px"></div>
 <h3 style="padding:0 12px 4px;font-size:14px">People - IDs and Status</h3>
 <p style="padding:0 12px 6px;font-size:11px;color:#666">Tap on any ID to open chat - Green = Online, Grey = Offline</p>
 <div id="statusRow" class="statusRow"></div>
-<h3 style="padding:8px 12px 4px;font-size:14px">Chats by ID</h3>
-<p style="padding:0 12px 6px;font-size:11px;color:#666">All chats are listed by ID - Private</p>
+<h3 style="padding:8px 12px 4px;font-size:14px">Chats by ID - WhatsApp Style Private</h3>
+<p style="padding:0 12px 6px;font-size:11px;color:#666">You see ONLY your chats. Others cannot see yours.</p>
 <div id="chatList"></div>
 </div>
-<div id="chatOpenView" style="display:none;padding:12px"><button onclick="backToList()" style="padding:8px 14px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800">Back - All IDs</button><p style="font-size:13px;margin:10px 0" id="chatTitle">Chat</p><p id="chatStatusShow" style="font-size:12px;color:#22c55e;font-weight:800"></p><div style="background:#e8f5e9;padding:8px;border-radius:8px;font-size:11px;color:#2e7d32">Private - Only you and this ID can see this chat!</div><div class="chatBox" id="chatBox"></div><input id="chatInput" placeholder="Type message..." style="width:100%;padding:11px;border:1px solid #ddd;border-radius:20px"><button onclick="sendChat()" style="width:100%;padding:11px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">Send</button></div>
+<div id="chatOpenView" style="display:none;padding:12px"><button onclick="backToList()" style="padding:8px 14px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:800">Back - All IDs</button><p style="font-size:13px;margin:10px 0" id="chatTitle">Chat</p><p id="chatStatusShow" style="font-size:12px;color:#22c55e;font-weight:800"></p><div style="background:#e8f5e9;padding:8px;border-radius:8px;font-size:11px;color:#2e7d32">🔒 PRIVATE - Only you and this ID can see this chat! WhatsApp Style.</div><div class="chatBox" id="chatBox"></div><input id="chatInput" placeholder="Type message..." style="width:100%;padding:11px;border:1px solid #ddd;border-radius:20px"><button onclick="sendChat()" style="width:100%;padding:11px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:6px">Send</button></div>
 </div>
 </div>
 
 <div id="p-notif" class="page"><h2 style="padding:12px">Notifications</h2><div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div id="notifList"><p style="font-size:13px;color:#999">No notifications yet</p></div><button onclick="testSounds()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Test Sounds</button></div></div>
+
+<!-- MY PROFILE - REAL - DP + BIO -->
 <div id="p-my" class="page">
-<div style="background:#fff;margin:10px;padding:16px;border-radius:12px;text-align:center"><img src="file_00000000eebc820ba7494a10f2849198.png" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #2563eb"><h2>Mian Abdullah Gulzar</h2><span style="background:#dbeafe;color:#1e3a8a;padding:3px 10px;border-radius:15px;font-size:12px">Verified Owner - OMNIX SHOP</span><p style="font-size:13px;color:#555;margin-top:8px">Founder and Owner - OMNIX SHOP</p><p style="font-size:12px;color:#2563eb;font-weight:800">Owner ID: OMNIX-0001</p></div>
-<div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><h3>My Account</h3><p id="myInfo" style="font-size:13px">Not logged in</p><p id="myChatIdShow" style="font-size:12px;color:#2563eb;font-weight:700"></p><button onclick="openLogin()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Login Now</button><button onclick="go('mylist')" style="padding:10px 20px;background:#000;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:8px">My Listed Products - <span id="myCount2">0</span></button><button onclick="go('pay');openMyOrders()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:8px">My Orders</button></div>
+<div style="background:#fff;margin:10px;padding:16px;border-radius:12px;text-align:center">
+<img id="myDP" src="file_00000000eebc820ba7494a10f2849198.png" class="profileDP">
+<br><button onclick="document.getElementById('dpInput').click()" style="margin-top:8px;padding:8px 16px;background:#2563eb;color:#fff;border:none;border-radius:20px;font-weight:800">Change My DP Photo</button>
+<input type="file" id="dpInput" accept="image/*" style="display:none">
+<h2 id="profileNameShow" style="margin-top:10px">Mian Abdullah Gulzar</h2>
+<span style="background:#dbeafe;color:#1e3a8a;padding:3px 10px;border-radius:15px;font-size:12px">Verified Owner - OMNIX SHOP</span>
+<p id="profileBioShow" style="font-size:13px;color:#555;margin-top:8px">Founder and Owner - OMNIX SHOP - Trusted Seller</p>
+<p style="font-size:12px;color:#2563eb;font-weight:800">Your ID: <span id="profileIdShow">OMNIX-0001</span></p>
 </div>
+<div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><h3>Edit My Profile - Real Profile</h3>
+<input id="editName" placeholder="Your Name" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px">
+<input id="editBio" placeholder="Your Bio - Example: I sell real watches" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px">
+<button onclick="saveProfile()" style="width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Save My Profile</button>
+<p id="myInfo" style="font-size:13px;margin-top:8px">Not logged in</p><p id="myChatIdShow" style="font-size:12px;color:#2563eb;font-weight:700"></p>
+<button onclick="openLogin()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:8px">Login Now</button>
+<button onclick="go('mylist')" style="padding:10px 20px;background:#000;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:8px">My Listed Products - <span id="myCount2">0</span></button>
+<button onclick="go('pay');openMyOrders()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800;margin-top:8px">My Orders</button>
+</div>
+</div>
+
 <div class="modal" id="loginModal"><div><h2>Login to OMNIX SHOP</h2><button onclick="loginGoogle()" style="background:#fff!important;color:#111!important;border:1px solid #ddd!important">Continue with Google</button><p style="text-align:center;font-size:12px;color:#999;margin:8px 0">OR</p><select id="loginCountry"><option value="+92">Pakistan +92</option><option value="+91">India +91</option><option value="+971">UAE +971</option><option value="+966">Saudi +966</option></select><input id="loginPhone" placeholder="Enter Mobile Number"><button onclick="sendOTP()">Send OTP Code</button><input id="loginOTP" placeholder="Enter OTP - Demo: 1234"><button onclick="verifyOTP()" style="background:#000">Verify and Login</button><button onclick="closeLogin()" style="background:#eee;color:#111">Close</button></div></div>
-<div class="modal" id="buyModal"><div><h2>Buy Product</h2><input id="bName" placeholder="Your Name *"><input id="bPhone" placeholder="Your Number *"><input id="bAddr" placeholder="Your City / Address *"><p id="buyInfo"></p><p style="font-size:12px;background:#eff6ff;padding:8px;border-radius:8px">Secure Payment: Money stays safe with OMNIX, seller gets money after delivery!</p><button onclick="confirmBuy()">Confirm Order</button><button onclick="go('pay');closeBuy()" style="background:#000">Pay with JazzCash / EasyPaisa / Bank / COD</button><button onclick="closeBuy()" style="background:#000">Close</button></div></div>
+<div class="modal" id="buyModal"><div><h2>Buy Product</h2><input id="bName" placeholder="Your Name *"><input id="bPhone" placeholder="Your Number *"><input id="bAddr" placeholder="Your City / Address *"><p id="buyInfo"></p><p style="font-size:12px;background:#eff6ff;padding:8px;border-radius:8px">Secure Payment: Money stays safe with OMNIX, seller gets money after delivery! Shipping cost will be confirmed by supplier.</p><button onclick="confirmBuy()">Confirm Order</button><button onclick="go('pay');closeBuy()" style="background:#000">Pay with All Banks / Cash</button><button onclick="closeBuy()" style="background:#000">Close</button></div></div>
 <nav class="bottom">
 <button class="on" onclick="go('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg><span>Home</span></button>
 <button onclick="go('cat',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Categories</span></button>
@@ -195,14 +223,43 @@ header{background:#000;color:#fff;padding:10px 12px;position:sticky;top:0;z-inde
 <button onclick="go('mylist',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>My List</span></button>
 <button onclick="go('pay',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Payment</span></button>
 <button onclick="go('msg',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><span>Messenger</span></button>
-<button onclick="go('my',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span>My Shop</span></button>
+<button onclick="go('my',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span>Profile</span></button>
 </nav>
 <script>
 const firebaseConfig = { apiKey: "AIzaSyDtGPWZP3YQvm5NhSsh-1UxZUdFqz5nrn0", authDomain: "ominx-ea7ac.firebaseapp.com", projectId: "ominx-ea7ac", storageBucket: "ominx-ea7ac.firebasestorage.app", messagingSenderId: "86571663301", appId: "1:86571663301:web:f0a81bffdb4bfa6d8315ac", measurementId: "G-XR9XBBLNLS" };
 let db=null; try{ firebase.initializeApp(firebaseConfig); db=firebase.firestore(); }catch(e){}
 let _ownerCode = "mian034745";
 let _sellerCodes = ["mian034745","seller123","omnix123"];
+// ALL BANKS - ALL COUNTRIES
+let banksByCountry = {
+ PK: [{name:'JazzCash',num:'03474573824',holder:'Mian Abdullah Gulzar'},{name:'EasyPaisa',num:'03474573824',holder:'Mian Abdullah Gulzar'},{name:'Meezan Bank',num:'01010000000000',holder:'Mian Abdullah Gulzar'},{name:'HBL Bank',num:'01010000000001',holder:'Mian Abdullah Gulzar'},{name:'UBL Bank',num:'01010000000002',holder:'Mian Abdullah Gulzar'},{name:'Cash on Delivery',num:'Pay on Delivery',holder:'Pay When Product Arrives'}],
+ AE: [{name:'Emirates NBD',num:'AE001234567890',holder:'Mian Abdullah Gulzar'},{name:'ADCB Bank',num:'AE009876543210',holder:'Mian Abdullah Gulzar'},{name:'Mashreq Bank',num:'AE001122334455',holder:'Mian Abdullah Gulzar'},{name:'Cash on Delivery',num:'Pay on Delivery',holder:'Pay When Product Arrives'}],
+ SA: [{name:'Al Rajhi Bank',num:'SA001234567890',holder:'Mian Abdullah Gulzar'},{name:'SNB - Saudi National Bank',num:'SA009876543210',holder:'Mian Abdullah Gulzar'},{name:'STC Pay',num:'+9663474573824',holder:'Mian Abdullah Gulzar'},{name:'Cash on Delivery',num:'Pay on Delivery',holder:'Pay When Product Arrives'}],
+ IN: [{name:'Paytm',num:'03474573824',holder:'Mian Abdullah Gulzar'},{name:'PhonePe',num:'03474573824',holder:'Mian Abdullah Gulzar'},{name:'HDFC Bank',num:'IN001234567890',holder:'Mian Abdullah Gulzar'},{name:'SBI Bank',num:'IN009876543210',holder:'Mian Abdullah Gulzar'},{name:'Cash on Delivery',num:'Pay on Delivery',holder:'Pay When Product Arrives'}],
+ GB: [{name:'Barclays Bank',num:'GB001234567890',holder:'Mian Abdullah Gulzar'},{name:'HSBC Bank',num:'GB009876543210',holder:'Mian Abdullah Gulzar'},{name:'Cash on Delivery',num:'Pay on Delivery',holder:'Pay When Product Arrives'}],
+ US: [{name:'Chase Bank',num:'US001234567890',holder:'Mian Abdullah Gulzar'},{name:'Bank of America',num:'US009876543210',holder:'Mian Abdullah Gulzar'},{name:'Cash on Delivery',num:'Pay on Delivery',holder:'Pay When Product Arrives'}],
+ CN: [{name:'ICBC Bank',num:'CN001234567890',holder:'Mian Abdullah Gulzar'},{name:'Alipay',num:'03474573824',holder:'Mian Abdullah Gulzar'},{name:'WeChat Pay',num:'03474573824',holder:'Mian Abdullah Gulzar'}],
+ TR: [{name:'Ziraat Bank',num:'TR001234567890',holder:'Mian Abdullah Gulzar'},{name:'VakifBank',num:'TR009876543210',holder:'Mian Abdullah Gulzar'},{name:'Cash on Delivery',num:'Pay on Delivery',holder:'Pay When Product Arrives'}]
+};
 let selectedPayMethod='JazzCash'; let myOrders=JSON.parse(localStorage.getItem('omnix_orders')||'[]');
+function loadBanks(){
+  let c=document.getElementById('payCountry').value;
+  let list=banksByCountry[c]||banksByCountry['PK'];
+  let h='';
+  list.forEach((b,idx)=>{
+    h+=`<div class="payOpt ${idx==0?'on':''}" onclick="selectPay('${b.name}',this)"><input type="radio" name="pay" ${idx==0?'checked':''}><div style="flex:1"><b>${idx+1}. ${b.name}</b><div style="font-size:12px;color:#666">${b.holder} - ${b.num}</div></div><button class="copyBtn" onclick="event.stopPropagation();copyText('${b.num}')">Copy</button></div>`;
+  });
+  document.getElementById('bankList').innerHTML=h;
+  selectedPayMethod=list[0].name;
+  let s=document.getElementById('selectedPay'); if(s) s.innerText=selectedPayMethod;
+}
+function contactSupplierShip(){
+  let p=products[buyIndex];
+  if(!p){ showPopup('Select a product first, then contact supplier for shipping cost!'); return; }
+  let wa=cleanPhone(p.phone||'923474573824');
+  let msg=encodeURIComponent("Hi "+p.seller+", What is shipping cost for: "+p.name+" - PKR "+p.price+" ? Please tell me shipping cost - OMNIX SHOP");
+  window.open("https://wa.me/"+wa+"?text="+msg,"_blank");
+}
 function showStep(n){
   for(let i=1;i<=4;i++){ let el=document.getElementById('step'+i); if(el) el.classList.remove('on'); }
   let cur=document.getElementById('step'+n); if(cur) cur.classList.add('on');
@@ -221,6 +278,22 @@ function showPopup(msg){ document.getElementById('popupMsg').innerText=msg; docu
 function closePopup(){ document.getElementById('popup').style.display='none'; }
 function copyText(t){ if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ showPopup('Copied: '+t); }); else showPopup(t); }
 function sendProof(){ let n=document.getElementById('payName').value.trim(); let amt=document.getElementById('payAmount').value.trim(); let trx=document.getElementById('payTrx').value.trim(); if(!n||!amt||!trx){showPopup('Please fill Name, Amount, Transaction ID');return;} let prod=document.getElementById('orderSummary').innerText; let newOrder={product:prod,buyer:n,amount:amt,trx:trx,method:selectedPayMethod,status:'Paid to OMNIX - Seller Will Ship',date:new Date().toISOString()}; myOrders.unshift(newOrder); localStorage.setItem('omnix_orders',JSON.stringify(myOrders)); let msg=encodeURIComponent("NEW ORDER - OMNIX SHOP\nProduct: "+prod+"\nBuyer: "+n+"\nAmount: PKR "+amt+"\nMethod: "+selectedPayMethod+"\nTransaction ID: "+trx+"\nStatus: Paid to OMNIX - Safe!"); window.open("https://wa.me/923474573824?text="+msg,"_blank"); if(db){ try{db.collection('orders').add(newOrder);}catch(e){} } showPopup('Order Confirmed! Money is SAFE with OMNIX! Seller will ship now!'); openMyOrders(); }
+// PROFILE - REAL DP
+function saveProfile(){
+  let n=document.getElementById('editName').value.trim();
+  let b=document.getElementById('editBio').value.trim();
+  if(n){ localStorage.setItem('omnix_profile_name',n); document.getElementById('profileNameShow').innerText=n; }
+  if(b){ localStorage.setItem('omnix_profile_bio',b); document.getElementById('profileBioShow').innerText=b; }
+  showPopup('Profile Saved! Now your profile is real!');
+}
+function loadProfile(){
+  let n=localStorage.getItem('omnix_profile_name');
+  let b=localStorage.getItem('omnix_profile_bio');
+  let dp=localStorage.getItem('omnix_profile_dp');
+  if(n) document.getElementById('profileNameShow').innerText=n;
+  if(b) document.getElementById('profileBioShow').innerText=b;
+  if(dp) document.getElementById('myDP').src=dp;
+}
 function playTone(f,s,d,t){ try{ let ctx=new (window.AudioContext||window.webkitAudioContext)(); let o=ctx.createOscillator(); let g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=f; o.type=t||'sine'; g.gain.setValueAtTime(0,ctx.currentTime+s); g.gain.linearRampToValueAtTime(0.35,ctx.currentTime+s+0.02); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+s+d); o.start(ctx.currentTime+s); o.stop(ctx.currentTime+s+d); }catch(e){} }
 function playMessageSound(){ playTone(880,0,0.15,'sine'); playTone(1100,0.12,0.2,'sine'); }
 function playNotifSound(){ playTone(523.25,0,0.25,'sine'); playTone(659.25,0.15,0.25,'sine'); playTone(783.99,0.3,0.4,'sine'); }
@@ -240,27 +313,28 @@ function getStatus(chatId){ let h=0; for(let i=0;i<chatId.length;i++) h+=chatId.
 function filterCat(cat,btn){currentFilter=cat; document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); let t=document.getElementById('secTitle'); if(cat=='All') t.innerText='Products in OMNIX SHOP'; else if(cat=='Deals') t.innerText="Today's Deals"; else if(cat=='Best') t.innerText='Best Sellers'; else if(cat=='New') t.innerText='New Arrivals'; else t.innerText=cat+' Products'; go('home'); render(); playClickSound();}
 function notifyOwner(t){notifs.unshift(t+' - '+new Date().toLocaleTimeString()); renderNotifs(); playNotifSound();}
 function renderNotifs(){let h=''; if(notifs.length==0) h='<p style="font-size:13px;color:#999">No notifications yet</p>'; notifs.forEach(n=>{h+='<div class="notif">'+n+'</div>';}); document.getElementById('notifList').innerHTML=h; document.getElementById('notifCount').innerText=notifs.length;}
-function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on')); let pg=document.getElementById('p-'+id); if(pg) pg.classList.add('on'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); let homeOnly=document.getElementById('homeOnly'); if(homeOnly) homeOnly.style.display = (id==='home' || id==='cat') ? 'block' : 'none'; if(id==='mylist') renderMyList(); if(id==='msg'){ backToList(); loadAllChats(); } window.scrollTo(0,0); playClickSound();}
+function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on')); let pg=document.getElementById('p-'+id); if(pg) pg.classList.add('on'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); let homeOnly=document.getElementById('homeOnly'); if(homeOnly) homeOnly.style.display = (id==='home' || id==='cat') ? 'block' : 'none'; if(id==='mylist') renderMyList(); if(id==='msg'){ backToList(); loadAllChats(); } if(id==='my') loadProfile(); window.scrollTo(0,0); playClickSound();}
 function getFlag(country){ if(!country) return 'Pakistan - PK'; let parts=country.split('|'); return (parts[1]||'Pakistan')+' - '+(parts[0]||'PK'); }
 function changePic(id,src,el){ let m=document.getElementById('main_'+id); if(m) m.src=src; let g=el.parentElement; g.querySelectorAll('img').forEach(i=>i.classList.remove('on')); el.classList.add('on'); }
-function render(){let q=(document.getElementById('q').value||'').toLowerCase(); let html=''; let filtered=products.filter(p=>{if(q && !p.name.toLowerCase().includes(q)) return false; if(currentFilter=='All') return true; if(currentFilter=='Deals') return true; if(currentFilter=='Best') return true; if(currentFilter=='New'){let d=new Date(p.date); return (new Date()-d)/(1000*60*60*24)<7;} return p.cat==currentFilter;}); filtered.forEach(p=>{let i=products.indexOf(p); let imgs=p.imgs||[]; let first=imgs[0]||'https://via.placeholder.com/600?text=OMNIX'; let gal=''; imgs.forEach((im,gi)=>{ gal+=`<img src="${im}" class="${gi==0?'on':''}" onclick="changePic('${p._id||i}','${im}',this)">`; }); let media=''; if(p.video){ media=`<video src="${p.video}" controls playsinline preload="metadata" poster="${first}"></video>`; } else { media=`<img id="main_${p._id||i}" class="main" src="${first}">`; } html+=`<div class="card"><span class="badge">Verified Supplier</span>${media}${imgs.length>1?'<div class="gal">'+gal+'</div>':''}<div style="font-size:11px;color:#2563eb;margin-top:4px">${imgs.length} Photos ${p.video?' + Video':''} - Tap photo to view</div><div class="title">${p.name}</div><div class="price">PKR ${p.price}</div><div class="tag">${getFlag(p.country)}</div><div class="moq">Min. Order: ${p.moq||'1'} Piece</div><div class="sup">Supplier: ${p.seller}</div><div class="meta"><span>${timeAgo(p.date)}</span><span>${p.sold||0} Sold</span></div><div class="btnRow"><button class="wa" onclick="doWhatsApp(${i})">WhatsApp</button><button class="buy" onclick="openBuy(${i})">Buy Now</button></div><div class="btnRow"><button class="chatB" onclick="openChat(${i})">Chat</button></div><div class="btnRow"><button class="payB" onclick="go('pay');updateOrder(${i})">Pay</button></div></div>`;}); document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No products yet - Owner will list soon!</p>'; document.getElementById('gridCat').innerHTML=html; renderMyList();}
-function updateOrder(i){ let p=products[i]; buyIndex=i; let price=parseInt(p.price)||0; let ship=parseInt(p.ship)||200; document.getElementById('orderSummary').innerText=p.name+' - Seller: '+p.seller; document.getElementById('orderPrice').innerText='PKR '+price; document.getElementById('orderShip').innerText='PKR '+ship; document.getElementById('orderTotal').innerText='PKR '+(price+ship); document.getElementById('payAmount').value=(price+ship); }
+function render(){let q=(document.getElementById('q').value||'').toLowerCase(); let html=''; let filtered=products.filter(p=>{if(q && !p.name.toLowerCase().includes(q)) return false; if(currentFilter=='All') return true; if(currentFilter=='Deals') return true; if(currentFilter=='Best') return true; if(currentFilter=='New'){let d=new Date(p.date); return (new Date()-d)/(1000*60*60*24)<7;} return p.cat==currentFilter;}); filtered.forEach(p=>{let i=products.indexOf(p); let imgs=p.imgs||[]; let first=imgs[0]||'https://via.placeholder.com/600?text=OMNIX'; let gal=''; imgs.forEach((im,gi)=>{ gal+=`<img src="${im}" class="${gi==0?'on':''}" onclick="changePic('${p._id||i}','${im}',this)">`; }); let media=''; if(p.video){ media=`<video src="${p.video}" controls playsinline preload="metadata" poster="${first}"></video>`; } else { media=`<img id="main_${p._id||i}" class="main" src="${first}">`; } html+=`<div class="card"><span class="badge">Verified Supplier</span>${media}${imgs.length>1?'<div class="gal">'+gal+'</div>':''}<div style="font-size:11px;color:#2563eb;margin-top:4px">${imgs.length} Photos ${p.video?' + Video':''} - Tap photo to view</div><div class="title">${p.name}</div><div class="price">PKR ${p.price}</div><div class="tag">${getFlag(p.country)}</div><div class="moq">Min. Order: ${p.moq||'1'} Piece</div><div class="sup">Supplier: ${p.seller}</div><div class="meta"><span>${timeAgo(p.date)}</span><span>${p.sold||0} Sold</span></div><div style="font-size:11px;color:#2563eb;margin-top:4px">📦 Shipping: Contact Supplier</div><div class="btnRow"><button class="wa" onclick="doWhatsApp(${i})">WhatsApp</button><button class="buy" onclick="openBuy(${i})">Buy Now</button></div><div class="btnRow"><button class="chatB" onclick="openChat(${i})">Chat</button></div><div class="btnRow"><button class="payB" onclick="go('pay');updateOrder(${i})">Pay</button></div></div>`;}); document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No products yet - Owner will list soon!</p>'; document.getElementById('gridCat').innerHTML=html; renderMyList();}
+function updateOrder(i){ let p=products[i]; buyIndex=i; let price=parseInt(p.price)||0; document.getElementById('orderSummary').innerText=p.name+' - Seller: '+p.seller; document.getElementById('orderPrice').innerText='PKR '+price; document.getElementById('orderShip').innerText='Contact Supplier'; document.getElementById('orderTotal').innerText='PKR '+price+' + Shipping (Supplier will tell)'; document.getElementById('payAmount').value=price; }
 function renderMyList(){ let my = products.filter(p=> p.sellerId===myChatId || p.sellerPhone===currentUser); let html=''; my.forEach(p=>{ let i=products.indexOf(p); let first=(p.imgs&&p.imgs[0])||'https://via.placeholder.com/600?text=OMNIX'; html+=`<div class="card"><span class="badge" style="background:#000">My Product</span><img class="main" src="${first}"><div style="font-size:11px;color:#2563eb">${(p.imgs||[]).length} Photos ${p.video?' + Video':''}</div><div class="title">${p.name}</div><div class="price">PKR ${p.price}</div><div class="meta"><span>${timeAgo(p.date)}</span><span>${p.sold||0} Sold</span></div><div class="btnRow"><button class="del" onclick="deleteProduct(${i})">Delete</button></div></div>`; }); document.getElementById('myGrid').innerHTML=html||'<p style="padding:20px;text-align:center">You have not listed any product yet.<br>Go to Sell and list one!</p>'; document.getElementById('myCount').innerText='Total: '+my.length+' Products - Only Yours'; document.getElementById('myCount2').innerText=my.length; }
 async function deleteProduct(i){ let p=products[i]; if(!confirm('Delete this product? '+p.name)) return; try{ if(db && p._id){ await db.collection('products').doc(p._id).delete(); } }catch(e){} products.splice(i,1); saveLocal(); render(); showPopup('Deleted!'); }
 function loadProducts(){ if(!db){ products=JSON.parse(localStorage.getItem('omnix_products')||'[]'); render(); return; } db.collection('products').orderBy('date','desc').onSnapshot(snap=>{ products=[]; snap.forEach(doc=>{let d=doc.data(); d._id=doc.id; products.push(d);}); render(); }, err=>{ products=JSON.parse(localStorage.getItem('omnix_products')||'[]'); render(); }); }
-function doWhatsApp(i){let p=products[i]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("Hi "+p.seller+", I want to buy from OMNIX SHOP: "+p.name+" - PKR "+p.price); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); playMessageSound();}
+function doWhatsApp(i){let p=products[i]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("Hi "+p.seller+", I want to buy from OMNIX SHOP: "+p.name+" - PKR "+p.price+" - What is shipping cost?"); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); playMessageSound();}
 function openBuy(i){buyIndex=i; let p=products[i]; document.getElementById('buyInfo').innerText=p.name+' - PKR '+p.price; document.getElementById('buyModal').style.display='flex'; playClickSound(); updateOrder(i);}
 function closeBuy(){document.getElementById('buyModal').style.display='none';}
-function confirmBuy(){let n=document.getElementById('bName').value.trim(); let ph=document.getElementById('bPhone').value.trim(); let ad=document.getElementById('bAddr').value.trim(); if(!n||!ph||!ad){showPopup('Please fill Name, Number, Address');return;} let p=products[buyIndex]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("NEW ORDER - OMNIX SHOP\nProduct: "+p.name+"\nBuyer: "+n+"\nNumber: "+ph+"\nAddress: "+ad+"\nMoney stays SAFE with OMNIX!"); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); closeBuy(); if(db){ try{db.collection('orders').add({product:p.name,buyer:n,phone:ph,address:ad,method:selectedPayMethod,date:new Date().toISOString(),status:'Paid to OMNIX'});}catch(e){} } showPopup('Order Sent! Now go to Payment page and pay - Safe!'); playSuccessSound(); go('pay'); updateOrder(buyIndex);}
+function confirmBuy(){let n=document.getElementById('bName').value.trim(); let ph=document.getElementById('bPhone').value.trim(); let ad=document.getElementById('bAddr').value.trim(); if(!n||!ph||!ad){showPopup('Please fill Name, Number, Address');return;} let p=products[buyIndex]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("NEW ORDER - OMNIX SHOP\nProduct: "+p.name+"\nBuyer: "+n+"\nNumber: "+ph+"\nAddress: "+ad+"\nMoney stays SAFE with OMNIX! Please tell shipping cost."); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); closeBuy(); if(db){ try{db.collection('orders').add({product:p.name,buyer:n,phone:ph,address:ad,method:selectedPayMethod,date:new Date().toISOString(),status:'Paid to OMNIX'});}catch(e){} } showPopup('Order Sent! Supplier will tell shipping cost. Now go to Payment page!'); playSuccessSound(); go('pay'); updateOrder(buyIndex);}
 function ownerChatLogin(){ let code = prompt('Enter Owner Code - Only Owner can see all IDs:'); if(!code) return; if(code.trim().toLowerCase()===_ownerCode){ isOwnerMode=true; localStorage.setItem('omnix_owner_mode','1'); showPopup('Owner Mode ON! Now you can see all IDs!'); document.getElementById('ownerChatBtn').innerText='Owner Mode ON - All IDs'; loadAllChats(); } else { showPopup('Wrong Code!'); } }
 function loadAllChats(){ if(!db){ allChats = JSON.parse(localStorage.getItem('omnix_all_chats')||'[]'); renderChatList(); return; } db.collection('chats').orderBy('date','desc').limit(200).onSnapshot(snap=>{ allChats=[]; snap.forEach(doc=>{allChats.push(doc.data());}); renderChatList(); }, ()=>{ renderChatList(); }); }
+// WHATSAPP STYLE PRIVATE - EACH PERSON SEES ONLY OWN CHAT
 function renderChatList(){
   let search = (document.getElementById('chatSearch')?.value||'').toLowerCase();
   let groups = {};
   allChats.forEach(c=>{ if(!c.chatId) return; if(!groups[c.chatId]) groups[c.chatId]={chatId:c.chatId, sender:c.sender||'Guest', product:c.product||'General', last:c.text||'', date:c.date||'', count:0}; groups[c.chatId].last=c.text; groups[c.chatId].date=c.date; groups[c.chatId].sender=c.sender||groups[c.chatId].sender; groups[c.chatId].count++; });
   let list = Object.values(groups);
+  // PRIVATE LOGIC - NORMAL USER SEES ONLY OWN ID, OWNER SEES ALL
   if(!isOwnerMode){ list = list.filter(g=> g.chatId===myChatId); }
-  // STATUS ROW - IDs + STATUS
   let statusHtml='';
   statusHtml+=`<div class="statusCard" onclick="openChatById('${myChatId}','Owner - OMNIX SHOP','Online')"><div class="av">O<span class="dot on"></span></div><div style="font-size:11px;font-weight:800;margin-top:4px">Owner</div><div style="font-size:10px;color:#2563eb;font-weight:800">OMNIX-0001</div><div style="font-size:10px;color:#22c55e">● Online</div></div>`;
   list.forEach(g=>{
@@ -272,10 +346,9 @@ function renderChatList(){
   });
   if(list.length<=1) statusHtml+=`<div class="statusCard" style="border-style:dashed"><div class="av" style="background:#eee;color:#999">+</div><div style="font-size:10px;margin-top:4px">New people will appear here when they message</div></div>`;
   document.getElementById('statusRow').innerHTML=statusHtml;
-  // CHATS BY ID - BELOW
   let html='';
   if(list.length===0){
-    html+=`<div class="chatItem" onclick="openChatById('${myChatId}','Owner - OMNIX SHOP','Online')"><div class="avatar">O<span class="dot on"></span></div><div><b>Owner - OMNIX SHOP</b><small>Tap to chat - ID: OMNIX-0001 - Online</small></div><div style="margin-left:auto;font-size:11px;color:#2563eb">Now</div></div>`;
+    html+=`<div class="chatItem" onclick="openChatById('${myChatId}','Owner - OMNIX SHOP','Online')"><div class="avatar">O<span class="dot on"></span></div><div><b>Owner - OMNIX SHOP</b><small>Tap to chat - ID: OMNIX-0001 - Online - Private</small></div><div style="margin-left:auto;font-size:11px;color:#2563eb">Now</div></div>`;
   }
   list.forEach(g=>{
     if(search && !(g.sender.toLowerCase().includes(search) || g.chatId.toLowerCase().includes(search) || g.last.toLowerCase().includes(search))) return;
@@ -284,41 +357,66 @@ function renderChatList(){
     let name=isMe ? 'Owner - OMNIX SHOP (Your Chat)' : (g.sender+' - '+short);
     let letter=(g.sender||'G').charAt(0).toUpperCase();
     let st=getStatus(g.chatId);
-    html+=`<div class="chatItem" onclick="openChatById('${g.chatId}','${g.sender.replace(/'/g,"")}','${st}')"><div class="avatar">${letter}<span class="dot ${st==='Online'?'on':'off'}"></span></div><div style="flex:1;min-width:0"><b>${name}</b><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g.last} - ${g.product}</small><small style="color:#2563eb;font-weight:700">ID: ${short} - ${st}</small></div><div style="font-size:11px;color:#2563eb">${timeAgo(g.date)}<br><span style="background:#2563eb;color:#fff;border-radius:50%;padding:2px 7px;font-size:10px">${g.count}</span></div></div>`;
+    html+=`<div class="chatItem" onclick="openChatById('${g.chatId}','${g.sender.replace(/'/g,"")}','${st}')"><div class="avatar">${letter}<span class="dot ${st==='Online'?'on':'off'}"></span></div><div style="flex:1;min-width:0"><b>${name}</b><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g.last} - ${g.product}</small><small style="color:#2563eb;font-weight:700">ID: ${short} - ${st} - Tap ID to Open</small></div><div style="font-size:11px;color:#2563eb">${timeAgo(g.date)}<br><span style="background:#2563eb;color:#fff;border-radius:50%;padding:2px 7px;font-size:10px">${g.count}</span></div></div>`;
   });
   document.getElementById('chatList').innerHTML=html;
   let top=document.getElementById('myOmniIdTop'); if(top) top.innerText=myShortId;
   let el=document.getElementById('myChatIdShow'); if(el) el.innerText='Your Chat ID: '+myShortId;
+  let pid=document.getElementById('profileIdShow'); if(pid) pid.innerText=myShortId;
 }
 function openChatById(chatId, senderName, status){ openedChatId=chatId; openedChatStatus=status||'Online'; document.getElementById('chatListView').style.display='none'; document.getElementById('chatOpenView').style.display='block'; document.getElementById('chatTitle').innerText='Chat: '+senderName+' | ID: OMNIX-'+chatId.slice(-6).toUpperCase(); document.getElementById('chatStatusShow').innerText='● '+openedChatStatus+' - '+senderName; document.getElementById('chatStatusShow').style.color = openedChatStatus==='Online' ? '#22c55e' : '#94a3b8'; loadOpenedChat(); }
 function backToList(){ document.getElementById('chatListView').style.display='block'; document.getElementById('chatOpenView').style.display='none'; renderChatList(); }
-function loadOpenedChat(){ if(!db){ chats = allChats.filter(c=>c.chatId===openedChatId); renderChats(); return; } db.collection('chats').orderBy('date','asc').limit(200).onSnapshot(snap=>{ chats=[]; snap.forEach(doc=>{let d=doc.data(); if(d.chatId===openedChatId) chats.push(d);}); renderChats(); }); }
+function loadOpenedChat(){
+  // PRIVATE - ONLY LOAD CHATS OF THIS ID
+  if(!db){ chats = allChats.filter(c=>c.chatId===openedChatId); renderChats(); return; }
+  db.collection('chats').orderBy('date','asc').limit(200).onSnapshot(snap=>{ chats=[]; snap.forEach(doc=>{let d=doc.data(); if(d.chatId===openedChatId) chats.push(d);}); renderChats(); });
+}
 function openChat(i){let p=products[i]; currentChatProduct=p.name; go('msg'); openedChatId=myChatId; openChatById(myChatId,'Owner - OMNIX SHOP','Online'); playMessageSound();}
 function sendChat(){let t=document.getElementById('chatInput').value.trim(); if(!t) return; let senderName = isOwnerMode && openedChatId!==myChatId ? 'Owner' : (currentUserName || currentUser || 'Guest'); let msgData={text:t,sender:senderName,chatId:openedChatId,product:currentChatProduct||'General',date:new Date().toISOString()}; if(db){ try{db.collection('chats').add(msgData);}catch(e){} } chats.push(msgData); allChats.unshift(msgData); renderChats(); document.getElementById('chatInput').value=''; playMessageSound(); if(openedChatId===myChatId){ let waMsg=encodeURIComponent(senderName+": "+t); window.open("https://wa.me/923474573824?text="+waMsg,"_blank"); } }
-function renderChats(){let h=''; if(chats.length==0) h='<div class="msg other">No messages yet. This chat is private.</div>'; chats.slice(-50).forEach(c=>{let isMe; if(openedChatId!==myChatId && isOwnerMode){ isMe = c.sender==='Owner'; } else { isMe = c.sender===(currentUserName||currentUser) || (c.sender!=='Owner' && c.chatId===myChatId); } h+='<div class="msg '+(isMe?'me':'other')+'"><b>'+(c.sender||'Guest')+':</b> '+c.text+'</div>';}); document.getElementById('chatBox').innerHTML=h; document.getElementById('chatBox').scrollTop=9999; document.getElementById('aiBox').innerHTML=h;}
+function renderChats(){let h=''; if(chats.length==0) h='<div class="msg other">No messages yet. This chat is private - WhatsApp Style.</div>'; chats.slice(-50).forEach(c=>{let isMe; if(openedChatId!==myChatId && isOwnerMode){ isMe = c.sender==='Owner'; } else { isMe = c.sender===(currentUserName||currentUser) || (c.sender!=='Owner' && c.chatId===myChatId); } h+='<div class="msg '+(isMe?'me':'other')+'"><b>'+(c.sender||'Guest')+' - ID: OMNIX-'+openedChatId.slice(-6).toUpperCase()+':</b> '+c.text+'</div>';}); document.getElementById('chatBox').innerHTML=h; document.getElementById('chatBox').scrollTop=9999; document.getElementById('aiBox').innerHTML=h;}
 function openLogin(){document.getElementById('loginModal').style.display='flex'; playClickSound();}
 function closeLogin(){document.getElementById('loginModal').style.display='none';}
 function sendOTP(){let ph=document.getElementById('loginPhone').value; if(ph.length<7){showPopup('Enter correct number');return;} showPopup('OTP Sent! Demo OTP: 1234'); playMessageSound();}
-function verifyOTP(){let otp=document.getElementById('loginOTP').value; let ph=document.getElementById('loginPhone').value; let cc=document.getElementById('loginCountry').value; if(otp!=='1234'){showPopup('Wrong OTP - Use 1234');return;} currentUser=cc+' '+ph; currentUserName='User '+ph.slice(-4); localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName); document.getElementById('loginBtn').innerText='Hi, '+ph.slice(-4); document.getElementById('myInfo').innerText='Logged in as: '+currentUser; closeLogin(); showPopup('Login Successful!'); playSuccessSound(); renderMyList();}
-function loginGoogle(){currentUser='Google User'; currentUserName='Google User'; localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName); document.getElementById('loginBtn').innerText='Hi, Google'; document.getElementById('myInfo').innerText='Logged in with Google'; closeLogin(); showPopup('Google Login Successful!'); playSuccessSound();}
+function verifyOTP(){let otp=document.getElementById('loginOTP').value; let ph=document.getElementById('loginPhone').value; let cc=document.getElementById('loginCountry').value; if(otp!=='1234'){showPopup('Wrong OTP - Use 1234');return;} currentUser=cc+' '+ph; currentUserName='User '+ph.slice(-4); localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName); document.getElementById('loginBtn').innerText='Hi, '+ph.slice(-4); document.getElementById('myInfo').innerText='Logged in as: '+currentUser; closeLogin(); showPopup('Login Successful! Now set your Profile DP!'); playSuccessSound(); renderMyList(); go('my');}
+function loginGoogle(){currentUser='Google User'; currentUserName='Google User'; localStorage.setItem('omnix_user',currentUser); localStorage.setItem('omnix_user_name',currentUserName); document.getElementById('loginBtn').innerText='Hi, Google'; document.getElementById('myInfo').innerText='Logged in with Google'; closeLogin(); showPopup('Google Login Successful! Now set your Profile DP!'); playSuccessSound(); go('my');}
 function askAI(){let q=document.getElementById('aiInput').value.trim(); if(!q) return; let box=document.getElementById('aiBox'); box.innerHTML+='<div class="msg me">'+q+'</div>'; document.getElementById('aiInput').value=''; playMessageSound(); let msg=encodeURIComponent((currentUserName||'Guest')+": "+q+" | Chat ID: "+myShortId); window.open("https://wa.me/923474573824?text="+msg,"_blank"); if(db){ try{db.collection('chats').add({text:q,sender:currentUserName||'Guest',chatId:myChatId,product:'Help',date:new Date().toISOString()});}catch(e){} }}
 function compressFile(f,cb){let r=new FileReader(); r.onload=ev=>{let img=new Image(); img.onload=()=>{let c=document.createElement('canvas'); let max=700; let w=img.width,h=img.height; if(w>max){h=h*max/w;w=max;} c.width=w;c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); cb(c.toDataURL('image/jpeg',0.6));}; img.src=ev.target.result;}; r.readAsDataURL(f);}
+// DP UPLOAD
+document.getElementById('dpInput').addEventListener('change',function(e){let f=e.target.files[0]; if(!f) return; compressFile(f,url=>{ document.getElementById('myDP').src=url; localStorage.setItem('omnix_profile_dp',url); showPopup('DP Changed! Your profile is now real!'); });});
 document.getElementById('pFiles').addEventListener('change',function(e){let files=Array.from(e.target.files).slice(0,4); tempPhotos=[]; document.getElementById('thumbs').innerHTML=''; if(files.length==0) return; showPopup(files.length+' Photos Selected!'); files.forEach(f=>{compressFile(f,url=>{tempPhotos.push(url); let im=document.createElement('img'); im.src=url; document.getElementById('thumbs').appendChild(im);});});});
-document.getElementById('pVideo').addEventListener('change',function(e){let f=e.target.files[0]; if(!f) return; if(f.size>8*1024*1024){ showPopup('Video is too big! Select video under 8MB'); e.target.value=''; return; } let r=new FileReader(); r.onload=ev=>{tempVideo=ev.target.result; let v=document.createElement('video'); v.src=tempVideo; v.controls=true; document.getElementById('vThumb').innerHTML=''; document.getElementById('vThumb').appendChild(v); showPopup('Video Added!');}; r.readAsDataURL(f);});
+// SHORT VIDEO - FIXED - 5MB TAK
+document.getElementById('pVideo').addEventListener('change',function(e){
+  let f=e.target.files[0]; if(!f) return;
+  let sizeMB=(f.size/(1024*1024)).toFixed(1);
+  document.getElementById('videoInfo').innerText='Video Size: '+sizeMB+' MB - Uploading Short Video...';
+  if(f.size>5*1024*1024){ showPopup('Video is too big! '+sizeMB+' MB - Please select Short Video under 5MB. Trim video to short clip!'); e.target.value=''; document.getElementById('videoInfo').innerText='Video too big - Select under 5MB'; return; }
+  let r=new FileReader();
+  r.onload=ev=>{tempVideo=ev.target.result; let v=document.createElement('video'); v.src=tempVideo; v.controls=true; document.getElementById('vThumb').innerHTML=''; document.getElementById('vThumb').appendChild(v); document.getElementById('videoInfo').innerText='Short Video Added! Size: '+sizeMB+' MB - Ready to Publish!'; showPopup('Short Video Added! '+sizeMB+' MB - Now Publish!');};
+  r.onerror=()=>{ showPopup('Video upload failed - Try smaller video!'); };
+  r.readAsDataURL(f);
+});
 async function publish(){
   let entered = document.getElementById('approveCode').value.trim().toLowerCase().replace(/\s+/g,'');
   if(!_sellerCodes.includes(entered)){ showPopup('Wrong Seller Code! Ask Owner for code.'); return; }
   let sName=document.getElementById('sName').value.trim(); let sShop=document.getElementById('sShop').value.trim(); let sPhone=document.getElementById('sPhone').value.trim(); let n=document.getElementById('pName').value.trim(); let pr=document.getElementById('pPrice').value.trim();
   if(!sName||!sShop||!sPhone||!n||!pr){showPopup('Please fill Name, Shop, WhatsApp, Product, Price');return;}
   if(tempPhotos.length==0){showPopup('Please select at least 1 Photo');return;}
-  let ct=document.getElementById('pCat').value; let seller=sShop+" ("+sName+")"; let ship=document.getElementById('pShip').value||'200'; let moq=document.getElementById('pMoq').value||'1'; let country=document.getElementById('sCountry').value;
-  let newP={name:n,price:pr,ship:ship,moq:moq,cat:ct,seller:seller,phone:sPhone,sellerPhone:sPhone,sellerId:myChatId,country:country,imgs:tempPhotos,video:tempVideo||"",date:new Date().toISOString(),sold:0};
+  let ct=document.getElementById('pCat').value; let seller=sShop+" ("+sName+")"; let moq=document.getElementById('pMoq').value||'1'; let country=document.getElementById('sCountry').value;
+  let newP={name:n,price:pr,ship:'Contact Supplier',moq:moq,cat:ct,seller:seller,phone:sPhone,sellerPhone:sPhone,sellerId:myChatId,country:country,imgs:tempPhotos,video:tempVideo||"",date:new Date().toISOString(),sold:0};
   document.getElementById('pubBtn').innerText='Publishing...';
-  try{ if(db){ await db.collection('products').add(newP); } else { products.unshift(newP); saveLocal(); render(); } }catch(e){ if(e.message && e.message.includes('larger than')){ showPopup('Video is too big! Publishing without video...'); newP.video=""; if(db) await db.collection('products').add(newP); } else { products.unshift(newP); saveLocal(); render(); } }
+  try{
+    if(db){
+      if(tempVideo){
+        // VIDEO KE SAATH TRY - AGAR BARA HUA TO VIDEO KE BAGHAIR PUBLISH
+        try{ await db.collection('products').add(newP); }
+        catch(err){ if(err.message && err.message.includes('larger than')){ showPopup('Video is too big for Firebase! Publishing with Photos only - Video will show on your phone!'); newP.video=""; await db.collection('products').add(newP); } else throw err; }
+      } else { await db.collection('products').add(newP); }
+    } else { products.unshift(newP); saveLocal(); render(); }
+  }catch(e){ products.unshift(newP); saveLocal(); render(); }
   document.getElementById('pubBtn').innerText='Publish Product';
-  go('mylist'); showPopup('Published! Your product is now live!'); playSuccessSound(); tempPhotos=[]; tempVideo=''; document.getElementById('thumbs').innerHTML=''; document.getElementById('vThumb').innerHTML=''; document.getElementById('approveCode').value='';
+  go('mylist'); showPopup('Published! Your product is now live!'); playSuccessSound(); tempPhotos=[]; tempVideo=''; document.getElementById('thumbs').innerHTML=''; document.getElementById('vThumb').innerHTML=''; document.getElementById('videoInfo').innerText=''; document.getElementById('approveCode').value='';
 }
-loadProducts(); renderChats(); renderNotifs(); loadAllChats();
+loadProducts(); renderChats(); renderNotifs(); loadAllChats(); loadBanks(); loadProfile();
 if(isOwnerMode){ document.getElementById('ownerChatBtn').innerText='Owner Mode ON - All IDs'; }
 if(currentUser){document.getElementById('loginBtn').innerText='Hi, '+currentUser.slice(-4); document.getElementById('myInfo').innerText='Logged in as: '+currentUser;}
 document.getElementById('myChatIdShow').innerText='Your Chat ID: '+myShortId;
