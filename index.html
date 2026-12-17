@@ -135,9 +135,8 @@ body{padding-bottom:110px}
 <input id="dpfile" type="file" accept="image/*" hidden onchange="setDP(this)">
 </div>
 
-<div class="box"><h3>➕ List Product - Owner / Team Only</h3>
-<input id="listcode" type="password" placeholder="Enter Your Code - Owner / Team">
-<input id="listnumber" type="tel" placeholder="Your WhatsApp Number - Example: 923474573824">
+<div class="box"><h3>➕ List Product</h3>
+<input id="listnumber" type="tel" value="923474573824" placeholder="Your WhatsApp Number">
 <input id="newp" placeholder="Product Name in English">
 <select id="listcat">
 <option>Beauty</option><option>Fashion</option><option>Electronics</option>
@@ -215,7 +214,7 @@ function render(){
 localStorage.setItem("omnix_currency",document.getElementById("currency").value);
 let q=(document.getElementById("q")?.value||"").toLowerCase();
 let list=products.map((p,i)=>[p,i]).filter(x=>(filter=="All"||x[0][2]==filter)&&x[0][0].toLowerCase().includes(q));
-let html=list.length?list.map(x=>card(x[0],x[1])).join(""):`<div class="empty"><b>No products listed yet</b><br>Owner / Team will list real products here</div>`;
+let html=list.length?list.map(x=>card(x[0],x[1])).join(""):`<div class="empty"><b>No products listed yet</b><br>List your first product from Profile</div>`;
 document.getElementById("grid").innerHTML=html;
 document.getElementById("grid2").innerHTML=html;
 document.getElementById("pcount").innerText=products.length;
@@ -265,24 +264,20 @@ v.onloadedmetadata=()=>{if(v.duration>180){alert("Video is longer than 3 minutes
 v.src=URL.createObjectURL(f);
 }
 function listProduct(){
-let code=listcode.value.trim(),who="";
-if(code==="034745")who="Owner - Mian Abdullah Gulzar";
-else if(code==="034746")who="Team Member";
-else return alert("ERROR: Only Owner and Team can list products!");
-let num=listnumber.value.replace(/\D/g,"");
+let num=listnumber.value.replace(/\D/g,"")||"923474573824";
 if(num.startsWith("0"))num="92"+num.slice(1);
-if(num.length<10)return alert("Write your WhatsApp number correctly. Example: 923474573824");
-if(!newp.value.trim()||!newprice.value.trim())return alert("Write product name and price");
-if(!tempImg)return alert("Photo is loading, wait 3 seconds and press List Product again");
+if(!newp.value.trim())return alert("Write product name");
+if(!newprice.value.trim())return alert("Write price");
+if(!tempImg)return alert("Upload photo first, wait 3 seconds, then press List Product again");
 let priceInPKR=Number(newprice.value)/rates[listcurrency.value];
-products.unshift([newp.value.trim(),priceInPKR,listcat.value,tempImg,Date.now(),who,num]);
+products.unshift([newp.value.trim(),priceInPKR,listcat.value,tempImg,Date.now(),"Owner - Mian Abdullah Gulzar",num]);
 try{
 localStorage.setItem("omnix_real_products",JSON.stringify(products));
 }catch(e){
 products.shift();
-return alert("ERROR: Storage full. Delete old products or use smaller photo");
+return alert("ERROR: Storage full. Use smaller photo");
 }
-render();alert("Product listed successfully! "+who);
+render();alert("Product listed successfully!");
 go("home",document.querySelector(".bottom button"));
 }
 let savedLang=localStorage.getItem("omnix_lang");if(savedLang){document.getElementById("lang").value=savedLang;changeLang()}
