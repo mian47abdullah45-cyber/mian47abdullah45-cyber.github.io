@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OMNIX SHOP Pakistan</title>
+<title>OMNIX SHOP - Worldwide</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#f6f6f6;padding-bottom:82px}
@@ -10,13 +10,14 @@ body{background:#f6f6f6;padding-bottom:82px}
 .icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#ff9900,#ff3d00);display:flex;align-items:center;justify-content:center;font-size:28px}
 .logo h1{font-size:32px}.logo h1 span{color:#ff9900}
 .logo p{font-size:10px;letter-spacing:3px;color:#bbb}
-.search{margin:14px;background:#fff;border:2px solid #ff9900;border-radius:30px;display:flex;padding:14px 17px;gap:10px;align-items:center;box-shadow:0 4px 18px #ddd}
+.selectors{display:flex;gap:8px;margin-top:12px}
+.selectors select{flex:1;padding:11px;border-radius:22px;border:0;font-weight:900;background:#fff}
+.search{margin:14px;background:#fff;border:2px solid #ff9900;border-radius:30px;display:flex;padding:14px 17px;gap:10px;box-shadow:0 4px 18px #ddd}
 .search input{flex:1;border:0;outline:0;font-size:16px;font-weight:700}
 .frames{display:flex;gap:12px;overflow:auto;padding:0 14px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .frame{min-width:92%;height:220px;border-radius:24px;overflow:hidden;position:relative;scroll-snap-align:center;background:#000}
 .frame img{width:100%;height:100%;object-fit:cover}
 .frame div{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.92))}
-.frame h2{font-size:22px}.frame p{font-size:12px}
 .deal{min-width:46%;height:150px}
 .title{padding:6px 16px;font-size:23px;font-weight:900}
 .sub{padding:0 16px;color:#666;font-size:13px}
@@ -27,7 +28,6 @@ body{background:#f6f6f6;padding-bottom:82px}
 .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px #ddd}
 .card img{width:100%;height:185px;object-fit:cover}
 .card .in{padding:11px}.price{color:#e62e04;font-size:19px;font-weight:900;margin:5px 0}
-.old{color:#999;text-decoration:line-through;font-size:12px}
 .time{font-size:11px;color:#007185;font-weight:700}
 .btns{display:flex;gap:7px;margin-top:9px}
 .btns a,.btns button{flex:1;text-align:center;padding:11px 2px;border-radius:22px;font-weight:900;font-size:12px;border:0;text-decoration:none}
@@ -48,123 +48,152 @@ body{background:#f6f6f6;padding-bottom:82px}
 .modal div{background:#fff;width:100%;max-width:400px;border-radius:18px;padding:18px}
 .modal input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px}
 .modal button{width:100%;padding:13px;border:0;border-radius:24px;background:#ffd814;font-weight:900;margin-top:7px}
+.empty{grid-column:1/3;text-align:center;background:#fff;padding:28px;border-radius:16px;color:#666}
 </style></head><body>
 
-<div class="top"><div class="logo"><div class="icon">🛍️</div><div><h1>OMNIX <span>SHOP</span></h1><p>PAKISTAN ONLINE SHOP</p></div></div></div>
+<div class="top">
+<div class="logo"><div class="icon">🛍️</div><div><h1>OMNIX <span>SHOP</span></h1><p>WORLDWIDE ONLINE SHOP</p></div></div>
+<div class="selectors">
+<select id="lang" onchange="changeLang()">
+<option value="en">🌐 English</option>
+<option value="ur">🌐 Urdu</option>
+<option value="ar">🌐 Arabic</option>
+<option value="es">🌐 Spanish</option>
+<option value="fr">🌐 French</option>
+<option value="zh">🌐 Chinese</option>
+</select>
+<select id="currency" onchange="render()">
+<option value="PKR">PKR - Pakistan</option>
+<option value="USD">USD - USA</option>
+<option value="EUR">EUR - Europe</option>
+<option value="GBP">GBP - UK</option>
+<option value="AED">AED - UAE</option>
+<option value="SAR">SAR - Saudi Arabia</option>
+<option value="INR">INR - India</option>
+<option value="CNY">CNY - China</option>
+</select>
+</div>
+</div>
 
 <section id="home" class="page on">
 <div class="search">🔍<input id="q" placeholder="Search products, brands, categories" oninput="render()"></div>
 <div class="frames" id="frames"></div>
-<h2 class="title">🎉 Happy New Year Deals</h2><p class="sub">Slide karo, har deal alag hai</p>
+<h2 class="title" data-t="deals">🎉 Happy New Year Deals</h2>
+<p class="sub" data-t="dealsSub">Slide to see all deals</p>
 <div class="frames" id="deals" style="padding-top:12px"></div>
-<h2 class="title">Shop by Category</h2>
+<h2 class="title" data-t="category">Shop by Category</h2>
 <div class="cats" id="cats"></div>
-<h2 class="title">All Products</h2><p class="sub">Sab products yahan hain, jo chahiye le lo</p>
+<h2 class="title" data-t="all">All Products</h2>
+<p class="sub" data-t="allSub">Real listed products from all over the world</p>
 <div class="grid" id="grid"></div>
 </section>
 
 <section id="categories" class="page">
-<h2 class="title" style="padding-top:16px">All Categories</h2>
+<h2 class="title" style="padding-top:16px" data-t="allCat">All Categories</h2>
 <div class="cats" id="cats2"></div>
-<h2 class="title">All Products</h2><div class="grid" id="grid2"></div>
+<h2 class="title" data-t="all">All Products</h2>
+<div class="grid" id="grid2"></div>
 </section>
 
 <section id="inbox" class="page">
 <h2 class="title" style="padding-top:16px">Inbox</h2>
-<div class="box"><b>OMNIX Support</b><p style="color:#666;margin:7px 0">Assalam-o-Alaikum! How can we help you?</p>
+<div class="box"><b>OMNIX Support</b><p style="color:#666;margin:7px 0">Hello! How can we help you?</p>
 <a href="https://wa.me/923474573824" style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:22px;text-decoration:none;font-weight:900">Chat on WhatsApp</a></div>
 </section>
 
 <section id="profile" class="page">
 <div class="profile">
-<img id="dp" class="dp" src="">
-<h2 id="pname" style="margin-top:10px">Mian Abdullah Gulzar</h2>
+<img id="dp" class="dp">
+<h2 style="margin-top:10px">Mian Abdullah Gulzar</h2>
 <p style="color:#666">@omnixshop • Founder OMNIX SHOP</p>
 <p id="myid" style="font-weight:900;color:#ff5722;margin-top:6px"></p>
 <div class="stats"><div><b>5000+</b><br><small>Customers</small></div><div><b id="pcount">0</b><br><small>Products</small></div><div><b>4.9★</b><br><small>Rating</small></div></div>
-<button onclick="document.getElementById('dpfile').click()" style="padding:10px 22px;border:0;border-radius:22px;background:#ffd814;font-weight:900">Apni Asli Photo Lagao</button>
+<button onclick="dpfile.click()" style="padding:10px 22px;border:0;border-radius:22px;background:#ffd814;font-weight:900">Upload Your Photo</button>
 <input id="dpfile" type="file" accept="image/*" hidden onchange="setDP(this)">
 </div>
 
-<div class="box"><h3>➕ List Product</h3>
-<input id="newp" placeholder="Product Name">
-<input id="newprice" placeholder="Price PKR">
-<label style="font-weight:800;font-size:13px">8 Photos tak lagao</label>
-<input id="pfiles" type="file" accept="image/*" multiple onchange="previewPics(this)">
+<div class="box"><h3>➕ List Product - Owner / Team Only</h3>
+<input id="listcode" type="password" placeholder="Enter Your Code - Owner / Team">
+<input id="newp" placeholder="Product Name in English">
+<input id="newprice" placeholder="Price in PKR">
+<label style="font-weight:800;font-size:13px">Upload up to 8 Photos</label>
+<input type="file" accept="image/*" multiple onchange="previewPics(this)">
 <div class="thumbs" id="pthumbs"></div>
-<label style="font-weight:800;font-size:13px">Video - Sirf 3 minute tak</label>
-<input id="vfile" type="file" accept="video/*" onchange="checkVideo(this)">
+<label style="font-weight:800;font-size:13px">Video - Maximum 3 Minutes</label>
+<input type="file" accept="video/*" onchange="checkVideo(this)">
 <div class="thumbs" id="vthumb"></div>
 <button onclick="listProduct()">List Product</button></div>
 </section>
 
 <div class="modal" id="buyModal"><div><h2>Buy Now</h2><p id="buyInfo"></p>
-<input id="bname" placeholder="Your Name"><input id="bphone" placeholder="Mobile Number"><input id="baddr" placeholder="City / Address">
-<button onclick="confirmBuy()">Confirm Order - COD</button>
-<button onclick="document.getElementById('buyModal').style.display='none'" style="background:#eee">Close</button></div></div>
+<input id="bname" placeholder="Your Name"><input id="bphone" placeholder="Mobile Number"><input id="baddr" placeholder="Country / City / Address">
+<button onclick="confirmBuy()">Confirm Order</button>
+<button onclick="buyModal.style.display='none'" style="background:#eee">Close</button></div></div>
 
 <nav class="bottom">
-<button class="on" onclick="go('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>Home</button>
-<button onclick="go('categories',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Categories</button>
+<button class="on" onclick="go('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg><span data-t="home">Home</span></button>
+<button onclick="go('categories',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span data-t="cats">Categories</span></button>
 <button onclick="go('inbox',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Inbox</button>
 <button onclick="go('profile',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</button>
 </nav>
 
 <script>
+let rates={PKR:1,USD:0.0036,EUR:0.0033,GBP:0.0028,AED:0.013,SAR:0.013,INR:0.30,CNY:0.026};
+let words={
+en:{deals:"🎉 Happy New Year Deals",dealsSub:"Slide to see all deals",category:"Shop by Category",all:"All Products",allSub:"Real listed products from all over the world",allCat:"All Categories",home:"Home",cats:"Categories"},
+ur:{deals:"🎉 نئے سال کی ڈیلز",dealsSub:"تمام ڈیلز دیکھنے کے لیے سلائیڈ کریں",category:"کیٹیگری کے حساب سے خریدیں",all:"تمام پروڈکٹس",allSub:"دنیا بھر کے اصلی پروڈکٹس",allCat:"تمام کیٹیگریز",home:"ہوم",cats:"کیٹیگریز"},
+ar:{deals:"🎉 عروض السنة الجديدة",dealsSub:"مرر لرؤية جميع العروض",category:"تسوق حسب الفئة",all:"جميع المنتجات",allSub:"منتجات حقيقية من جميع أنحاء العالم",allCat:"جميع الفئات",home:"الرئيسية",cats:"الفئات"},
+es:{deals:"🎉 Ofertas de Año Nuevo",dealsSub:"Desliza para ver ofertas",category:"Comprar por categoría",all:"Todos los productos",allSub:"Productos reales de todo el mundo",allCat:"Todas las categorías",home:"Inicio",cats:"Categorías"},
+fr:{deals:"🎉 Offres du Nouvel An",dealsSub:"Faites glisser pour voir",category:"Acheter par catégorie",all:"Tous les produits",allSub:"Produits réels du monde entier",allCat:"Toutes les catégories",home:"Accueil",cats:"Catégories"},
+zh:{deals:"🎉 新年优惠",dealsSub:"滑动查看所有优惠",category:"按类别购物",all:"所有产品",allSub:"来自世界各地的真实产品",allCat:"所有类别",home:"首页",cats:"类别"}
+};
+function changeLang(){
+let l=document.getElementById("lang").value;
+document.querySelectorAll("[data-t]").forEach(e=>{e.innerText=words[l][e.dataset.t]||e.innerText});
+localStorage.setItem("omnix_lang",l);
+}
+function money(pkr){
+let c=document.getElementById("currency").value;
+let v=pkr*rates[c];
+return c+" "+(c=="PKR"?Math.round(v):v.toFixed(2));
+}
 let frames=[
 ["Happy New Year 2026","Mega Sale - Up to 70% OFF","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=100"],
 ["New Fashion Collection","New Style Arrived","https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&q=100"],
-["Electronics Sale","Latest Gadgets Best Price","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1200&q=100"],
+["Electronics Sale","Latest Gadgets - Best Price","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1200&q=100"],
 ["Beauty Products","Original Company Products","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1200&q=100"]
 ];
 let deals=[
-["Serum Deal","PKR 1150 Only","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800"],
-["Watch Deal","PKR 2299 Only","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"],
-["Hoodie Deal","PKR 2499 Only","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800"],
-["Earbuds Deal","PKR 2999 Only","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800"],
-["Shoes Deal","New Shoes Collection","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"]
+["Serum Deal","Best Price","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800"],
+["Watch Deal","Best Price","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"],
+["Hoodie Deal","Best Price","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800"],
+["Earbuds Deal","Best Price","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800"]
 ];
 document.getElementById("frames").innerHTML=frames.map(f=>`<div class="frame"><img src="${f[2]}"><div><h2>${f[0]}</h2><p>${f[1]}</p></div></div>`).join("");
 document.getElementById("deals").innerHTML=deals.map(f=>`<div class="frame deal"><img src="${f[2]}"><div><h2 style="font-size:17px">${f[0]}</h2><p>${f[1]}</p></div></div>`).join("");
-function autoScroll(id){
-let el=document.getElementById(id),i=0;
-setInterval(()=>{i=(i+1)%el.children.length;el.scrollTo({left:i*el.children[0].offsetWidth,behavior:"smooth"})},3500);
-}
+function autoScroll(id){let el=document.getElementById(id),i=0;setInterval(()=>{i=(i+1)%el.children.length;el.scrollTo({left:i*el.children[0].offsetWidth,behavior:"smooth"})},3500)}
 autoScroll("frames");autoScroll("deals");
 
 let cats=[["Beauty","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"],["Fashion","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500"],["Electronics","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500"],["Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"],["Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"],["Shoes","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"]];
-let now=Date.now();
-let products=JSON.parse(localStorage.getItem("omnix_products2")||"null")||[
-["ONE DROP Vitamin C Serum",1150,"Beauty","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700",now-3600000],
-["ONE DROP Niacinamide Serum",1250,"Beauty","https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=700",now-7200000],
-["ONE DROP Sunblock SPF60",665,"Beauty","https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700",now-86400000],
-["Blue Graffiti Hoodie",2499,"Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700",now-172800000],
-["Luxury Watch",2299,"Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",now-259200000],
-["Wireless Earbuds",2999,"Electronics","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=700",now-345600000]
-];
+let products=JSON.parse(localStorage.getItem("omnix_real_products")||"[]");
 let filter="All",buyItem=null,tempImg="";
-function ago(t){
-let s=Math.floor((Date.now()-t)/1000);
-if(s<3600)return Math.floor(s/60)+" minute pehle list hua";
-if(s<86400)return Math.floor(s/3600)+" ghante pehle list hua";
-return Math.floor(s/86400)+" din pehle list hua";
-}
+function ago(t){let s=Math.floor((Date.now()-t)/1000);if(s<60)return"Listed just now";if(s<3600)return"Listed "+Math.floor(s/60)+" minutes ago";if(s<86400)return"Listed "+Math.floor(s/3600)+" hours ago";return"Listed "+Math.floor(s/86400)+" days ago"}
 function catHTML(){return cats.map(c=>`<div class="cat" onclick="filter='${c[0]}';render()"><img src="${c[1]}"><br>${c[0]}</div>`).join("")}
 document.getElementById("cats").innerHTML=catHTML();
 document.getElementById("cats2").innerHTML=catHTML();
 function card(p,i){
 let d=new Date(p[4]);
 return `<div class="card"><img src="${p[3]}"><div class="in"><b>${p[0]}</b>
-<p class="price">PKR ${p[1]} <span class="old">PKR ${Math.round(p[1]*1.8)}</span></p>
-<small>⭐⭐⭐⭐⭐ 4.9 | COD</small><br>
-<span class="time">🕐 ${ago(p[4])}<br>${d.toLocaleDateString()} - ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>
-<div class="btns"><a class="wa" href="https://wa.me/923474573824?text=${encodeURIComponent('I want to order '+p[0]+' PKR '+p[1])}">WhatsApp</a>
+<p class="price">${money(p[1])}</p><small>⭐⭐⭐⭐⭐ 4.9 | Worldwide Delivery</small><br>
+<span class="time">🕐 ${ago(p[4])}<br>${d.toLocaleDateString()} - ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}<br>Listed by: ${p[5]||""}</span>
+<div class="btns"><a class="wa" href="https://wa.me/923474573824?text=${encodeURIComponent('I want to order '+p[0]+' '+money(p[1]))}">WhatsApp</a>
 <button class="buy" onclick="openBuy(${i})">Buy Now</button></div></div></div>`
 }
 function render(){
+localStorage.setItem("omnix_currency",document.getElementById("currency").value);
 let q=(document.getElementById("q")?.value||"").toLowerCase();
 let list=products.map((p,i)=>[p,i]).filter(x=>(filter=="All"||x[0][2]==filter)&&x[0][0].toLowerCase().includes(q));
-let html=list.map(x=>card(x[0],x[1])).join("");
+let html=list.length?list.map(x=>card(x[0],x[1])).join(""):`<div class="empty"><b>No products listed yet</b><br>Owner / Team will list real products here</div>`;
 document.getElementById("grid").innerHTML=html;
 document.getElementById("grid2").innerHTML=html;
 document.getElementById("pcount").innerText=products.length;
@@ -175,48 +204,43 @@ document.getElementById(id).classList.add("on");
 document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("on"));
 el.classList.add("on");window.scrollTo(0,0);
 }
-function openBuy(i){buyItem=products[i];document.getElementById("buyInfo").innerText=buyItem[0]+" - PKR "+buyItem[1];document.getElementById("buyModal").style.display="flex"}
+function openBuy(i){buyItem=products[i];buyInfo.innerText=buyItem[0]+" - "+money(buyItem[1]);buyModal.style.display="flex"}
 function confirmBuy(){
-let n=bname.value,p=bphone.value,a=baddr.value;
-if(!n||!p||!a)return alert("Name, number, address likho");
-window.open("https://wa.me/923474573824?text="+encodeURIComponent(`NEW ORDER\n${buyItem[0]} PKR ${buyItem[1]}\n${n}\n${p}\n${a}`),"_blank");
+if(!bname.value||!bphone.value||!baddr.value)return alert("Please write name, number and address");
+window.open("https://wa.me/923474573824?text="+encodeURIComponent(`NEW ORDER\n${buyItem[0]} ${money(buyItem[1])}\n${bname.value}\n${bphone.value}\n${baddr.value}`),"_blank");
 }
 let myid=localStorage.getItem("omnix_real_id");
 if(!myid){myid="OMNIX-"+Math.floor(100000+Math.random()*900000);localStorage.setItem("omnix_real_id",myid)}
 document.getElementById("myid").innerText="ID: "+myid;
-let savedDP=localStorage.getItem("omnix_dp");
-if(savedDP)document.getElementById("dp").src=savedDP;
-function setDP(input){
-let r=new FileReader();
-r.onload=e=>{document.getElementById("dp").src=e.target.result;localStorage.setItem("omnix_dp",e.target.result)};
-r.readAsDataURL(input.files[0]);
-}
+let savedDP=localStorage.getItem("omnix_dp");if(savedDP)dp.src=savedDP;
+function setDP(input){let r=new FileReader();r.onload=e=>{dp.src=e.target.result;localStorage.setItem("omnix_dp",e.target.result)};r.readAsDataURL(input.files[0])}
 function previewPics(input){
-if(input.files.length>8)return alert("Sirf 8 photos allowed hain");
-document.getElementById("pthumbs").innerHTML="";
-[...input.files].forEach((f,i)=>{
-let r=new FileReader();
-r.onload=e=>{if(i==0)tempImg=e.target.result;document.getElementById("pthumbs").innerHTML+=`<img src="${e.target.result}">`};
-r.readAsDataURL(f);
-});
+if(input.files.length>8)return alert("Maximum 8 photos allowed");
+pthumbs.innerHTML="";
+[...input.files].forEach((f,i)=>{let r=new FileReader();r.onload=e=>{if(i==0)tempImg=e.target.result;pthumbs.innerHTML+=`<img src="${e.target.result}">`};r.readAsDataURL(f)});
 }
 function checkVideo(input){
 let f=input.files[0];if(!f)return;
 let v=document.createElement("video");v.preload="metadata";
 v.onloadedmetadata=()=>{
-if(v.duration>180){alert("Video 3 minute se bari hai, upload nahi hogi");input.value="";return}
-document.getElementById("vthumb").innerHTML=`<video src="${URL.createObjectURL(f)}" controls></video>`;
-alert("Video OK hai, "+Math.round(v.duration)+" second ki hai");
+if(v.duration>180){alert("Video is longer than 3 minutes");input.value="";return}
+vthumb.innerHTML=`<video src="${URL.createObjectURL(f)}" controls></video>`;alert("Video OK");
 };
 v.src=URL.createObjectURL(f);
 }
 function listProduct(){
-let n=newp.value.trim(),pr=newprice.value.trim();
-if(!n||!pr)return alert("Product name aur price likho");
-products.unshift([n,pr,"Fashion",tempImg||"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700",Date.now()]);
-localStorage.setItem("omnix_products2",JSON.stringify(products));
-render();alert("Product list ho gaya, time ke sath All Products me lag gaya");
+let code=listcode.value.trim(),who="";
+if(code==="034745")who="Owner - Mian Abdullah Gulzar";
+else if(code==="034746")who="Team Member";
+else return alert("ERROR: Only Owner and Team can list products!");
+if(!newp.value.trim()||!newprice.value.trim())return alert("Write product name and price");
+if(!tempImg)return alert("Upload real product photo first");
+products.unshift([newp.value.trim(),newprice.value.trim(),"Fashion",tempImg,Date.now(),who]);
+localStorage.setItem("omnix_real_products",JSON.stringify(products));
+render();alert("Product listed successfully! "+who);
 go("home",document.querySelector(".bottom button"));
 }
+let savedLang=localStorage.getItem("omnix_lang");if(savedLang){document.getElementById("lang").value=savedLang;changeLang()}
+let savedCur=localStorage.getItem("omnix_currency");if(savedCur)document.getElementById("currency").value=savedCur;
 render();
 </script></body></html>
