@@ -4,136 +4,170 @@
 <title>OMNIX SHOP Pakistan</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#f6f6f6;padding-bottom:78px}
-.top{background:#0b0b0f;color:#fff;padding:16px;position:sticky;top:0;z-index:99}
-.logo{display:flex;align-items:center;gap:12px}
-.icon{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#ff9900,#ff3d00);display:flex;align-items:center;justify-content:center;font-size:30px}
-.logo h1{font-size:34px;letter-spacing:1px}.logo h1 span{color:#ff9900}
+body{background:#f6f6f6;padding-bottom:82px}
+.top{background:#0b0b0f;color:#fff;padding:14px;position:sticky;top:0;z-index:99}
+.logo{display:flex;align-items:center;gap:11px}
+.icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#ff9900,#ff3d00);display:flex;align-items:center;justify-content:center;font-size:28px}
+.logo h1{font-size:32px}.logo h1 span{color:#ff9900}
 .logo p{font-size:10px;letter-spacing:3px;color:#bbb}
-.search{margin-top:14px;background:#fff;border-radius:30px;display:flex;align-items:center;padding:13px 16px;gap:10px}
-.search input{flex:1;border:0;outline:0;font-size:16px}
-.frame{margin:14px;border-radius:24px;overflow:hidden;position:relative;min-height:430px;background:#000}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame .in{position:relative;z-index:2;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.92))}
-.badge{background:#ffd814;color:#000;padding:7px 14px;border-radius:20px;font-weight:900;font-size:12px;width:max-content}
-.frame h1{font-size:40px;line-height:1.05;margin:12px 0}
-.frame button{background:#ff9900;border:0;padding:14px 24px;border-radius:30px;font-weight:900;font-size:15px;width:max-content}
+.search{margin:14px;background:#fff;border:2px solid #ff9900;border-radius:30px;display:flex;padding:14px 17px;gap:10px;align-items:center;box-shadow:0 4px 18px #ddd}
+.search input{flex:1;border:0;outline:0;font-size:16px;font-weight:700}
+.frames{display:flex;gap:12px;overflow:auto;padding:0 14px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.frame{min-width:92%;height:220px;border-radius:24px;overflow:hidden;position:relative;scroll-snap-align:center;background:#000}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame div{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.frame h2{font-size:22px}.frame p{font-size:12px}
+.deal{min-width:46%;height:150px}
 .title{padding:6px 16px;font-size:23px;font-weight:900}
 .sub{padding:0 16px;color:#666;font-size:13px}
-.cats{display:flex;gap:14px;overflow:auto;padding:16px}
-.cat{min-width:82px;text-align:center;font-weight:800;font-size:13px;cursor:pointer}
+.cats{display:flex;gap:15px;overflow:auto;padding:15px;scrollbar-width:none}
+.cat{min-width:82px;text-align:center;font-weight:900;font-size:13px;cursor:pointer}
 .cat img{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #ff9900}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:14px}
 .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px #ddd}
-.card img{width:100%;height:190px;object-fit:cover}
-.card div{padding:11px}.card b{font-size:14px}
-.price{color:#e62e04;font-size:19px;font-weight:900;margin:6px 0}
+.card img{width:100%;height:185px;object-fit:cover}
+.card .in{padding:11px}.price{color:#e62e04;font-size:19px;font-weight:900;margin:5px 0}
 .old{color:#999;text-decoration:line-through;font-size:12px}
-.wa{display:block;text-align:center;background:#25D366;color:#fff;padding:11px;border-radius:22px;text-decoration:none;font-weight:900;margin-top:8px}
+.time{font-size:11px;color:#007185;font-weight:700}
+.btns{display:flex;gap:7px;margin-top:9px}
+.btns a,.btns button{flex:1;text-align:center;padding:11px 2px;border-radius:22px;font-weight:900;font-size:12px;border:0;text-decoration:none}
+.wa{background:#25D366;color:#fff}.buy{background:#ffd814;color:#111}
 .page{display:none}.page.on{display:block}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:99}
-.bottom button{flex:1;background:none;border:0;padding:10px 2px;font-weight:800;color:#777}
-.bottom button.on{color:#ff5722}.bottom span{display:block;font-size:24px}
-.profile{text-align:center;background:#fff;padding:28px 16px}
-.dp{width:105px;height:105px;border-radius:50%;object-fit:cover;border:4px solid #ff9900}
-.stats{display:flex;justify-content:center;gap:34px;margin:18px 0}
+.bottom button{flex:1;background:none;border:0;padding:8px 2px;font-weight:900;color:#777;font-size:12px}
+.bottom button.on{color:#ff5722}.bottom svg{width:28px;height:28px;display:block;margin:auto}
+.profile{text-align:center;background:#fff;padding:26px 16px}
+.dp{width:105px;height:105px;border-radius:50%;object-fit:cover;border:4px solid #ff9900;background:#eee}
+.stats{display:flex;justify-content:center;gap:34px;margin:17px 0}
 .box{background:#fff;margin:13px;padding:16px;border-radius:16px}
 .box input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px}
 .box button{width:100%;padding:13px;border:0;border-radius:24px;background:#111;color:#fff;font-weight:900;margin-top:7px}
-.chat{background:#fff;margin:13px;padding:16px;border-radius:16px}
+.thumbs{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.thumbs img,.thumbs video{width:62px;height:62px;object-fit:cover;border-radius:10px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:200;align-items:center;justify-content:center;padding:16px}
+.modal div{background:#fff;width:100%;max-width:400px;border-radius:18px;padding:18px}
+.modal input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px}
+.modal button{width:100%;padding:13px;border:0;border-radius:24px;background:#ffd814;font-weight:900;margin-top:7px}
 </style></head><body>
 
-<div class="top">
-<div class="logo"><div class="icon">🛍️</div><div><h1>OMNIX <span>SHOP</span></h1><p>ZOKOSEA COMPANY PAKISTAN</p></div></div>
-<div class="search">🔍<input id="q" placeholder="Search products, brands, categories" oninput="render()"></div>
-</div>
+<div class="top"><div class="logo"><div class="icon">🛍️</div><div><h1>OMNIX <span>SHOP</span></h1><p>PAKISTAN ONLINE SHOP</p></div></div></div>
 
 <section id="home" class="page on">
-<div class="frame">
-<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400&q=100">
-<div class="in"><span class="badge">🔥 MEGA SALE - UP TO 70% OFF</span>
-<h1>Shop The World.<br>From Pakistan.</h1>
-<p>Real Company Products - HD Quality - Cash on Delivery All Pakistan<br><b style="color:#ffd814">Mian Abdullah Gulzar - Sales Manager Zokosea</b></p>
-<br><button onclick="document.getElementById('sale').scrollIntoView()">SHOP NOW</button></div>
-</div>
-
+<div class="search">🔍<input id="q" placeholder="Search products, brands, categories" oninput="render()"></div>
+<div class="frames" id="frames"></div>
+<h2 class="title">🎉 Happy New Year Deals</h2><p class="sub">Slide karo, har deal alag hai</p>
+<div class="frames" id="deals" style="padding-top:12px"></div>
 <h2 class="title">Shop by Category</h2>
-<p class="sub">Choose your style - New collection daily</p>
 <div class="cats" id="cats"></div>
-
-<h2 class="title" id="sale">🔥 Sale Products</h2>
-<p class="sub">Best selling company products - Order on WhatsApp</p>
+<h2 class="title">All Products</h2><p class="sub">Sab products yahan hain, jo chahiye le lo</p>
 <div class="grid" id="grid"></div>
 </section>
 
 <section id="categories" class="page">
-<h2 class="title" style="padding-top:18px">All Categories</h2>
-<div class="cats" id="cats2" style="flex-wrap:wrap"></div>
-<div class="grid" id="grid2"></div>
+<h2 class="title" style="padding-top:16px">All Categories</h2>
+<div class="cats" id="cats2"></div>
+<h2 class="title">All Products</h2><div class="grid" id="grid2"></div>
 </section>
 
 <section id="inbox" class="page">
-<h2 class="title" style="padding-top:18px">Inbox</h2>
-<div class="chat"><b>OMNIX Support</b><p style="color:#666;margin:6px 0">Assalam-o-Alaikum! How can we help you?</p>
-<button class="wa" onclick="whatsapp('Assalam-o-Alaikum OMNIX, I need help')">Chat on WhatsApp</button></div>
-<div class="chat"><b>Zokosea Company</b><p style="color:#666;margin:6px 0">Official company products, trusted seller.</p></div>
+<h2 class="title" style="padding-top:16px">Inbox</h2>
+<div class="box"><b>OMNIX Support</b><p style="color:#666;margin:7px 0">Assalam-o-Alaikum! How can we help you?</p>
+<a href="https://wa.me/923474573824" style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:22px;text-decoration:none;font-weight:900">Chat on WhatsApp</a></div>
 </section>
 
 <section id="profile" class="page">
 <div class="profile">
-<img class="dp" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500">
+<img id="dp" class="dp" src="">
 <h2 id="pname" style="margin-top:10px">Mian Abdullah Gulzar</h2>
-<p style="color:#666">@omnixshop • Sales Manager Zokosea Pakistan</p>
-<div class="stats"><div><b>5000+</b><br><small>Customers</small></div><div><b>100+</b><br><small>Products</small></div><div><b>4.9★</b><br><small>Rating</small></div></div>
-<p id="myid" style="font-weight:900;color:#ff5722">No ID - Create ID to order</p>
+<p style="color:#666">@omnixshop • Founder OMNIX SHOP</p>
+<p id="myid" style="font-weight:900;color:#ff5722;margin-top:6px"></p>
+<div class="stats"><div><b>5000+</b><br><small>Customers</small></div><div><b id="pcount">0</b><br><small>Products</small></div><div><b>4.9★</b><br><small>Rating</small></div></div>
+<button onclick="document.getElementById('dpfile').click()" style="padding:10px 22px;border:0;border-radius:22px;background:#ffd814;font-weight:900">Apni Asli Photo Lagao</button>
+<input id="dpfile" type="file" accept="image/*" hidden onchange="setDP(this)">
 </div>
 
-<div class="box"><h3>Create Your ID</h3>
-<input id="cname" placeholder="Your Name">
-<input id="cphone" placeholder="Your WhatsApp Number">
-<button onclick="createID()">Create ID</button></div>
-
-<div class="box"><h3>Owner / Team Login - Product List</h3>
-<p style="font-size:13px;color:#666">Only Owner and Team can list products. Others will get error.</p>
-<input id="code" type="password" placeholder="Enter Secret Code">
-<input id="newp" placeholder="New Product Name">
+<div class="box"><h3>➕ List Product</h3>
+<input id="newp" placeholder="Product Name">
 <input id="newprice" placeholder="Price PKR">
+<label style="font-weight:800;font-size:13px">8 Photos tak lagao</label>
+<input id="pfiles" type="file" accept="image/*" multiple onchange="previewPics(this)">
+<div class="thumbs" id="pthumbs"></div>
+<label style="font-weight:800;font-size:13px">Video - Sirf 3 minute tak</label>
+<input id="vfile" type="file" accept="video/*" onchange="checkVideo(this)">
+<div class="thumbs" id="vthumb"></div>
 <button onclick="listProduct()">List Product</button></div>
 </section>
 
+<div class="modal" id="buyModal"><div><h2>Buy Now</h2><p id="buyInfo"></p>
+<input id="bname" placeholder="Your Name"><input id="bphone" placeholder="Mobile Number"><input id="baddr" placeholder="City / Address">
+<button onclick="confirmBuy()">Confirm Order - COD</button>
+<button onclick="document.getElementById('buyModal').style.display='none'" style="background:#eee">Close</button></div></div>
+
 <nav class="bottom">
-<button class="on" onclick="go('home',this)"><span>🏠</span>Home</button>
-<button onclick="go('categories',this)"><span>🧭</span>Categories</button>
-<button onclick="go('inbox',this)"><span>💬</span>Inbox</button>
-<button onclick="go('profile',this)"><span>👤</span>Profile</button>
+<button class="on" onclick="go('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>Home</button>
+<button onclick="go('categories',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Categories</button>
+<button onclick="go('inbox',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Inbox</button>
+<button onclick="go('profile',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</button>
 </nav>
 
 <script>
-let cats=[
-["Beauty","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"],
-["Fashion","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500"],
-["Electronics","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500"],
-["Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"],
-["Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"]
+let frames=[
+["Happy New Year 2026","Mega Sale - Up to 70% OFF","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=100"],
+["New Fashion Collection","New Style Arrived","https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&q=100"],
+["Electronics Sale","Latest Gadgets Best Price","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1200&q=100"],
+["Beauty Products","Original Company Products","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1200&q=100"]
 ];
-let products=JSON.parse(localStorage.getItem("omnix_new_products")||"null")||[
-["ONE DROP Vitamin C Serum",1150,"Beauty","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700"],
-["ONE DROP Niacinamide Serum",1250,"Beauty","https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=700"],
-["ONE DROP Sunblock SPF60",665,"Beauty","https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"],
-["Blue Graffiti Hoodie",2499,"Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700"],
-["Luxury Watch",2299,"Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"],
-["Wireless Earbuds",2999,"Electronics","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=700"]
+let deals=[
+["Serum Deal","PKR 1150 Only","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800"],
+["Watch Deal","PKR 2299 Only","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"],
+["Hoodie Deal","PKR 2499 Only","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800"],
+["Earbuds Deal","PKR 2999 Only","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800"],
+["Shoes Deal","New Shoes Collection","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"]
 ];
-let filter="All";
+document.getElementById("frames").innerHTML=frames.map(f=>`<div class="frame"><img src="${f[2]}"><div><h2>${f[0]}</h2><p>${f[1]}</p></div></div>`).join("");
+document.getElementById("deals").innerHTML=deals.map(f=>`<div class="frame deal"><img src="${f[2]}"><div><h2 style="font-size:17px">${f[0]}</h2><p>${f[1]}</p></div></div>`).join("");
+function autoScroll(id){
+let el=document.getElementById(id),i=0;
+setInterval(()=>{i=(i+1)%el.children.length;el.scrollTo({left:i*el.children[0].offsetWidth,behavior:"smooth"})},3500);
+}
+autoScroll("frames");autoScroll("deals");
+
+let cats=[["Beauty","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"],["Fashion","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500"],["Electronics","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500"],["Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"],["Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"],["Shoes","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"]];
+let now=Date.now();
+let products=JSON.parse(localStorage.getItem("omnix_products2")||"null")||[
+["ONE DROP Vitamin C Serum",1150,"Beauty","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=700",now-3600000],
+["ONE DROP Niacinamide Serum",1250,"Beauty","https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=700",now-7200000],
+["ONE DROP Sunblock SPF60",665,"Beauty","https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700",now-86400000],
+["Blue Graffiti Hoodie",2499,"Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700",now-172800000],
+["Luxury Watch",2299,"Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",now-259200000],
+["Wireless Earbuds",2999,"Electronics","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=700",now-345600000]
+];
+let filter="All",buyItem=null,tempImg="";
+function ago(t){
+let s=Math.floor((Date.now()-t)/1000);
+if(s<3600)return Math.floor(s/60)+" minute pehle list hua";
+if(s<86400)return Math.floor(s/3600)+" ghante pehle list hua";
+return Math.floor(s/86400)+" din pehle list hua";
+}
 function catHTML(){return cats.map(c=>`<div class="cat" onclick="filter='${c[0]}';render()"><img src="${c[1]}"><br>${c[0]}</div>`).join("")}
-catsEl=document.getElementById("cats");catsEl.innerHTML=catHTML();
+document.getElementById("cats").innerHTML=catHTML();
 document.getElementById("cats2").innerHTML=catHTML();
-function card(p){return `<div class="card"><img src="${p[3]}"><div><b>${p[0]}</b><p class="price">PKR ${p[1]} <span class="old">PKR ${Math.round(p[1]*1.8)}</span></p><small>⭐⭐⭐⭐⭐ 4.9 | COD Available</small><a class="wa" href="#" onclick="order('${p[0]}',${p[1]});return false">WhatsApp Order</a></div></div>`}
+function card(p,i){
+let d=new Date(p[4]);
+return `<div class="card"><img src="${p[3]}"><div class="in"><b>${p[0]}</b>
+<p class="price">PKR ${p[1]} <span class="old">PKR ${Math.round(p[1]*1.8)}</span></p>
+<small>⭐⭐⭐⭐⭐ 4.9 | COD</small><br>
+<span class="time">🕐 ${ago(p[4])}<br>${d.toLocaleDateString()} - ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>
+<div class="btns"><a class="wa" href="https://wa.me/923474573824?text=${encodeURIComponent('I want to order '+p[0]+' PKR '+p[1])}">WhatsApp</a>
+<button class="buy" onclick="openBuy(${i})">Buy Now</button></div></div></div>`
+}
 function render(){
-let q=document.getElementById("q").value.toLowerCase();
-let list=products.filter(p=>(filter=="All"||p[2]==filter)&&p[0].toLowerCase().includes(q));
-document.getElementById("grid").innerHTML=list.map(card).join("");
-document.getElementById("grid2").innerHTML=list.map(card).join("");
+let q=(document.getElementById("q")?.value||"").toLowerCase();
+let list=products.map((p,i)=>[p,i]).filter(x=>(filter=="All"||x[0][2]==filter)&&x[0][0].toLowerCase().includes(q));
+let html=list.map(x=>card(x[0],x[1])).join("");
+document.getElementById("grid").innerHTML=html;
+document.getElementById("grid2").innerHTML=html;
+document.getElementById("pcount").innerText=products.length;
 }
 function go(id,el){
 document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));
@@ -141,28 +175,48 @@ document.getElementById(id).classList.add("on");
 document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("on"));
 el.classList.add("on");window.scrollTo(0,0);
 }
-function createID(){
-let n=document.getElementById("cname").value.trim(),p=document.getElementById("cphone").value.trim();
-if(!n||!p)return alert("Name aur WhatsApp number likho");
-let id="OMNIX-"+Math.floor(100000+Math.random()*900000);
-localStorage.setItem("omnix_id",id);localStorage.setItem("omnix_name",n);
-document.getElementById("myid").innerText="Your ID: "+id+" - "+n;
-alert("ID ban gayi! "+id);
+function openBuy(i){buyItem=products[i];document.getElementById("buyInfo").innerText=buyItem[0]+" - PKR "+buyItem[1];document.getElementById("buyModal").style.display="flex"}
+function confirmBuy(){
+let n=bname.value,p=bphone.value,a=baddr.value;
+if(!n||!p||!a)return alert("Name, number, address likho");
+window.open("https://wa.me/923474573824?text="+encodeURIComponent(`NEW ORDER\n${buyItem[0]} PKR ${buyItem[1]}\n${n}\n${p}\n${a}`),"_blank");
 }
-function whatsapp(msg){
-if(!localStorage.getItem("omnix_id")){alert("Pehle Profile me ja kar apni ID banao, phir WhatsApp chalegi");return;}
-window.open("https://wa.me/923474573824?text="+encodeURIComponent(msg+" | My ID: "+localStorage.getItem("omnix_id"))," _blank");
+let myid=localStorage.getItem("omnix_real_id");
+if(!myid){myid="OMNIX-"+Math.floor(100000+Math.random()*900000);localStorage.setItem("omnix_real_id",myid)}
+document.getElementById("myid").innerText="ID: "+myid;
+let savedDP=localStorage.getItem("omnix_dp");
+if(savedDP)document.getElementById("dp").src=savedDP;
+function setDP(input){
+let r=new FileReader();
+r.onload=e=>{document.getElementById("dp").src=e.target.result;localStorage.setItem("omnix_dp",e.target.result)};
+r.readAsDataURL(input.files[0]);
 }
-function order(name,price){whatsapp("I want to order "+name+" PKR "+price)}
+function previewPics(input){
+if(input.files.length>8)return alert("Sirf 8 photos allowed hain");
+document.getElementById("pthumbs").innerHTML="";
+[...input.files].forEach((f,i)=>{
+let r=new FileReader();
+r.onload=e=>{if(i==0)tempImg=e.target.result;document.getElementById("pthumbs").innerHTML+=`<img src="${e.target.result}">`};
+r.readAsDataURL(f);
+});
+}
+function checkVideo(input){
+let f=input.files[0];if(!f)return;
+let v=document.createElement("video");v.preload="metadata";
+v.onloadedmetadata=()=>{
+if(v.duration>180){alert("Video 3 minute se bari hai, upload nahi hogi");input.value="";return}
+document.getElementById("vthumb").innerHTML=`<video src="${URL.createObjectURL(f)}" controls></video>`;
+alert("Video OK hai, "+Math.round(v.duration)+" second ki hai");
+};
+v.src=URL.createObjectURL(f);
+}
 function listProduct(){
-let code=document.getElementById("code").value.trim();
-if(code!=="034745"&&code!=="034746")return alert("ERROR: Only Owner and Team can list products!");
-let n=document.getElementById("newp").value.trim(),pr=document.getElementById("newprice").value.trim();
+let n=newp.value.trim(),pr=newprice.value.trim();
 if(!n||!pr)return alert("Product name aur price likho");
-products.unshift([n,pr,"Fashion","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700"]);
-localStorage.setItem("omnix_new_products",JSON.stringify(products));
-render();alert("Product list ho gaya!");
+products.unshift([n,pr,"Fashion",tempImg||"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700",Date.now()]);
+localStorage.setItem("omnix_products2",JSON.stringify(products));
+render();alert("Product list ho gaya, time ke sath All Products me lag gaya");
+go("home",document.querySelector(".bottom button"));
 }
-if(localStorage.getItem("omnix_id"))document.getElementById("myid").innerText="Your ID: "+localStorage.getItem("omnix_id");
 render();
 </script></body></html>
