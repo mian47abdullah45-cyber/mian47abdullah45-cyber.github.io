@@ -5,12 +5,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#f6f6f6;padding-bottom:82px}
-.top{background:linear-gradient(135deg,#05050a,#171725);color:#fff;padding:14px;position:sticky;top:0;z-index:99;box-shadow:0 4px 20px #0008}
-.logo{display:flex;align-items:center;gap:12px}
-.icon{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#ffb300,#ff3d00);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;box-shadow:0 0 18px #ff980088;border:2px solid #ffffff55}
-.logo h1{font-size:34px;letter-spacing:1px;background:linear-gradient(90deg,#fff,#ffd54f,#ff9800);-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo p{font-size:10px;letter-spacing:4px;color:#ddd;font-weight:700}
-.selectors{display:flex;gap:8px;margin-top:12px}
+.top{background:linear-gradient(135deg,#05050a,#1b1b2e 55%,#2b1600);color:#fff;padding:15px 14px;position:sticky;top:0;z-index:99;box-shadow:0 5px 24px #0009;border-bottom:2px solid #ff9800}
+.logo{display:flex;align-items:center;gap:13px}
+.icon{width:62px;height:62px;border-radius:50%;background:conic-gradient(from 210deg,#ffb300,#ff3d00,#ffd54f,#ff9800,#ffb300);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px #ff9800aa,inset 0 0 0 3px #fff8;flex-shrink:0}
+.icon span{width:48px;height:48px;border-radius:50%;background:#0b0b14;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900;background-clip:padding-box;color:#ffb300}
+.logo h1{font-size:36px;font-weight:900;letter-spacing:1.5px;line-height:1;background:linear-gradient(90deg,#fff 10%,#ffd54f 45%,#ff9800 75%,#ff5722);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px #ff980066)}
+.logo p{font-size:10px;letter-spacing:4.5px;color:#ffe0b2;font-weight:800;margin-top:5px}
+.selectors{display:flex;gap:8px;margin-top:13px}
 .selectors select{flex:1;padding:11px;border-radius:22px;border:0;font-weight:900;background:#fff}
 .search{margin:14px;background:#fff;border:2px solid #ff9900;border-radius:30px;display:flex;padding:14px 17px;gap:10px}
 .search input{flex:1;border:0;outline:0;font-size:16px;font-weight:700}
@@ -22,8 +23,8 @@ body{background:#f6f6f6;padding-bottom:82px}
 .title{padding:6px 16px;font-size:23px;font-weight:900}
 .sub{padding:0 16px;color:#666;font-size:13px}
 .cats{display:flex;gap:15px;overflow:auto;padding:15px;scrollbar-width:none;scroll-behavior:smooth}
-.cat{min-width:88px;text-align:center;font-weight:900;font-size:13px;cursor:pointer}
-.cat img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #ff9900;box-shadow:0 4px 12px #bbb}
+.cat{min-width:88px;text-align:center;font-weight:900;font-size:12px;cursor:pointer;line-height:1.25}
+.cat img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #ff9900;box-shadow:0 4px 12px #bbb;margin-bottom:5px}
 .reels{display:flex;gap:12px;overflow:auto;padding:14px;scrollbar-width:none;scroll-behavior:smooth}
 .reel{min-width:132px;height:235px;border-radius:20px;overflow:hidden;position:relative;background:#000;flex-shrink:0;cursor:pointer;box-shadow:0 5px 16px #bbb}
 .reel img{width:100%;height:100%;object-fit:cover}
@@ -72,12 +73,12 @@ body{background:#f6f6f6;padding-bottom:82px}
 @media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr);gap:18px;padding:20px}.frame{min-width:62%;height:310px}.deal{min-width:30%;height:200px}.card .pimg{height:255px}.title{font-size:28px;padding:10px 20px}.sub{padding:0 20px}.cats{padding:20px;gap:22px}.cat{min-width:105px}.cat img{width:100px;height:100px}.search{margin:20px}.frames,.reels{padding-left:20px;padding-right:20px}}
 @media(min-width:1024px){
 body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.logo h1{font-size:44px}.icon{width:68px;height:68px}.selectors{margin-top:0;width:460px}
+.logo h1{font-size:46px}.icon{width:72px;height:72px}.icon span{width:56px;height:56px;font-size:32px}.selectors{margin-top:0;width:460px}
 .page{max-width:1280px;margin:0 auto}.search{margin:24px 20px;padding:17px 22px}
 .frames{padding:0 20px 20px;gap:18px}.frame{min-width:49%;height:370px}.frame div h2{font-size:34px}
 .deal{min-width:23.5%;height:230px}.title{font-size:32px;padding:14px 20px 6px}
 .cats{padding:24px 20px;gap:30px}
-.cat{min-width:125px;font-size:16px}.cat img{width:120px;height:120px}
+.cat{min-width:125px;font-size:15px}.cat img{width:120px;height:120px}
 .grid{grid-template-columns:repeat(4,1fr);gap:20px;padding:20px}.card .pimg{height:280px}
 .box,.seller{max-width:700px;margin:20px auto;padding:20px}
 .profile{max-width:800px;margin:20px auto;border-radius:22px}
@@ -87,7 +88,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 </style></head><body>
 
 <div class="top">
-<div class="logo"><div class="icon">🛍️</div><div><h1>OMNIX SHOP</h1><p>WORLDWIDE ONLINE SHOP</p></div></div>
+<div class="logo"><div class="icon"><span>O</span></div><div><h1>OMNIX SHOP</h1><p>WORLDWIDE ONLINE SHOP</p></div></div>
 <div class="selectors">
 <select id="lang" onchange="changeLang()"><option value="en">🌐 English</option><option value="ur">🌐 Urdu</option><option value="ar">🌐 Arabic</option><option value="es">🌐 Spanish</option><option value="fr">🌐 French</option><option value="zh">🌐 Chinese</option></select>
 <select id="currency" onchange="render()"><option value="PKR">PKR - Pakistan</option><option value="USD">USD - USA</option><option value="EUR">EUR - Europe</option><option value="GBP">GBP - UK</option><option value="AED">AED - UAE</option><option value="SAR">SAR - Saudi Arabia</option><option value="INR">INR - India</option><option value="CNY">CNY - China</option></select>
@@ -168,7 +169,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 
 <div class="box" id="listBox"><h3 id="listTitle">➕ List Product</h3>
 <input id="newp" placeholder="Product Name in English">
-<select id="listcat"><option>Beauty</option><option>Fashion</option><option>Electronics</option><option>Watches</option><option>Hoodies</option><option>Shoes</option></select>
+<select id="listcat"></select>
 <div class="row"><input id="newprice" type="number" placeholder="Price">
 <select id="listcurrency"><option value="PKR">PKR</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="AED">AED</option><option value="SAR">SAR</option><option value="INR">INR</option><option value="CNY">CNY</option></select></div>
 <label style="font-weight:800;font-size:13px">Upload up to 8 HD Photos</label>
@@ -241,7 +242,7 @@ stTodayOrder.innerText=todayO;stTotalOrder.innerText=totalO;stWa.innerText=wa;st
 }catch(e){console.log(e)}
 }
 let frames=[["Happy New Year 2026","Mega Sale - Up to 70% OFF","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=100"],["New Fashion Collection","New Style Arrived","https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=100"],["Electronics Sale","Latest Gadgets - Best Price","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1600&q=100"],["Beauty Products","Original Company Products","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1600&q=100"]];
-let deals=[["Serum Deal","Best Price","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=900"],["Watch Deal","Best Price","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900"],["Hoodie Deal","Best Price","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900"],["Earbuds Deal","Best Price","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=900"],["Shoes Deal","Best Price","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900"],["Fashion Deal","Best Price","https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900"]];
+let deals=[["Serum Deal","Best Price","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=900"],["Watch Deal","Best Price","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900"],["Hoodie Deal","Best Price","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900"],["Earbuds Deal","Best Price","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=900"],["Shoes Deal","Best Price","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900"],["Honey Deal","Best Price","https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=900"]];
 document.getElementById("frames").innerHTML=frames.map(f=>`<div class="frame"><img src="${f[2]}"><div><h2>${f[0]}</h2><p>${f[1]}</p></div></div>`).join("");
 document.getElementById("deals").innerHTML=deals.map(f=>`<div class="frame deal"><img src="${f[2]}"><div><h2 style="font-size:17px">${f[0]}</h2><p>${f[1]}</p></div></div>`).join("");
 function autoScroll(id,step){
@@ -254,11 +255,33 @@ else el.scrollBy({left:step||(el.children[0].offsetWidth+14),behavior:"smooth"})
 },3000);
 }
 autoScroll("frames");autoScroll("deals");autoScroll("cats",110);autoScroll("cats2",110);autoScroll("reels",145);
-let cats=[["Beauty","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700"],["Fashion","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700"],["Electronics","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700"],["Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"],["Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700"],["Shoes","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"]];
+let cats=[
+["Beauty","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700"],
+["Fashion","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700"],
+["Electronics","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700"],
+["Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"],
+["Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700"],
+["Shoes","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"],
+["Honey & Food","https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=700"],
+["Machines","https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=700"],
+["Kitchen Products","https://images.unsplash.com/photo-1556911220-bff31c812dba?w=700"],
+["Baby Clothes","https://images.unsplash.com/photo-1522771930-78848d9293e8?w=700"],
+["Kids & Toys","https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=700"],
+["Bags","https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=700"],
+["Jewelry","https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=700"],
+["Home & Living","https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700"],
+["Sports","https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=700"],
+["Health","https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700"],
+["Mobile Accessories","https://images.unsplash.com/photo-1583394838336-acd977736f90?w=700"],
+["Perfumes","https://images.unsplash.com/photo-1541643600914-78b084683601?w=700"],
+["Men Clothes","https://images.unsplash.com/photo-1617137968427-85924c800a22?w=700"],
+["Women Clothes","https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"]
+];
 let products=[],profiles={},filter="All",buyItem=null,tempImgs=[],me=null,myDp="",editingId=null,editingImgs=[];
 function catHTML(){return cats.map(c=>`<div class="cat" onclick="filter='${c[0]}';render()"><img src="${c[1]}"><br>${c[0]}</div>`).join("")}
 document.getElementById("cats").innerHTML=catHTML();
 document.getElementById("cats2").innerHTML=catHTML();
+document.getElementById("listcat").innerHTML=cats.map(c=>`<option>${c[0]}</option>`).join("");
 function ago(t){let s=Math.floor((Date.now()-t)/1000);if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" hours ago";return Math.floor(s/86400)+" days ago"}
 function sellerName(p){return (profiles[p.sellerId]&&profiles[p.sellerId].name)||p.seller||p.sellerId}
 function isMine(p){return me && p.sellerId==me.id}
@@ -270,7 +293,7 @@ return `<div class="card" onclick="openDetail(${i})"><img class="pimg prodImg" d
 <div class="pname">${p.name}</div>
 <p class="price">${money(p.price)}</p>
 <div class="sellerSmall">⭐4.9 • ${sellerName(p)}</div>
-<div class="sellerSmall">${ago(p.time)} • ${imgs.length} Photos</div>
+<div class="sellerSmall">${p.cat} • ${ago(p.time)} • ${imgs.length} Photos</div>
 <div class="btns"><a class="wa" onclick="event.stopPropagation();trackStat('waClicks')" href="https://wa.me/${num}?text=${encodeURIComponent('I want to order '+p.name+' '+money(p.price))}">WhatsApp</a>
 <button class="buy" onclick="event.stopPropagation();openBuy(${i})">Buy Now</button></div>${owner}</div></div>`
 }
@@ -293,8 +316,8 @@ return `<div class="reel" onclick="openDetail(${products.indexOf(p)})"><img src=
 function render(){
 localStorage.setItem("omnix_currency",currency.value);
 let q=(document.getElementById("q")?.value||"").toLowerCase();
-let list=products.map((p,i)=>[p,i]).filter(x=>(filter=="All"||x[0].cat==filter)&&x[0].name.toLowerCase().includes(q));
-let homeHtml=list.length?list.map(x=>card(x[0],x[1],false)).join(""):`<div class="empty"><b>No products listed yet</b></div>`;
+let list=products.map((p,i)=>[p,i]).filter(x=>(filter=="All"||x[0].cat==filter)&&(x[0].name.toLowerCase().includes(q)||x[0].cat.toLowerCase().includes(q)));
+let homeHtml=list.length?list.map(x=>card(x[0],x[1],false)).join(""):`<div class="empty"><b>No products in this category yet</b></div>`;
 let myHtml=list.length?list.map(x=>card(x[0],x[1],true)).join(""):`<div class="empty"><b>No products listed yet</b></div>`;
 grid.innerHTML=homeHtml;grid2.innerHTML=homeHtml;grid3.innerHTML=myHtml;
 renderReels();
