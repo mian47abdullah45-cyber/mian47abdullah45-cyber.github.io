@@ -5,35 +5,41 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#f6f6f6;padding-bottom:82px}
-.top{background:#0b0b0f;color:#fff;padding:14px;position:sticky;top:0;z-index:99}
-.logo{display:flex;align-items:center;gap:11px}
-.icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#ff9900,#ff3d00);display:flex;align-items:center;justify-content:center;font-size:28px}
-.logo h1{font-size:32px}.logo h1 span{color:#ff9900}
-.logo p{font-size:10px;letter-spacing:3px;color:#bbb}
+.top{background:linear-gradient(135deg,#05050a,#171725);color:#fff;padding:14px;position:sticky;top:0;z-index:99;box-shadow:0 4px 20px #0008}
+.logo{display:flex;align-items:center;gap:12px}
+.icon{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#ffb300,#ff3d00);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;box-shadow:0 0 18px #ff980088;border:2px solid #ffffff55}
+.logo h1{font-size:34px;letter-spacing:1px;background:linear-gradient(90deg,#fff,#ffd54f,#ff9800);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo p{font-size:10px;letter-spacing:4px;color:#ddd;font-weight:700}
 .selectors{display:flex;gap:8px;margin-top:12px}
 .selectors select{flex:1;padding:11px;border-radius:22px;border:0;font-weight:900;background:#fff}
 .search{margin:14px;background:#fff;border:2px solid #ff9900;border-radius:30px;display:flex;padding:14px 17px;gap:10px}
 .search input{flex:1;border:0;outline:0;font-size:16px;font-weight:700}
 .frames{display:flex;gap:12px;overflow:auto;padding:0 14px 14px;scrollbar-width:none}
-.frame{min-width:92%;height:220px;border-radius:24px;overflow:hidden;position:relative;background:#000;flex-shrink:0}
+.frame{min-width:92%;height:230px;border-radius:24px;overflow:hidden;position:relative;background:#000;flex-shrink:0}
 .frame img{width:100%;height:100%;object-fit:cover}
 .frame div{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.92))}
-.deal{min-width:46%;height:150px}
+.deal{min-width:46%;height:160px}
 .title{padding:6px 16px;font-size:23px;font-weight:900}
 .sub{padding:0 16px;color:#666;font-size:13px}
-.cats{display:flex;gap:15px;overflow:auto;padding:15px;scrollbar-width:none}
-.cat{min-width:82px;text-align:center;font-weight:900;font-size:13px;cursor:pointer}
-.cat img{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #ff9900}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:14px;align-items:start}
-.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px #ddd;cursor:pointer}
-.card img{width:100%;height:160px;object-fit:cover;display:block}
-.card .in{padding:10px}
-.pname{font-weight:900;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
-.price{color:#e62e04;font-size:17px;font-weight:900;margin:4px 0}
-.sellerSmall{font-size:11px;color:#007185;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.btns{display:flex;gap:7px;margin-top:8px}
-.btns a,.btns button{flex:1;text-align:center;padding:10px 2px;border-radius:22px;font-weight:900;font-size:12px;border:0;text-decoration:none;cursor:pointer}
-.wa{background:#25D366;color:#fff}.buy{background:#ffd814;color:#111}
+.cats{display:flex;gap:15px;overflow:auto;padding:15px;scrollbar-width:none;scroll-behavior:smooth}
+.cat{min-width:88px;text-align:center;font-weight:900;font-size:13px;cursor:pointer}
+.cat img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #ff9900;box-shadow:0 4px 12px #bbb}
+.reels{display:flex;gap:12px;overflow:auto;padding:14px;scrollbar-width:none;scroll-behavior:smooth}
+.reel{min-width:132px;height:235px;border-radius:20px;overflow:hidden;position:relative;background:#000;flex-shrink:0;cursor:pointer;box-shadow:0 5px 16px #bbb}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel div{position:absolute;left:0;right:0;bottom:0;padding:26px 9px 10px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.94));font-size:12px;font-weight:900}
+.reel span{color:#ffd54f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:13px;align-items:start}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px #0002;cursor:pointer;border:1px solid #f0f0f0}
+.card .pimg{width:100%;height:200px;object-fit:cover;display:block;background:#eee}
+.card .in{padding:12px}
+.pname{font-weight:900;font-size:14px;line-height:1.35;color:#111;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px;word-break:break-word}
+.price{color:#e62e04;font-size:19px;font-weight:900;margin:6px 0 4px}
+.sellerSmall{font-size:11px;color:#007185;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.btns{display:flex;gap:7px;margin-top:10px}
+.btns a,.btns button{flex:1;min-width:0;text-align:center;padding:11px 2px;border-radius:24px;font-weight:900;font-size:12px;border:0;text-decoration:none;cursor:pointer;white-space:nowrap}
+.wa{background:#25D366;color:#fff;box-shadow:0 4px 12px #25d36655}
+.buy{background:linear-gradient(135deg,#ffd814,#ffb300);color:#111;box-shadow:0 4px 12px #ffb30055}
 .editBtn{background:#ff9800;color:#fff}.delBtn{background:#e53935;color:#fff}
 .page{display:none}.page.on{display:block}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:99}
@@ -42,6 +48,10 @@ body{background:#f6f6f6;padding-bottom:82px}
 .profile{text-align:center;background:#fff;padding:26px 16px}
 .dp{width:105px;height:105px;border-radius:50%;object-fit:cover;border:4px solid #ff9900;background:#eee}
 .stats{display:flex;justify-content:center;gap:30px;margin:17px 0}
+.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.statBox{background:linear-gradient(135deg,#111,#2a2a3d);color:#fff;border-radius:16px;padding:16px;text-align:center}
+.statBox b{font-size:26px;color:#ffd54f;display:block}
+.statBox small{font-weight:800;color:#ddd}
 .box{background:#fff;margin:13px;padding:16px;border-radius:16px}
 .box input,.box select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px;background:#fff;font-weight:700}
 .row{display:flex;gap:8px}.row input{flex:2}.row select{flex:1}
@@ -53,22 +63,22 @@ body{background:#f6f6f6;padding-bottom:82px}
 .modal input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px}
 .modal button{width:100%;padding:13px;border:0;border-radius:24px;background:#ffd814;font-weight:900;margin-top:7px;cursor:pointer}
 .gallery{display:flex;gap:10px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
-.gallery img{min-width:100%;height:320px;object-fit:cover;scroll-snap-align:center;border-radius:16px;background:#000}
+.gallery img{min-width:100%;height:360px;object-fit:cover;scroll-snap-align:center;border-radius:16px;background:#000}
 .dots{text-align:center;color:#666;font-size:12px;font-weight:800;margin:7px 0}
 .empty{grid-column:1/-1;text-align:center;background:#fff;padding:28px;border-radius:16px;color:#666}
 .seller{background:#fff;margin:13px;padding:14px 16px;border-radius:16px;box-shadow:0 4px 14px #ddd;display:flex;align-items:center;gap:12px}
 .seller img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#eee}
 .seller span{color:#ff5722;font-weight:900;font-size:12px}
-@media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr);gap:18px;padding:20px}.frame{min-width:62%;height:300px}.deal{min-width:30%;height:190px}.card img{height:210px}.title{font-size:28px;padding:10px 20px}.sub{padding:0 20px}.cats{padding:20px;gap:22px}.cat{min-width:100px}.cat img{width:96px;height:96px}.search{margin:20px}.frames{padding:0 20px 18px}}
+@media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr);gap:18px;padding:20px}.frame{min-width:62%;height:310px}.deal{min-width:30%;height:200px}.card .pimg{height:255px}.title{font-size:28px;padding:10px 20px}.sub{padding:0 20px}.cats{padding:20px;gap:22px}.cat{min-width:105px}.cat img{width:100px;height:100px}.search{margin:20px}.frames,.reels{padding-left:20px;padding-right:20px}}
 @media(min-width:1024px){
 body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.logo h1{font-size:40px}.icon{width:62px;height:62px}.selectors{margin-top:0;width:460px}
+.logo h1{font-size:44px}.icon{width:68px;height:68px}.selectors{margin-top:0;width:460px}
 .page{max-width:1280px;margin:0 auto}.search{margin:24px 20px;padding:17px 22px}
-.frames{padding:0 20px 20px;gap:18px}.frame{min-width:49%;height:360px}.frame div h2{font-size:34px}
-.deal{min-width:23.5%;height:220px}.title{font-size:32px;padding:14px 20px 6px}
-.cats{justify-content:center;overflow:visible;flex-wrap:wrap;padding:24px 20px;gap:34px}
-.cat{min-width:120px;font-size:16px}.cat img{width:115px;height:115px}
-.grid{grid-template-columns:repeat(5,1fr);gap:20px;padding:20px}.card img{height:220px}
+.frames{padding:0 20px 20px;gap:18px}.frame{min-width:49%;height:370px}.frame div h2{font-size:34px}
+.deal{min-width:23.5%;height:230px}.title{font-size:32px;padding:14px 20px 6px}
+.cats{padding:24px 20px;gap:30px}
+.cat{min-width:125px;font-size:16px}.cat img{width:120px;height:120px}
+.grid{grid-template-columns:repeat(4,1fr);gap:20px;padding:20px}.card .pimg{height:280px}
 .box,.seller{max-width:700px;margin:20px auto;padding:20px}
 .profile{max-width:800px;margin:20px auto;border-radius:22px}
 .bottom{left:50%;right:auto;transform:translateX(-50%);bottom:16px;width:700px;border-radius:28px;border:1px solid #ddd;box-shadow:0 10px 30px #bbb;overflow:hidden}
@@ -77,7 +87,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 </style></head><body>
 
 <div class="top">
-<div class="logo"><div class="icon">🛍️</div><div><h1>OMNIX <span>SHOP</span></h1><p>WORLDWIDE ONLINE SHOP</p></div></div>
+<div class="logo"><div class="icon">🛍️</div><div><h1>OMNIX SHOP</h1><p>WORLDWIDE ONLINE SHOP</p></div></div>
 <div class="selectors">
 <select id="lang" onchange="changeLang()"><option value="en">🌐 English</option><option value="ur">🌐 Urdu</option><option value="ar">🌐 Arabic</option><option value="es">🌐 Spanish</option><option value="fr">🌐 French</option><option value="zh">🌐 Chinese</option></select>
 <select id="currency" onchange="render()"><option value="PKR">PKR - Pakistan</option><option value="USD">USD - USA</option><option value="EUR">EUR - Europe</option><option value="GBP">GBP - UK</option><option value="AED">AED - UAE</option><option value="SAR">SAR - Saudi Arabia</option><option value="INR">INR - India</option><option value="CNY">CNY - China</option></select>
@@ -86,6 +96,9 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <section id="home" class="page on">
 <div class="search">🔍<input id="q" placeholder="Search products, brands, categories" oninput="render()"></div>
 <div class="frames" id="frames"></div>
+<h2 class="title">🔥 Shorts / Reels</h2>
+<p class="sub">HD short products, khud scroll honge</p>
+<div class="reels" id="reels"></div>
 <h2 class="title" data-t="deals">🎉 Happy New Year Deals</h2>
 <p class="sub" data-t="dealsSub">Slide to see all deals</p>
 <div class="frames" id="deals" style="padding-top:12px"></div>
@@ -105,7 +118,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 
 <section id="myproducts" class="page">
 <h2 class="title" style="padding-top:16px">Team Products</h2>
-<p class="sub">Login with your ID, then edit only your own products here</p>
+<p class="sub">Sirf team ko dikhega. Apni ID se login karke sirf apna product edit karo</p>
 <div id="sellerList"></div>
 <h2 class="title">All Listed Products</h2>
 <div class="grid" id="grid3"></div>
@@ -133,6 +146,20 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <input id="dpfile" type="file" accept="image/*" hidden onchange="setDP(this)">
 </div>
 
+<div class="box"><h3>📊 Shop Stats - Sirf Team Ke Liye</h3>
+<p style="color:#666;font-size:13px;margin:6px 0">Ye customer ko nazar nahi aayega</p>
+<div class="statGrid">
+<div class="statBox"><b id="stTodayVisit">0</b><small>Aaj Ke Visitors</small></div>
+<div class="statBox"><b id="st7Visit">0</b><small>7 Din Ke Visitors</small></div>
+<div class="statBox"><b id="stTotalVisit">0</b><small>Total Visitors</small></div>
+<div class="statBox"><b id="stDays">0</b><small>Kitne Din Se Visit</small></div>
+<div class="statBox"><b id="stTodayOrder">0</b><small>Aaj Ke Buy / Order</small></div>
+<div class="statBox"><b id="stTotalOrder">0</b><small>Total Buy / Order</small></div>
+<div class="statBox"><b id="stWa">0</b><small>WhatsApp Clicks</small></div>
+<div class="statBox"><b id="stViews">0</b><small>Product Views</small></div>
+</div>
+<button onclick="loadStats()">🔄 Stats Refresh Karo</button></div>
+
 <div class="box"><h3>✏️ My Profile</h3>
 <input id="myName" placeholder="My Name">
 <input id="myNumber" type="tel" placeholder="My WhatsApp Number - 923474573824">
@@ -144,7 +171,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <select id="listcat"><option>Beauty</option><option>Fashion</option><option>Electronics</option><option>Watches</option><option>Hoodies</option><option>Shoes</option></select>
 <div class="row"><input id="newprice" type="number" placeholder="Price">
 <select id="listcurrency"><option value="PKR">PKR</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="AED">AED</option><option value="SAR">SAR</option><option value="INR">INR</option><option value="CNY">CNY</option></select></div>
-<label style="font-weight:800;font-size:13px">Upload up to 8 Photos</label>
+<label style="font-weight:800;font-size:13px">Upload up to 8 HD Photos</label>
 <input type="file" accept="image/*" multiple onchange="previewPics(this)">
 <div class="thumbs" id="pthumbs"></div>
 <button id="listBtn" onclick="listProduct()">List Product</button>
@@ -158,7 +185,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <h2 id="dName"></h2>
 <p class="price" id="dPrice" style="font-size:24px"></p>
 <p id="dInfo" style="color:#555;line-height:1.6;font-size:14px"></p>
-<div class="btns"><a class="wa" id="dWa" href="#">WhatsApp</a>
+<div class="btns"><a class="wa" id="dWa" href="#" onclick="trackStat('waClicks')">WhatsApp</a>
 <button class="buy" id="dBuy">Buy Now</button></div>
 <button onclick="detailModal.style.display='none'" style="background:#eee">Close</button>
 </div></div>
@@ -171,7 +198,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <nav class="bottom">
 <button class="on" onclick="go('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>Home</button>
 <button onclick="go('categories',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Categories</button>
-<button onclick="go('myproducts',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>My Products</button>
+<button id="myProdBtn" style="display:none" onclick="go('myproducts',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>My Products</button>
 <button onclick="go('inbox',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Inbox</button>
 <button onclick="go('profile',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</button>
 </nav>
@@ -184,27 +211,50 @@ firebase.initializeApp(firebaseConfig);
 const db=firebase.firestore();
 const TEAM=[
 {code:"784500",id:"OMNIX-OWNER",name:"Mian Abdullah Gulzar"},
-{code:"7101",id:"OMNIX-001",name:"Team Member 1"},
-{code:"7102",id:"OMNIX-002",name:"Team Member 2"},
-{code:"7103",id:"OMNIX-003",name:"Team Member 3"},
-{code:"7104",id:"OMNIX-004",name:"Team Member 4"},
-{code:"7105",id:"OMNIX-005",name:"Team Member 5"},
-{code:"7106",id:"OMNIX-006",name:"Team Member 6"},
-{code:"7107",id:"OMNIX-007",name:"Team Member 7"},
-{code:"7108",id:"OMNIX-008",name:"Team Member 8"},
-{code:"7109",id:"OMNIX-009",name:"Team Member 9"},
-{code:"7110",id:"OMNIX-010",name:"Team Member 10"}];
+{code:"7101",id:"OMNIX-001",name:"Team Member 1"},{code:"7102",id:"OMNIX-002",name:"Team Member 2"},
+{code:"7103",id:"OMNIX-003",name:"Team Member 3"},{code:"7104",id:"OMNIX-004",name:"Team Member 4"},
+{code:"7105",id:"OMNIX-005",name:"Team Member 5"},{code:"7106",id:"OMNIX-006",name:"Team Member 6"},
+{code:"7107",id:"OMNIX-007",name:"Team Member 7"},{code:"7108",id:"OMNIX-008",name:"Team Member 8"},
+{code:"7109",id:"OMNIX-009",name:"Team Member 9"},{code:"7110",id:"OMNIX-010",name:"Team Member 10"}];
 let rates={PKR:1,USD:0.0036,EUR:0.0033,GBP:0.0028,AED:0.013,SAR:0.013,INR:0.30,CNY:0.026};
 let words={en:{deals:"🎉 Happy New Year Deals",dealsSub:"Slide to see all deals",category:"Shop by Category",all:"All Products",allSub:"Real listed products from all over the world"},ur:{deals:"🎉 نئے سال کی ڈیلز",dealsSub:"تمام ڈیلز دیکھنے کے لیے سلائیڈ کریں",category:"کیٹیگری کے حساب سے خریدیں",all:"تمام پروڈکٹس",allSub:"دنیا بھر کے اصلی پروڈکٹس"},ar:{deals:"🎉 عروض السنة الجديدة",dealsSub:"مرر لرؤية جميع العروض",category:"تسوق حسب الفئة",all:"جميع المنتجات",allSub:"منتجات حقيقية من جميع أنحاء العالم"},es:{deals:"🎉 Ofertas de Año Nuevo",dealsSub:"Desliza para ver ofertas",category:"Comprar por categoría",all:"Todos los productos",allSub:"Productos reales de todo el mundo"},fr:{deals:"🎉 Offres du Nouvel An",dealsSub:"Faites glisser pour voir",category:"Acheter par catégorie",all:"Tous les produits",allSub:"Produits réels du monde entier"},zh:{deals:"🎉 新年优惠",dealsSub:"滑动查看所有优惠",category:"按类别购物",all:"所有产品",allSub:"来自世界各地的真实产品"}};
 function changeLang(){let l=lang.value;document.querySelectorAll("[data-t]").forEach(e=>e.innerText=words[l][e.dataset.t]||e.innerText);localStorage.setItem("omnix_lang",l)}
 function money(pkr){let c=currency.value;let v=pkr*rates[c];return c+" "+(c=="PKR"?Math.round(v):v.toFixed(2))}
+function todayKey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function trackStat(field){try{let o={date:todayKey()};o[field]=firebase.firestore.FieldValue.increment(1);db.collection("stats").doc(todayKey()).set(o,{merge:true})}catch(e){}}
+if(!sessionStorage.getItem("omnix_visit")){sessionStorage.setItem("omnix_visit","1");trackStat("visits")}
+async function loadStats(){
+if(!me)return;
+try{
+let snap=await db.collection("stats").get();
+let totalV=0,totalO=0,wa=0,views=0,days=0,todayV=0,todayO=0,weekV=0;
+let weekAgo=new Date(Date.now()-6*86400000);
+snap.docs.forEach(doc=>{
+let d=doc.data();let dt=new Date(doc.id+"T00:00:00");
+totalV+=d.visits||0;totalO+=d.orders||0;wa+=d.waClicks||0;views+=d.productViews||0;
+if(d.visits)days++;
+if(doc.id==todayKey()){todayV=d.visits||0;todayO=d.orders||0}
+if(dt>=new Date(todayKey(weekAgo)+"T00:00:00"))weekV+=d.visits||0;
+});
+stTodayVisit.innerText=todayV;st7Visit.innerText=weekV;stTotalVisit.innerText=totalV;stDays.innerText=days;
+stTodayOrder.innerText=todayO;stTotalOrder.innerText=totalO;stWa.innerText=wa;stViews.innerText=views;
+}catch(e){console.log(e)}
+}
 let frames=[["Happy New Year 2026","Mega Sale - Up to 70% OFF","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=100"],["New Fashion Collection","New Style Arrived","https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=100"],["Electronics Sale","Latest Gadgets - Best Price","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1600&q=100"],["Beauty Products","Original Company Products","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1600&q=100"]];
-let deals=[["Serum Deal","Best Price","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800"],["Watch Deal","Best Price","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"],["Hoodie Deal","Best Price","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800"],["Earbuds Deal","Best Price","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800"]];
+let deals=[["Serum Deal","Best Price","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=900"],["Watch Deal","Best Price","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900"],["Hoodie Deal","Best Price","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900"],["Earbuds Deal","Best Price","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=900"],["Shoes Deal","Best Price","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900"],["Fashion Deal","Best Price","https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900"]];
 document.getElementById("frames").innerHTML=frames.map(f=>`<div class="frame"><img src="${f[2]}"><div><h2>${f[0]}</h2><p>${f[1]}</p></div></div>`).join("");
 document.getElementById("deals").innerHTML=deals.map(f=>`<div class="frame deal"><img src="${f[2]}"><div><h2 style="font-size:17px">${f[0]}</h2><p>${f[1]}</p></div></div>`).join("");
-function autoScroll(id){let el=document.getElementById(id),i=0;setInterval(()=>{i=(i+1)%el.children.length;el.scrollTo({left:i*(el.children[0].offsetWidth+14),behavior:"smooth"})},3500)}
-autoScroll("frames");autoScroll("deals");
-let cats=[["Beauty","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"],["Fashion","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500"],["Electronics","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500"],["Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"],["Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"],["Shoes","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"]];
+function autoScroll(id,step){
+let el=document.getElementById(id);if(!el)return;
+setInterval(()=>{
+if(!el.children.length)return;
+let max=el.scrollWidth-el.clientWidth;
+if(el.scrollLeft>=max-10)el.scrollTo({left:0,behavior:"smooth"});
+else el.scrollBy({left:step||(el.children[0].offsetWidth+14),behavior:"smooth"});
+},3000);
+}
+autoScroll("frames");autoScroll("deals");autoScroll("cats",110);autoScroll("cats2",110);autoScroll("reels",145);
+let cats=[["Beauty","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700"],["Fashion","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700"],["Electronics","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700"],["Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"],["Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700"],["Shoes","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"]];
 let products=[],profiles={},filter="All",buyItem=null,tempImgs=[],me=null,myDp="",editingId=null,editingImgs=[];
 function catHTML(){return cats.map(c=>`<div class="cat" onclick="filter='${c[0]}';render()"><img src="${c[1]}"><br>${c[0]}</div>`).join("")}
 document.getElementById("cats").innerHTML=catHTML();
@@ -216,13 +266,29 @@ function card(p,i,showEdit){
 let imgs=p.imgs&&p.imgs.length?p.imgs:[p.img];
 let num=(p.number||"923474573824").replace(/\D/g,"");
 let owner=(showEdit&&isMine(p))?`<div class="btns"><button class="editBtn" onclick="event.stopPropagation();editProduct(${i})">✏️ Edit</button><button class="delBtn" onclick="event.stopPropagation();deleteProduct(${i})">🗑️ Delete</button></div>`:"";
-return `<div class="card" onclick="openDetail(${i})"><img src="${imgs[0]}"><div class="in">
+return `<div class="card" onclick="openDetail(${i})"><img class="pimg prodImg" data-i="${i}" data-pos="0" src="${imgs[0]}"><div class="in">
 <div class="pname">${p.name}</div>
 <p class="price">${money(p.price)}</p>
 <div class="sellerSmall">⭐4.9 • ${sellerName(p)}</div>
 <div class="sellerSmall">${ago(p.time)} • ${imgs.length} Photos</div>
-<div class="btns"><a class="wa" onclick="event.stopPropagation()" href="https://wa.me/${num}?text=${encodeURIComponent('I want to order '+p.name+' '+money(p.price))}">WhatsApp</a>
+<div class="btns"><a class="wa" onclick="event.stopPropagation();trackStat('waClicks')" href="https://wa.me/${num}?text=${encodeURIComponent('I want to order '+p.name+' '+money(p.price))}">WhatsApp</a>
 <button class="buy" onclick="event.stopPropagation();openBuy(${i})">Buy Now</button></div>${owner}</div></div>`
+}
+setInterval(()=>{
+document.querySelectorAll(".prodImg").forEach(img=>{
+let p=products[Number(img.dataset.i)];if(!p)return;
+let imgs=p.imgs&&p.imgs.length?p.imgs:[p.img];
+if(imgs.length<2)return;
+let pos=(Number(img.dataset.pos)+1)%imgs.length;
+img.dataset.pos=pos;img.src=imgs[pos];
+});
+},2800);
+function renderReels(){
+let list=products.slice(0,20);
+reels.innerHTML=list.length?list.map(p=>{
+let imgs=p.imgs&&p.imgs.length?p.imgs:[p.img];
+return `<div class="reel" onclick="openDetail(${products.indexOf(p)})"><img src="${imgs[0]}"><div>▶ ${p.name}<br><span>${money(p.price)}</span></div></div>`
+}).join(""):deals.map(f=>`<div class="reel"><img src="${f[2]}"><div>▶ ${f[0]}<br><span>${f[1]}</span></div></div>`).join("");
 }
 function render(){
 localStorage.setItem("omnix_currency",currency.value);
@@ -231,6 +297,7 @@ let list=products.map((p,i)=>[p,i]).filter(x=>(filter=="All"||x[0].cat==filter)&
 let homeHtml=list.length?list.map(x=>card(x[0],x[1],false)).join(""):`<div class="empty"><b>No products listed yet</b></div>`;
 let myHtml=list.length?list.map(x=>card(x[0],x[1],true)).join(""):`<div class="empty"><b>No products listed yet</b></div>`;
 grid.innerHTML=homeHtml;grid2.innerHTML=homeHtml;grid3.innerHTML=myHtml;
+renderReels();
 pcount.innerText=products.length;
 if(me)myCount.innerText=products.filter(p=>p.sellerId==me.id).length;
 let counts={};products.forEach(p=>counts[p.sellerId]=(counts[p.sellerId]||0)+1);
@@ -239,8 +306,17 @@ let pr=profiles[t.id]||{};
 return `<div class="seller"><img src="${pr.dp||''}"><div><b>${pr.name||t.name}</b><br><span>${t.id}</span><br><small>Products: <b>${counts[t.id]||0}</b></small></div></div>`
 }).join("")||`<div class="empty">No team products yet</div>`;
 }
-function go(id,el){document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on");document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("on"));el.classList.add("on");window.scrollTo(0,0)}
+function go(id,el){
+if(id=="myproducts"&&!me)return alert("Ye page sirf OMNIX team ke liye hai. Pehle Profile mein apni ID se login karo");
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));
+document.getElementById(id).classList.add("on");
+document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("on"));
+if(el)el.classList.add("on");
+window.scrollTo(0,0);
+if(id=="profile"&&me)loadStats();
+}
 function openDetail(i){
+trackStat("productViews");
 let p=products[i];let imgs=p.imgs&&p.imgs.length?p.imgs:[p.img];
 let num=(p.number||"923474573824").replace(/\D/g,"");
 gallery.innerHTML=imgs.map(src=>`<img src="${src}">`).join("");
@@ -256,9 +332,7 @@ function editProduct(i){
 let p=products[i];
 if(!me)return alert("Pehle apni ID se login karo");
 if(p.sellerId!=me.id)return alert("Ye product tumhari ID ka nahi hai, tum isay edit nahi kar sakte");
-editingId=p.id;
-editingImgs=(p.imgs&&p.imgs.length?p.imgs:[p.img]).slice();
-tempImgs=[];
+editingId=p.id;editingImgs=(p.imgs&&p.imgs.length?p.imgs:[p.img]).slice();tempImgs=[];
 newp.value=p.name;listcat.value=p.cat;listcurrency.value="PKR";newprice.value=Math.round(p.price);
 pthumbs.innerHTML=editingImgs.map(src=>`<img src="${src}">`).join("");
 listTitle.innerText="✏️ Edit Product";listBtn.innerText="Update Product";cancelEditBtn.style.display="block";
@@ -280,6 +354,7 @@ catch(e){alert("Firebase Error: "+e.message)}
 function openBuy(i){buyItem=products[i];buyInfo.innerText=buyItem.name+" - "+money(buyItem.price);buyModal.style.display="flex"}
 function confirmBuy(){
 if(!bname.value||!bphone.value||!baddr.value)return alert("Please write name, number and address");
+trackStat("orders");
 let num=(buyItem.number||"923474573824").replace(/\D/g,"");
 window.open("https://wa.me/"+num+"?text="+encodeURIComponent(`NEW ORDER\n${buyItem.name} ${money(buyItem.price)}\n${bname.value}\n${bphone.value}\n${baddr.value}`),"_blank");
 }
@@ -288,19 +363,23 @@ let code=loginCode.value.replace(/\s/g,"");
 me=TEAM.find(t=>t.code===code);
 if(!me)return alert("Code galat hai");
 localStorage.setItem("omnix_my_code",code);
-loginBox.style.display="none";myProfile.style.display="block";
+loginBox.style.display="none";myProfile.style.display="block";myProdBtn.style.display="block";
 profileId.innerText="ID: "+me.id;
 let doc=await db.collection("profiles").doc(me.id).get();
 let pr=doc.exists?doc.data():{};
 myName.value=pr.name||me.name;
 myNumber.value=pr.number||(me.id=="OMNIX-OWNER"?"923474573824":"");
 myDp=pr.dp||"";dp.src=myDp;profileName.innerText=myName.value;
-render();
+render();loadStats();
 }
-function logout(){me=null;cancelEdit();localStorage.removeItem("omnix_my_code");loginBox.style.display="block";myProfile.style.display="none";loginCode.value="";render()}
+function logout(){
+me=null;cancelEdit();localStorage.removeItem("omnix_my_code");
+loginBox.style.display="block";myProfile.style.display="none";myProdBtn.style.display="none";loginCode.value="";
+go("home",document.querySelectorAll(".bottom button")[0]);render();
+}
 function setDP(input){
 let img=new Image();
-img.onload=()=>{let c=document.createElement("canvas");c.width=300;c.height=300;c.getContext("2d").drawImage(img,0,0,300,300);myDp=c.toDataURL("image/jpeg",0.75);dp.src=myDp;alert("DP ready, now press Save My Profile")};
+img.onload=()=>{let c=document.createElement("canvas");c.width=400;c.height=400;c.getContext("2d").drawImage(img,0,0,400,400);myDp=c.toDataURL("image/jpeg",0.88);dp.src=myDp;alert("DP ready, now press Save My Profile")};
 img.src=URL.createObjectURL(input.files[0]);
 }
 async function saveProfile(){
@@ -316,10 +395,10 @@ pthumbs.innerHTML="";tempImgs=[];
 [...input.files].forEach((f,i)=>{
 let img=new Image();
 img.onload=()=>{
-let c=document.createElement("canvas");let scale=Math.min(1,420/img.width);
+let c=document.createElement("canvas");let scale=Math.min(1,1000/img.width);
 c.width=img.width*scale;c.height=img.height*scale;
 c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-let small=c.toDataURL("image/jpeg",0.55);tempImgs[i]=small;
+let small=c.toDataURL("image/jpeg",0.88);tempImgs[i]=small;
 pthumbs.innerHTML+=`<img src="${small}">`;
 };img.src=URL.createObjectURL(f);
 });
@@ -339,8 +418,8 @@ try{
 await saveProfile();
 let data={name:newp.value.trim(),price:Number(newprice.value)/rates[listcurrency.value],cat:listcat.value,img:imgs[0],imgs:imgs,seller:myName.value.trim()||me.name,number:num};
 if(editingId){await db.collection("products").doc(editingId).update(data);alert("Product update ho gaya ✅")}
-else{data.time=Date.now();data.sellerId=me.id;await db.collection("products").add(data);alert("Product listed with "+imgs.length+" photos!")}
-cancelEdit();go("myproducts",document.querySelectorAll(".bottom button")[2]);
+else{data.time=Date.now();data.sellerId=me.id;await db.collection("products").add(data);alert("Product listed with "+imgs.length+" HD photos!")}
+cancelEdit();go("myproducts",myProdBtn);
 }catch(e){alert("Firebase Error: "+e.message)}
 listBtn.disabled=false;if(!editingId)listBtn.innerText="List Product";
 }
