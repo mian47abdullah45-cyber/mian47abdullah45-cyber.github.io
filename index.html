@@ -34,6 +34,7 @@ body{background:#f6f6f6;padding-bottom:82px}
 .btns{display:flex;gap:7px;margin-top:8px}
 .btns a,.btns button{flex:1;text-align:center;padding:10px 2px;border-radius:22px;font-weight:900;font-size:12px;border:0;text-decoration:none;cursor:pointer}
 .wa{background:#25D366;color:#fff}.buy{background:#ffd814;color:#111}
+.editBtn{background:#ff9800;color:#fff}.delBtn{background:#e53935;color:#fff}
 .page{display:none}.page.on{display:block}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:99}
 .bottom button{flex:1;background:none;border:0;padding:8px 2px;font-weight:900;color:#777;font-size:11px;cursor:pointer}
@@ -138,7 +139,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <button onclick="saveProfile()">Save My Profile</button>
 <button onclick="logout()" style="background:#eee;color:#111">Logout</button></div>
 
-<div class="box"><h3>➕ List Product</h3>
+<div class="box" id="listBox"><h3 id="listTitle">➕ List Product</h3>
 <input id="newp" placeholder="Product Name in English">
 <select id="listcat"><option>Beauty</option><option>Fashion</option><option>Electronics</option><option>Watches</option><option>Hoodies</option><option>Shoes</option></select>
 <div class="row"><input id="newprice" type="number" placeholder="Price">
@@ -146,7 +147,8 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <label style="font-weight:800;font-size:13px">Upload up to 8 Photos</label>
 <input type="file" accept="image/*" multiple onchange="previewPics(this)">
 <div class="thumbs" id="pthumbs"></div>
-<button id="listBtn" onclick="listProduct()">List Product</button></div>
+<button id="listBtn" onclick="listProduct()">List Product</button>
+<button id="cancelEditBtn" onclick="cancelEdit()" style="background:#eee;color:#111;display:none">Cancel Edit</button></div>
 </div>
 </section>
 
@@ -158,6 +160,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <p id="dInfo" style="color:#555;line-height:1.6;font-size:14px"></p>
 <div class="btns"><a class="wa" id="dWa" href="#">WhatsApp</a>
 <button class="buy" id="dBuy">Buy Now</button></div>
+<div class="btns" id="dOwnerBtns"></div>
 <button onclick="detailModal.style.display='none'" style="background:#eee">Close</button>
 </div></div>
 
@@ -208,23 +211,25 @@ function autoScroll(id){let el=document.getElementById(id),i=0;setInterval(()=>{
 autoScroll("frames");autoScroll("deals");
 
 let cats=[["Beauty","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"],["Fashion","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500"],["Electronics","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500"],["Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"],["Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"],["Shoes","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"]];
-let products=[],profiles={},filter="All",buyItem=null,tempImgs=[],me=null,myDp="";
+let products=[],profiles={},filter="All",buyItem=null,tempImgs=[],me=null,myDp="",editingId=null,editingImgs=[];
 function catHTML(){return cats.map(c=>`<div class="cat" onclick="filter='${c[0]}';render()"><img src="${c[1]}"><br>${c[0]}</div>`).join("")}
 document.getElementById("cats").innerHTML=catHTML();
 document.getElementById("cats2").innerHTML=catHTML();
 function ago(t){let s=Math.floor((Date.now()-t)/1000);if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" hours ago";return Math.floor(s/86400)+" days ago"}
 function sellerName(p){return (profiles[p.sellerId]&&profiles[p.sellerId].name)||p.seller||p.sellerId}
+function isMine(p){return me && (p.sellerId==me.id || me.id=="OMNIX-OWNER")}
 
 function card(p,i){
 let imgs=p.imgs&&p.imgs.length?p.imgs:[p.img];
 let num=(p.number||"923474573824").replace(/\D/g,"");
+let owner=isMine(p)?`<div class="btns"><button class="editBtn" onclick="event.stopPropagation();editProduct(${i})">✏️ Edit</button><button class="delBtn" onclick="event.stopPropagation();deleteProduct(${i})">🗑️ Delete</button></div>`:"";
 return `<div class="card" onclick="openDetail(${i})"><img src="${imgs[0]}"><div class="in">
 <div class="pname">${p.name}</div>
 <p class="price">${money(p.price)}</p>
 <div class="sellerSmall">⭐4.9 • ${sellerName(p)}</div>
 <div class="sellerSmall">${ago(p.time)} • ${imgs.length} Photos</div>
 <div class="btns"><a class="wa" onclick="event.stopPropagation()" href="https://wa.me/${num}?text=${encodeURIComponent('I want to order '+p.name+' '+money(p.price))}">WhatsApp</a>
-<button class="buy" onclick="event.stopPropagation();openBuy(${i})">Buy Now</button></div></div></div>`
+<button class="buy" onclick="event.stopPropagation();openBuy(${i})">Buy Now</button></div>${owner}</div></div>`
 }
 function render(){
 localStorage.setItem("omnix_currency",currency.value);
@@ -251,7 +256,44 @@ let d=new Date(p.time);
 dInfo.innerHTML=`${p.cat} • ⭐⭐⭐⭐⭐ 4.9<br>Worldwide Delivery<br>Listed ${ago(p.time)}<br>${d.toLocaleDateString()} - ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}<br>Seller: ${sellerName(p)}<br>ID: ${p.sellerId}`;
 dWa.href=`https://wa.me/${num}?text=${encodeURIComponent('I want to order '+p.name+' '+money(p.price))}`;
 dBuy.onclick=()=>{detailModal.style.display="none";openBuy(i)};
+dOwnerBtns.innerHTML=isMine(p)?`<button class="editBtn" onclick="detailModal.style.display='none';editProduct(${i})">✏️ Edit Product</button><button class="delBtn" onclick="deleteProduct(${i})">🗑️ Delete</button>`:"";
 detailModal.style.display="flex";
+}
+function editProduct(i){
+let p=products[i];
+if(!isMine(p))return alert("Ye product tumhara nahi hai");
+editingId=p.id;
+editingImgs=(p.imgs&&p.imgs.length?p.imgs:[p.img]).slice();
+tempImgs=[];
+newp.value=p.name;
+listcat.value=p.cat;
+listcurrency.value="PKR";
+newprice.value=Math.round(p.price);
+pthumbs.innerHTML=editingImgs.map(src=>`<img src="${src}">`).join("");
+listTitle.innerText="✏️ Edit Product";
+listBtn.innerText="Update Product";
+cancelEditBtn.style.display="block";
+go("profile",document.querySelectorAll(".bottom button")[4]);
+setTimeout(()=>listBox.scrollIntoView({behavior:"smooth"}),100);
+alert("Product form mein aa gaya hai. Naam, price ya category change karo. Photo change karni hai to nayi photos upload karo, nahi to purani photos hi rahengi.");
+}
+function cancelEdit(){
+editingId=null;editingImgs=[];tempImgs=[];
+newp.value="";newprice.value="";pthumbs.innerHTML="";
+listTitle.innerText="➕ List Product";
+listBtn.innerText="List Product";
+cancelEditBtn.style.display="none";
+}
+async function deleteProduct(i){
+let p=products[i];
+if(!isMine(p))return alert("Ye product tumhara nahi hai");
+if(!confirm("Ye product delete kar dun?\n"+p.name))return;
+try{
+await db.collection("products").doc(p.id).delete();
+detailModal.style.display="none";
+if(editingId==p.id)cancelEdit();
+alert("Product delete ho gaya ✅");
+}catch(e){alert("Firebase Error: "+e.message)}
 }
 function openBuy(i){buyItem=products[i];buyInfo.innerText=buyItem.name+" - "+money(buyItem.price);buyModal.style.display="flex"}
 function confirmBuy(){
@@ -274,7 +316,7 @@ myDp=pr.dp||"";dp.src=myDp;
 profileName.innerText=myName.value;
 render();
 }
-function logout(){me=null;localStorage.removeItem("omnix_my_code");loginBox.style.display="block";myProfile.style.display="none";loginCode.value=""}
+function logout(){me=null;cancelEdit();localStorage.removeItem("omnix_my_code");loginBox.style.display="block";myProfile.style.display="none";loginCode.value="";render()}
 function setDP(input){
 let img=new Image();
 img.onload=()=>{let c=document.createElement("canvas");c.width=300;c.height=300;c.getContext("2d").drawImage(img,0,0,300,300);myDp=c.toDataURL("image/jpeg",0.75);dp.src=myDp;alert("DP ready, now press Save My Profile")};
@@ -312,22 +354,31 @@ if(num.startsWith("0"))num="92"+num.slice(1);
 if(!num)return alert("Pehle My Profile mein apna WhatsApp number likh kar Save karo");
 if(!newp.value.trim())return alert("Write product name");
 if(!newprice.value.trim())return alert("Write price");
-let imgs=tempImgs.filter(Boolean);
+let newImgs=tempImgs.filter(Boolean);
+let imgs=newImgs.length?newImgs:editingImgs;
 if(!imgs.length)return alert("Upload photos first, wait 3 seconds, then press List Product again");
-listBtn.innerText="Listing... Wait";listBtn.disabled=true;
+listBtn.innerText=editingId?"Updating... Wait":"Listing... Wait";listBtn.disabled=true;
 try{
 await saveProfile();
-await db.collection("products").add({
+let data={
 name:newp.value.trim(),
 price:Number(newprice.value)/rates[listcurrency.value],
-cat:listcat.value,img:imgs[0],imgs:imgs,time:Date.now(),
-seller:myName.value.trim()||me.name,sellerId:me.id,number:num
-});
+cat:listcat.value,img:imgs[0],imgs:imgs,
+seller:myName.value.trim()||me.name,number:num
+};
+if(editingId){
+await db.collection("products").doc(editingId).update(data);
+alert("Product update ho gaya ✅");
+}else{
+data.time=Date.now();data.sellerId=me.id;
+await db.collection("products").add(data);
 alert("Product listed with "+imgs.length+" photos!");
-tempImgs=[];pthumbs.innerHTML="";newp.value="";newprice.value="";
+}
+cancelEdit();
 go("myproducts",document.querySelectorAll(".bottom button")[2]);
 }catch(e){alert("Firebase Error: "+e.message)}
-listBtn.innerText="List Product";listBtn.disabled=false;
+listBtn.disabled=false;
+if(!editingId)listBtn.innerText="List Product";
 }
 db.collection("profiles").onSnapshot(snap=>{profiles={};snap.docs.forEach(d=>profiles[d.id]=d.data());render()});
 db.collection("products").orderBy("time","desc").onSnapshot(snap=>{
