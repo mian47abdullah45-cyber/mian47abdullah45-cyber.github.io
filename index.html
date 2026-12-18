@@ -47,13 +47,13 @@ body{background:#f6f6f6;padding-bottom:82px}
 .row{display:flex;gap:8px}.row input{flex:2}.row select{flex:1}
 .box button{width:100%;padding:13px;border:0;border-radius:24px;background:#111;color:#fff;font-weight:900;margin-top:7px;cursor:pointer}
 .thumbs{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
-.thumbs img,.thumbs video{width:62px;height:62px;object-fit:cover;border-radius:10px}
+.thumbs img{width:62px;height:62px;object-fit:cover;border-radius:10px}
 .modal{display:none;position:fixed;inset:0;background:#0009;z-index:200;align-items:center;justify-content:center;padding:14px}
 .modal .sheet{background:#fff;width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:20px;padding:16px}
 .modal input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px}
 .modal button{width:100%;padding:13px;border:0;border-radius:24px;background:#ffd814;font-weight:900;margin-top:7px;cursor:pointer}
 .gallery{display:flex;gap:10px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
-.gallery img,.gallery video{min-width:100%;height:320px;object-fit:cover;scroll-snap-align:center;border-radius:16px;background:#000}
+.gallery img{min-width:100%;height:320px;object-fit:cover;scroll-snap-align:center;border-radius:16px;background:#000}
 .dots{text-align:center;color:#666;font-size:12px;font-weight:800;margin:7px 0}
 .empty{grid-column:1/-1;text-align:center;background:#fff;padding:28px;border-radius:16px;color:#666}
 .seller{background:#fff;margin:13px;padding:14px 16px;border-radius:16px;box-shadow:0 4px 14px #ddd;display:flex;align-items:center;gap:12px}
@@ -105,7 +105,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 
 <section id="myproducts" class="page">
 <h2 class="title" style="padding-top:16px">Team Products</h2>
-<p class="sub">Which ID listed how many products</p>
+<p class="sub">Login with your ID, then edit only your own products here</p>
 <div id="sellerList"></div>
 <h2 class="title">All Listed Products</h2>
 <div class="grid" id="grid3"></div>
@@ -160,7 +160,6 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <p id="dInfo" style="color:#555;line-height:1.6;font-size:14px"></p>
 <div class="btns"><a class="wa" id="dWa" href="#">WhatsApp</a>
 <button class="buy" id="dBuy">Buy Now</button></div>
-<div class="btns" id="dOwnerBtns"></div>
 <button onclick="detailModal.style.display='none'" style="background:#eee">Close</button>
 </div></div>
 
@@ -183,7 +182,6 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 const firebaseConfig={apiKey:"AIzaSyDtGPWZP3YQvm5NhSsh-1UxZUdFqz5nrn0",authDomain:"ominx-ea7ac.firebaseapp.com",projectId:"ominx-ea7ac",storageBucket:"ominx-ea7ac.firebasestorage.app",messagingSenderId:"86571663301",appId:"1:86571663301:web:f0a81bffdb4bfa6d8315ac",measurementId:"G-XR9XBBLNLS"};
 firebase.initializeApp(firebaseConfig);
 const db=firebase.firestore();
-
 const TEAM=[
 {code:"784500",id:"OMNIX-OWNER",name:"Mian Abdullah Gulzar"},
 {code:"7101",id:"OMNIX-001",name:"Team Member 1"},
@@ -195,21 +193,17 @@ const TEAM=[
 {code:"7107",id:"OMNIX-007",name:"Team Member 7"},
 {code:"7108",id:"OMNIX-008",name:"Team Member 8"},
 {code:"7109",id:"OMNIX-009",name:"Team Member 9"},
-{code:"7110",id:"OMNIX-010",name:"Team Member 10"}
-];
-
+{code:"7110",id:"OMNIX-010",name:"Team Member 10"}];
 let rates={PKR:1,USD:0.0036,EUR:0.0033,GBP:0.0028,AED:0.013,SAR:0.013,INR:0.30,CNY:0.026};
 let words={en:{deals:"🎉 Happy New Year Deals",dealsSub:"Slide to see all deals",category:"Shop by Category",all:"All Products",allSub:"Real listed products from all over the world"},ur:{deals:"🎉 نئے سال کی ڈیلز",dealsSub:"تمام ڈیلز دیکھنے کے لیے سلائیڈ کریں",category:"کیٹیگری کے حساب سے خریدیں",all:"تمام پروڈکٹس",allSub:"دنیا بھر کے اصلی پروڈکٹس"},ar:{deals:"🎉 عروض السنة الجديدة",dealsSub:"مرر لرؤية جميع العروض",category:"تسوق حسب الفئة",all:"جميع المنتجات",allSub:"منتجات حقيقية من جميع أنحاء العالم"},es:{deals:"🎉 Ofertas de Año Nuevo",dealsSub:"Desliza para ver ofertas",category:"Comprar por categoría",all:"Todos los productos",allSub:"Productos reales de todo el mundo"},fr:{deals:"🎉 Offres du Nouvel An",dealsSub:"Faites glisser pour voir",category:"Acheter par catégorie",all:"Tous les produits",allSub:"Produits réels du monde entier"},zh:{deals:"🎉 新年优惠",dealsSub:"滑动查看所有优惠",category:"按类别购物",all:"所有产品",allSub:"来自世界各地的真实产品"}};
 function changeLang(){let l=lang.value;document.querySelectorAll("[data-t]").forEach(e=>e.innerText=words[l][e.dataset.t]||e.innerText);localStorage.setItem("omnix_lang",l)}
 function money(pkr){let c=currency.value;let v=pkr*rates[c];return c+" "+(c=="PKR"?Math.round(v):v.toFixed(2))}
-
 let frames=[["Happy New Year 2026","Mega Sale - Up to 70% OFF","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=100"],["New Fashion Collection","New Style Arrived","https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=100"],["Electronics Sale","Latest Gadgets - Best Price","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1600&q=100"],["Beauty Products","Original Company Products","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1600&q=100"]];
 let deals=[["Serum Deal","Best Price","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800"],["Watch Deal","Best Price","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"],["Hoodie Deal","Best Price","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800"],["Earbuds Deal","Best Price","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800"]];
 document.getElementById("frames").innerHTML=frames.map(f=>`<div class="frame"><img src="${f[2]}"><div><h2>${f[0]}</h2><p>${f[1]}</p></div></div>`).join("");
 document.getElementById("deals").innerHTML=deals.map(f=>`<div class="frame deal"><img src="${f[2]}"><div><h2 style="font-size:17px">${f[0]}</h2><p>${f[1]}</p></div></div>`).join("");
 function autoScroll(id){let el=document.getElementById(id),i=0;setInterval(()=>{i=(i+1)%el.children.length;el.scrollTo({left:i*(el.children[0].offsetWidth+14),behavior:"smooth"})},3500)}
 autoScroll("frames");autoScroll("deals");
-
 let cats=[["Beauty","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"],["Fashion","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500"],["Electronics","https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500"],["Watches","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"],["Hoodies","https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"],["Shoes","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"]];
 let products=[],profiles={},filter="All",buyItem=null,tempImgs=[],me=null,myDp="",editingId=null,editingImgs=[];
 function catHTML(){return cats.map(c=>`<div class="cat" onclick="filter='${c[0]}';render()"><img src="${c[1]}"><br>${c[0]}</div>`).join("")}
@@ -217,12 +211,11 @@ document.getElementById("cats").innerHTML=catHTML();
 document.getElementById("cats2").innerHTML=catHTML();
 function ago(t){let s=Math.floor((Date.now()-t)/1000);if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" hours ago";return Math.floor(s/86400)+" days ago"}
 function sellerName(p){return (profiles[p.sellerId]&&profiles[p.sellerId].name)||p.seller||p.sellerId}
-function isMine(p){return me && (p.sellerId==me.id || me.id=="OMNIX-OWNER")}
-
-function card(p,i){
+function isMine(p){return me && p.sellerId==me.id}
+function card(p,i,showEdit){
 let imgs=p.imgs&&p.imgs.length?p.imgs:[p.img];
 let num=(p.number||"923474573824").replace(/\D/g,"");
-let owner=isMine(p)?`<div class="btns"><button class="editBtn" onclick="event.stopPropagation();editProduct(${i})">✏️ Edit</button><button class="delBtn" onclick="event.stopPropagation();deleteProduct(${i})">🗑️ Delete</button></div>`:"";
+let owner=(showEdit&&isMine(p))?`<div class="btns"><button class="editBtn" onclick="event.stopPropagation();editProduct(${i})">✏️ Edit</button><button class="delBtn" onclick="event.stopPropagation();deleteProduct(${i})">🗑️ Delete</button></div>`:"";
 return `<div class="card" onclick="openDetail(${i})"><img src="${imgs[0]}"><div class="in">
 <div class="pname">${p.name}</div>
 <p class="price">${money(p.price)}</p>
@@ -235,8 +228,9 @@ function render(){
 localStorage.setItem("omnix_currency",currency.value);
 let q=(document.getElementById("q")?.value||"").toLowerCase();
 let list=products.map((p,i)=>[p,i]).filter(x=>(filter=="All"||x[0].cat==filter)&&x[0].name.toLowerCase().includes(q));
-let html=list.length?list.map(x=>card(x[0],x[1])).join(""):`<div class="empty"><b>No products listed yet</b></div>`;
-grid.innerHTML=html;grid2.innerHTML=html;grid3.innerHTML=html;
+let homeHtml=list.length?list.map(x=>card(x[0],x[1],false)).join(""):`<div class="empty"><b>No products listed yet</b></div>`;
+let myHtml=list.length?list.map(x=>card(x[0],x[1],true)).join(""):`<div class="empty"><b>No products listed yet</b></div>`;
+grid.innerHTML=homeHtml;grid2.innerHTML=homeHtml;grid3.innerHTML=myHtml;
 pcount.innerText=products.length;
 if(me)myCount.innerText=products.filter(p=>p.sellerId==me.id).length;
 let counts={};products.forEach(p=>counts[p.sellerId]=(counts[p.sellerId]||0)+1);
@@ -256,44 +250,32 @@ let d=new Date(p.time);
 dInfo.innerHTML=`${p.cat} • ⭐⭐⭐⭐⭐ 4.9<br>Worldwide Delivery<br>Listed ${ago(p.time)}<br>${d.toLocaleDateString()} - ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}<br>Seller: ${sellerName(p)}<br>ID: ${p.sellerId}`;
 dWa.href=`https://wa.me/${num}?text=${encodeURIComponent('I want to order '+p.name+' '+money(p.price))}`;
 dBuy.onclick=()=>{detailModal.style.display="none";openBuy(i)};
-dOwnerBtns.innerHTML=isMine(p)?`<button class="editBtn" onclick="detailModal.style.display='none';editProduct(${i})">✏️ Edit Product</button><button class="delBtn" onclick="deleteProduct(${i})">🗑️ Delete</button>`:"";
 detailModal.style.display="flex";
 }
 function editProduct(i){
 let p=products[i];
-if(!isMine(p))return alert("Ye product tumhara nahi hai");
+if(!me)return alert("Pehle apni ID se login karo");
+if(p.sellerId!=me.id)return alert("Ye product tumhari ID ka nahi hai, tum isay edit nahi kar sakte");
 editingId=p.id;
 editingImgs=(p.imgs&&p.imgs.length?p.imgs:[p.img]).slice();
 tempImgs=[];
-newp.value=p.name;
-listcat.value=p.cat;
-listcurrency.value="PKR";
-newprice.value=Math.round(p.price);
+newp.value=p.name;listcat.value=p.cat;listcurrency.value="PKR";newprice.value=Math.round(p.price);
 pthumbs.innerHTML=editingImgs.map(src=>`<img src="${src}">`).join("");
-listTitle.innerText="✏️ Edit Product";
-listBtn.innerText="Update Product";
-cancelEditBtn.style.display="block";
+listTitle.innerText="✏️ Edit Product";listBtn.innerText="Update Product";cancelEditBtn.style.display="block";
 go("profile",document.querySelectorAll(".bottom button")[4]);
 setTimeout(()=>listBox.scrollIntoView({behavior:"smooth"}),100);
-alert("Product form mein aa gaya hai. Naam, price ya category change karo. Photo change karni hai to nayi photos upload karo, nahi to purani photos hi rahengi.");
 }
 function cancelEdit(){
 editingId=null;editingImgs=[];tempImgs=[];
 newp.value="";newprice.value="";pthumbs.innerHTML="";
-listTitle.innerText="➕ List Product";
-listBtn.innerText="List Product";
-cancelEditBtn.style.display="none";
+listTitle.innerText="➕ List Product";listBtn.innerText="List Product";cancelEditBtn.style.display="none";
 }
 async function deleteProduct(i){
 let p=products[i];
-if(!isMine(p))return alert("Ye product tumhara nahi hai");
+if(!me||p.sellerId!=me.id)return alert("Ye product tumhari ID ka nahi hai");
 if(!confirm("Ye product delete kar dun?\n"+p.name))return;
-try{
-await db.collection("products").doc(p.id).delete();
-detailModal.style.display="none";
-if(editingId==p.id)cancelEdit();
-alert("Product delete ho gaya ✅");
-}catch(e){alert("Firebase Error: "+e.message)}
+try{await db.collection("products").doc(p.id).delete();if(editingId==p.id)cancelEdit();alert("Product delete ho gaya ✅")}
+catch(e){alert("Firebase Error: "+e.message)}
 }
 function openBuy(i){buyItem=products[i];buyInfo.innerText=buyItem.name+" - "+money(buyItem.price);buyModal.style.display="flex"}
 function confirmBuy(){
@@ -312,8 +294,7 @@ let doc=await db.collection("profiles").doc(me.id).get();
 let pr=doc.exists?doc.data():{};
 myName.value=pr.name||me.name;
 myNumber.value=pr.number||(me.id=="OMNIX-OWNER"?"923474573824":"");
-myDp=pr.dp||"";dp.src=myDp;
-profileName.innerText=myName.value;
+myDp=pr.dp||"";dp.src=myDp;profileName.innerText=myName.value;
 render();
 }
 function logout(){me=null;cancelEdit();localStorage.removeItem("omnix_my_code");loginBox.style.display="block";myProfile.style.display="none";loginCode.value="";render()}
@@ -327,8 +308,7 @@ if(!me)return alert("Pehle login karo");
 let num=myNumber.value.replace(/\D/g,"");
 if(num.startsWith("0"))num="92"+num.slice(1);
 await db.collection("profiles").doc(me.id).set({name:myName.value.trim()||me.name,number:num,dp:myDp,id:me.id},{merge:true});
-profileName.innerText=myName.value;
-alert("My Profile saved!");
+profileName.innerText=myName.value;alert("My Profile saved!");
 }
 function previewPics(input){
 if(input.files.length>8)return alert("Maximum 8 photos allowed");
@@ -336,15 +316,12 @@ pthumbs.innerHTML="";tempImgs=[];
 [...input.files].forEach((f,i)=>{
 let img=new Image();
 img.onload=()=>{
-let c=document.createElement("canvas");
-let scale=Math.min(1,420/img.width);
+let c=document.createElement("canvas");let scale=Math.min(1,420/img.width);
 c.width=img.width*scale;c.height=img.height*scale;
 c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-let small=c.toDataURL("image/jpeg",0.55);
-tempImgs[i]=small;
+let small=c.toDataURL("image/jpeg",0.55);tempImgs[i]=small;
 pthumbs.innerHTML+=`<img src="${small}">`;
-};
-img.src=URL.createObjectURL(f);
+};img.src=URL.createObjectURL(f);
 });
 }
 async function listProduct(){
@@ -360,30 +337,15 @@ if(!imgs.length)return alert("Upload photos first, wait 3 seconds, then press Li
 listBtn.innerText=editingId?"Updating... Wait":"Listing... Wait";listBtn.disabled=true;
 try{
 await saveProfile();
-let data={
-name:newp.value.trim(),
-price:Number(newprice.value)/rates[listcurrency.value],
-cat:listcat.value,img:imgs[0],imgs:imgs,
-seller:myName.value.trim()||me.name,number:num
-};
-if(editingId){
-await db.collection("products").doc(editingId).update(data);
-alert("Product update ho gaya ✅");
-}else{
-data.time=Date.now();data.sellerId=me.id;
-await db.collection("products").add(data);
-alert("Product listed with "+imgs.length+" photos!");
-}
-cancelEdit();
-go("myproducts",document.querySelectorAll(".bottom button")[2]);
+let data={name:newp.value.trim(),price:Number(newprice.value)/rates[listcurrency.value],cat:listcat.value,img:imgs[0],imgs:imgs,seller:myName.value.trim()||me.name,number:num};
+if(editingId){await db.collection("products").doc(editingId).update(data);alert("Product update ho gaya ✅")}
+else{data.time=Date.now();data.sellerId=me.id;await db.collection("products").add(data);alert("Product listed with "+imgs.length+" photos!")}
+cancelEdit();go("myproducts",document.querySelectorAll(".bottom button")[2]);
 }catch(e){alert("Firebase Error: "+e.message)}
-listBtn.disabled=false;
-if(!editingId)listBtn.innerText="List Product";
+listBtn.disabled=false;if(!editingId)listBtn.innerText="List Product";
 }
 db.collection("profiles").onSnapshot(snap=>{profiles={};snap.docs.forEach(d=>profiles[d.id]=d.data());render()});
-db.collection("products").orderBy("time","desc").onSnapshot(snap=>{
-products=snap.docs.map(d=>({id:d.id,...d.data()}));render();
-},e=>alert("Firebase Load Error: "+e.message));
+db.collection("products").orderBy("time","desc").onSnapshot(snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));render()},e=>alert("Firebase Load Error: "+e.message));
 let savedLang=localStorage.getItem("omnix_lang");if(savedLang){lang.value=savedLang;changeLang()}
 let savedCur=localStorage.getItem("omnix_currency");if(savedCur)currency.value=savedCur;
 let savedCode=localStorage.getItem("omnix_my_code");
