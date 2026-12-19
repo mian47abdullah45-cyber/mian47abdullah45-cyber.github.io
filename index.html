@@ -5,24 +5,25 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#f6f6f6;padding-bottom:82px}
-.top{background:linear-gradient(135deg,#ffffff,#fff3e0 55%,#ffe0b2);color:#111;padding:15px 14px;position:sticky;top:0;z-index:99;box-shadow:0 5px 24px #ff980044;border-bottom:3px solid #ff9800}
-.logo{display:flex;align-items:center;gap:13px}
-.icon{width:66px;height:66px;border-radius:50%;background:conic-gradient(from 210deg,#ffb300,#ff3d00,#ffd54f,#ff9800,#ffb300);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px #ff9800aa,inset 0 0 0 3px #fff;flex-shrink:0}
-.icon span{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#ff5722}
-.logo h1{font-size:38px;font-weight:900;letter-spacing:1px;line-height:1;background:linear-gradient(90deg,#ff3d00,#ff9800 55%,#ffb300);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px #ff980055)}
-.logo p{font-size:10px;letter-spacing:4px;color:#e65100;font-weight:900;margin-top:5px}
+.top{background:linear-gradient(135deg,#ffffff,#fff3e0 55%,#ffe0b2);padding:15px 14px;position:sticky;top:0;z-index:99;box-shadow:0 5px 24px #ff980044;border-bottom:3px solid #ff9800}
+.logo{display:flex;align-items:center;gap:12px}
+.icon{width:62px;height:62px;border-radius:50%;background:conic-gradient(from 210deg,#ffb300,#ff3d00,#ffd54f,#ff9800,#ffb300);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px #ff9800aa;flex-shrink:0}
+.icon span{width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#ff5722}
+.logo h1{font-size:31px;font-weight:900;letter-spacing:.5px;line-height:1;white-space:nowrap;background:linear-gradient(90deg,#ff3d00,#ff9800 55%,#ffb300);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo p{font-size:9px;letter-spacing:3.5px;color:#e65100;font-weight:900;margin-top:5px;white-space:nowrap}
 .selectors{display:flex;gap:8px;margin-top:13px}
-.selectors select{flex:1;padding:11px;border-radius:22px;border:2px solid #ffcc80;font-weight:900;background:#fff}
+.selectors select{flex:1;padding:11px;border-radius:22px;border:2px solid #ffcc80;font-weight:900;background:#fff;min-width:0}
 .search{margin:14px;background:#fff;border:2px solid #ff9900;border-radius:30px;display:flex;padding:14px 17px;gap:10px}
-.search input{flex:1;border:0;outline:0;font-size:16px;font-weight:700}
+.search input{flex:1;border:0;outline:0;font-size:16px;font-weight:700;min-width:0}
 .frames{display:flex;gap:12px;overflow:auto;padding:0 14px 14px;scrollbar-width:none}
-.frame{min-width:92%;height:250px;border-radius:24px;overflow:hidden;position:relative;background:#000;flex-shrink:0}
+.frame{min-width:92%;height:250px;border-radius:24px;overflow:hidden;position:relative;background:#111;flex-shrink:0;color:#fff}
 .frame img{width:100%;height:100%;object-fit:cover}
-.frame.logoFrame{background:#fff}
-.frame.logoFrame img{object-fit:contain;background:#fff;padding:28px 28px 82px}
-.frame div{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.frame .company{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 16px 78px}
+.frame .company b{font-size:52px;font-weight:900;letter-spacing:2px;line-height:1;text-shadow:0 4px 18px #0008;word-break:break-word}
+.frame .company small{font-size:13px;font-weight:900;letter-spacing:4px;margin-top:10px;opacity:.95}
+.frame .bottomInfo{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.92))}
 .brandBadge{display:inline-block;background:linear-gradient(90deg,#ff3d00,#ff9800);color:#fff;font-weight:900;font-size:14px;letter-spacing:2px;padding:7px 16px;border-radius:20px;margin-bottom:8px;box-shadow:0 4px 14px #ff980088}
-.frame div h2{font-size:26px;text-shadow:0 2px 10px #000}
+.frame .bottomInfo h2{font-size:23px;text-shadow:0 2px 10px #000}
 .deal{min-width:46%;height:175px}
 .title{padding:6px 16px;font-size:23px;font-weight:900}
 .sub{padding:0 16px;color:#666;font-size:13px}
@@ -42,11 +43,11 @@ body{background:#f6f6f6;padding-bottom:82px}
 .price{color:#e62e04;font-size:19px;font-weight:900;margin:6px 0 4px}
 .ship{font-size:12px;font-weight:900;color:#ff5722;margin-top:3px}
 .sellerSmall{font-size:11px;color:#007185;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
-.btns{display:flex;gap:7px;margin-top:10px}
-.btns a,.btns button{flex:1;min-width:0;text-align:center;padding:11px 2px;border-radius:24px;font-weight:900;font-size:12px;border:0;text-decoration:none;cursor:pointer;white-space:nowrap}
-.wa{background:#25D366;color:#fff;box-shadow:0 4px 12px #25d36655}
-.buy{background:linear-gradient(135deg,#ffd814,#ffb300);color:#111;box-shadow:0 4px 12px #ffb30055}
-.chatBtn{background:#111;color:#fff}
+.btns{display:flex;gap:6px;margin-top:10px}
+.btns a,.btns button{flex:1;min-width:0;text-align:center;padding:11px 1px;border-radius:24px;font-weight:900;font-size:11px;border:0;text-decoration:none;cursor:pointer;white-space:nowrap}
+.wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 12px #25d36666}
+.buy{background:linear-gradient(135deg,#ffd814,#ff9800);color:#111;box-shadow:0 4px 12px #ffb30066}
+.chatBtn{background:linear-gradient(135deg,#222,#444);color:#fff;box-shadow:0 4px 12px #0004}
 .editBtn{background:#ff9800;color:#fff}.delBtn{background:#e53935;color:#fff}
 .page{display:none}.page.on{display:block}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:99}
@@ -82,12 +83,12 @@ body{background:#f6f6f6;padding-bottom:82px}
 .msg.other{background:#fff;border:1px solid #eee}
 .chatRow{display:flex;gap:8px}.chatRow input{flex:1}.chatRow button{width:90px}
 .chatItem{background:#fff;margin:13px;padding:14px;border-radius:16px;box-shadow:0 4px 14px #ddd;cursor:pointer}
-@media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr);gap:18px;padding:20px}.frame{min-width:62%;height:330px}.deal{min-width:30%;height:215px}.card .pimg{height:340px}.title{font-size:28px;padding:10px 20px}.sub{padding:0 20px}.cats{padding:20px;gap:22px}.cat{min-width:105px}.cat img{width:100px;height:100px}.search{margin:20px}.frames,.reels{padding-left:20px;padding-right:20px}}
+@media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr);gap:18px;padding:20px}.frame{min-width:62%;height:330px}.deal{min-width:30%;height:215px}.card .pimg{height:340px}.title{font-size:28px;padding:10px 20px}.sub{padding:0 20px}.cats{padding:20px;gap:22px}.cat{min-width:105px}.cat img{width:100px;height:100px}.search{margin:20px}.frames,.reels{padding-left:20px;padding-right:20px}.logo h1{font-size:40px}}
 @media(min-width:1024px){
 body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.logo h1{font-size:48px}.icon{width:74px;height:74px}.icon span{width:58px;height:58px;font-size:33px}.selectors{margin-top:0;width:460px}
+.logo h1{font-size:46px}.icon{width:72px;height:72px}.icon span{width:56px;height:56px;font-size:32px}.selectors{margin-top:0;width:460px}
 .page{max-width:1280px;margin:0 auto}.search{margin:24px 20px;padding:17px 22px}
-.frames{padding:0 20px 20px;gap:18px}.frame{min-width:49%;height:390px}.frame div h2{font-size:34px}
+.frames{padding:0 20px 20px;gap:18px}.frame{min-width:49%;height:390px}.frame .company b{font-size:72px}
 .deal{min-width:23.5%;height:245px}.title{font-size:32px;padding:14px 20px 6px}
 .cats{padding:24px 20px;gap:30px}
 .cat{min-width:125px;font-size:15px}.cat img{width:120px;height:120px}
@@ -140,7 +141,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <section id="inbox" class="page">
 <h2 class="title" style="padding-top:16px">Inbox</h2>
 <div class="box"><b>OMNIX Support</b><p style="color:#666;margin:7px 0">Hello! How can we help you?</p>
-<a href="https://wa.me/923474573824" style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:22px;text-decoration:none;font-weight:900">Chat on WhatsApp</a></div>
+<a href="https://wa.me/923474573824" style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:22px;text-decoration:none;font-weight:900">💬 Chat on WhatsApp</a></div>
 <h2 class="title">💬 My Chats</h2>
 <p class="sub">Customer website se direct yahan message karega</p>
 <div id="chatList"><div class="empty">Abhi koi chat nahi hai</div></div>
@@ -158,7 +159,7 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <h2 id="profileName" style="margin-top:10px">My Profile</h2>
 <p id="profileId" style="font-weight:900;color:#ff5722;margin-top:6px"></p>
 <div class="stats"><div><b id="myCount">0</b><br><small>My Products</small></div><div><b id="pcount">0</b><br><small>All Products</small></div><div><b>4.9★</b><br><small>Rating</small></div></div>
-<button onclick="dpfile.click()" style="padding:10px 22px;border:0;border-radius:22px;background:#ffd814;font-weight:900;cursor:pointer">Upload My DP</button>
+<button onclick="dpfile.click()" style="padding:10px 22px;border:0;border-radius:22px;background:#ffd814;font-weight:900;cursor:pointer">📷 Upload My DP</button>
 <input id="dpfile" type="file" accept="image/*" hidden onchange="setDP(this)">
 </div>
 
@@ -179,23 +180,23 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <div class="box"><h3>✏️ My Profile</h3>
 <input id="myName" placeholder="My Name">
 <input id="myNumber" type="tel" placeholder="My WhatsApp Number - 923474573824">
-<button onclick="saveProfile()">Save My Profile</button>
+<button onclick="saveProfile()">💾 Save My Profile</button>
 <button onclick="logout()" style="background:#eee;color:#111">Logout</button></div>
 
 <div class="box" id="listBox"><h3 id="listTitle">➕ List Product</h3>
 <input id="newp" placeholder="Product Name in English">
 <select id="listcat"></select>
-<div class="row"><input id="newprice" type="number" placeholder="Price">
+<div class="row"><input id="newprice" type="number" placeholder="💰 Price">
 <select id="listcurrency"><option value="PKR">PKR</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="AED">AED</option><option value="SAR">SAR</option><option value="INR">INR</option><option value="CNY">CNY</option></select></div>
 <div class="row"><input id="newship" type="number" placeholder="🚚 Shipping Cost - 0 likho to FREE">
 <select id="shipcurrency"><option value="PKR">PKR</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="AED">AED</option><option value="SAR">SAR</option><option value="INR">INR</option><option value="CNY">CNY</option></select></div>
 <label style="font-weight:900;font-size:14px;display:flex;gap:10px;align-items:center;margin:10px 0">
 <input id="newchat" type="checkbox" checked style="width:22px;height:22px;flex-shrink:0"> 💬 Website Chat ON rakho, customer direct mujh se baat kar sake
 </label>
-<label style="font-weight:800;font-size:13px">Upload up to 8 HD Photos</label>
+<label style="font-weight:800;font-size:13px">📷 Upload up to 8 HD Photos</label>
 <input type="file" accept="image/*" multiple onchange="previewPics(this)">
 <div class="thumbs" id="pthumbs"></div>
-<button id="listBtn" onclick="listProduct()">List Product</button>
+<button id="listBtn" onclick="listProduct()">➕ List Product</button>
 <button id="cancelEditBtn" onclick="cancelEdit()" style="background:#eee;color:#111;display:none">Cancel Edit</button></div>
 </div>
 </section>
@@ -207,22 +208,22 @@ body{padding-bottom:110px}.top{padding:16px 40px;display:flex;align-items:center
 <p class="price" id="dPrice" style="font-size:24px"></p>
 <p class="ship" id="dShip" style="font-size:15px"></p>
 <p id="dInfo" style="color:#555;line-height:1.6;font-size:14px"></p>
-<div class="btns"><a class="wa" id="dWa" href="#" onclick="trackStat('waClicks')">WhatsApp</a>
+<div class="btns"><a class="wa" id="dWa" href="#" onclick="trackStat('waClicks')">💬 WhatsApp</a>
 <button class="chatBtn" id="dChat">💬 Chat</button>
-<button class="buy" id="dBuy">Buy Now</button></div>
+<button class="buy" id="dBuy">🛒 Buy Now</button></div>
 <button onclick="detailModal.style.display='none'" style="background:#eee">Close</button>
 </div></div>
 
-<div class="modal" id="buyModal"><div class="sheet"><h2>Buy Now</h2><p id="buyInfo"></p>
+<div class="modal" id="buyModal"><div class="sheet"><h2>🛒 Buy Now</h2><p id="buyInfo"></p>
 <input id="bname" placeholder="Your Name"><input id="bphone" placeholder="Mobile Number"><input id="baddr" placeholder="Country / City / Address">
-<button onclick="confirmBuy()">Confirm Order</button>
+<button onclick="confirmBuy()">✅ Confirm Order</button>
 <button onclick="buyModal.style.display='none'" style="background:#eee">Close</button></div></div>
 
 <div class="modal" id="chatModal"><div class="sheet">
 <h2 id="chatTitle">💬 Chat with Seller</h2>
 <p id="chatSub" style="color:#666;font-size:13px"></p>
 <div class="chatBox" id="chatBox"></div>
-<div class="chatRow"><input id="chatText" placeholder="Message likho..." onkeydown="if(event.key=='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
+<div class="chatRow"><input id="chatText" placeholder="Message likho..." onkeydown="if(event.key=='Enter')sendChat()"><button onclick="sendChat()">➤ Send</button></div>
 <button onclick="closeChat()" style="background:#eee">Close</button>
 </div></div>
 
@@ -272,19 +273,29 @@ stTodayVisit.innerText=todayV;st7Visit.innerText=weekV;stTotalVisit.innerText=to
 stTodayOrder.innerText=todayO;stTotalOrder.innerText=totalO;stWa.innerText=wa;stViews.innerText=views;
 }catch(e){console.log(e)}
 }
-let frames=[
-["OMNIX SHOP","Nike Company Products","https://logo.clearbit.com/nike.com"],
-["OMNIX SHOP","Adidas Company Products","https://logo.clearbit.com/adidas.com"],
-["OMNIX SHOP","Samsung Company Products","https://logo.clearbit.com/samsung.com"],
-["OMNIX SHOP","Apple Company Products","https://logo.clearbit.com/apple.com"],
-["OMNIX SHOP","Sony Company Products","https://logo.clearbit.com/sony.com"],
-["OMNIX SHOP","LG Company Products","https://logo.clearbit.com/lg.com"],
-["OMNIX SHOP","Puma Company Products","https://logo.clearbit.com/puma.com"],
-["OMNIX SHOP","Zara Company Products","https://logo.clearbit.com/zara.com"],
-["OMNIX SHOP","H&M Company Products","https://logo.clearbit.com/hm.com"],
-["OMNIX SHOP","HP Company Products","https://logo.clearbit.com/hp.com"],
-["OMNIX SHOP","Gucci Company Products","https://logo.clearbit.com/gucci.com"],
-["OMNIX SHOP","Xiaomi Company Products","https://logo.clearbit.com/mi.com"]
+let companies=[
+["OMNIX SHOP","👟","linear-gradient(135deg,#111,#444)"],
+["NIKE","👟","linear-gradient(135deg,#111,#ff5722)"],
+["ADIDAS","👟","linear-gradient(135deg,#000,#1565c0)"],
+["SAMSUNG","📱","linear-gradient(135deg,#0d47a1,#42a5f5)"],
+["APPLE","🍎","linear-gradient(135deg,#222,#777)"],
+["SONY","🎧","linear-gradient(135deg,#000,#6a1b9a)"],
+["LG","📺","linear-gradient(135deg,#880e4f,#e91e63)"],
+["PUMA","👟","linear-gradient(135deg,#111,#ffb300)"],
+["ZARA","👗","linear-gradient(135deg,#333,#999)"],
+["H&M","👕","linear-gradient(135deg,#b71c1c,#ef5350)"],
+["HP","💻","linear-gradient(135deg,#01579b,#29b6f6)"],
+["GUCCI","👜","linear-gradient(135deg,#1b5e20,#c9a227)"],
+["XIAOMI","📱","linear-gradient(135deg,#e65100,#ff9800)"],
+["LEVI'S","👖","linear-gradient(135deg,#0d47a1,#b71c1c)"],
+["REEBOK","👟","linear-gradient(135deg,#b71c1c,#111)"],
+["NEW BALANCE","👟","linear-gradient(135deg,#37474f,#90a4ae)"],
+["JBL","🔊","linear-gradient(135deg,#ff6f00,#111)"],
+["PHILIPS","💡","linear-gradient(135deg,#01579b,#00acc1)"],
+["DAWLANCE","❄️","linear-gradient(135deg,#00695c,#26a69a)"],
+["HAIER","❄️","linear-gradient(135deg,#0d47a1,#26c6da)"],
+["CREAM BEAR","👜","linear-gradient(135deg,#6d4c41,#d7a86e)"],
+["HOCO","🎧","linear-gradient(135deg,#111,#00bcd4)"]
 ];
 let deals=[
 ["OMNIX SHOP","Serum Deal","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=900&q=100"],
@@ -296,8 +307,8 @@ let deals=[
 ["OMNIX SHOP","Kitchen Deal","https://images.unsplash.com/photo-1556911220-bff31c812dba?w=900&q=100"],
 ["OMNIX SHOP","Baby Clothes Deal","https://images.unsplash.com/photo-1522771930-78848d9293e8?w=900&q=100"]
 ];
-document.getElementById("frames").innerHTML=frames.map(f=>`<div class="frame logoFrame"><img src="${f[2]}"><div><span class="brandBadge">🛍️ ${f[0]}</span><h2>${f[1]}</h2><p>Worldwide Delivery • Best Price</p></div></div>`).join("");
-document.getElementById("deals").innerHTML=deals.map(f=>`<div class="frame deal"><img src="${f[2]}"><div><span class="brandBadge">🛍️ ${f[0]}</span><h2 style="font-size:17px">${f[1]}</h2><p>Best Price</p></div></div>`).join("");
+document.getElementById("frames").innerHTML=companies.map(c=>`<div class="frame" style="background:${c[2]}"><div class="company"><b>${c[1]} ${c[0]}</b><small>COMPANY PRODUCTS</small></div><div class="bottomInfo"><span class="brandBadge">🛍️ OMNIX SHOP</span><h2>${c[0]} Company Products</h2><p>Worldwide Delivery • Best Price</p></div></div>`).join("");
+document.getElementById("deals").innerHTML=deals.map(f=>`<div class="frame deal"><img src="${f[2]}"><div class="bottomInfo"><span class="brandBadge">🛍️ ${f[0]}</span><h2 style="font-size:17px">${f[1]}</h2><p>Best Price</p></div></div>`).join("");
 function autoScroll(id,step){
 let el=document.getElementById(id);if(!el)return;
 setInterval(()=>{
@@ -349,9 +360,9 @@ return `<div class="card" onclick="openDetail(${i})"><img class="pimg prodImg" d
 <div class="ship">${shipText(p)}</div>
 <div class="sellerSmall">⭐4.9 • ${sellerName(p)}</div>
 <div class="sellerSmall">${p.cat} • ${ago(p.time)} • ${imgs.length} Photos</div>
-<div class="btns"><a class="wa" onclick="event.stopPropagation();trackStat('waClicks')" href="https://wa.me/${num}?text=${encodeURIComponent('I want to order '+p.name+' '+money(p.price)+' '+shipText(p))}">WhatsApp</a>
+<div class="btns"><a class="wa" onclick="event.stopPropagation();trackStat('waClicks')" href="https://wa.me/${num}?text=${encodeURIComponent('I want to order '+p.name+' '+money(p.price)+' '+shipText(p))}">💬 WhatsApp</a>
 ${chatB}
-<button class="buy" onclick="event.stopPropagation();openBuy(${i})">Buy Now</button></div>${owner}</div></div>`
+<button class="buy" onclick="event.stopPropagation();openBuy(${i})">🛒 Buy Now</button></div>${owner}</div></div>`
 }
 setInterval(()=>{
 document.querySelectorAll(".prodImg").forEach(img=>{
@@ -417,14 +428,14 @@ editingId=p.id;editingImgs=(p.imgs&&p.imgs.length?p.imgs:[p.img]).slice();tempIm
 newp.value=p.name;listcat.value=p.cat;listcurrency.value="PKR";newprice.value=Math.round(p.price);
 newship.value=Math.round(p.shipping||0);shipcurrency.value="PKR";newchat.checked=p.chat!==false;
 pthumbs.innerHTML=editingImgs.map(src=>`<img src="${src}">`).join("");
-listTitle.innerText="✏️ Edit Product";listBtn.innerText="Update Product";cancelEditBtn.style.display="block";
+listTitle.innerText="✏️ Edit Product";listBtn.innerText="✏️ Update Product";cancelEditBtn.style.display="block";
 go("profile",document.querySelectorAll(".bottom button")[4]);
 setTimeout(()=>listBox.scrollIntoView({behavior:"smooth"}),100);
 }
 function cancelEdit(){
 editingId=null;editingImgs=[];tempImgs=[];
 newp.value="";newprice.value="";newship.value="";newchat.checked=true;pthumbs.innerHTML="";
-listTitle.innerText="➕ List Product";listBtn.innerText="List Product";cancelEditBtn.style.display="none";
+listTitle.innerText="➕ List Product";listBtn.innerText="➕ List Product";cancelEditBtn.style.display="none";
 }
 async function deleteProduct(i){
 let p=products[i];
@@ -503,7 +514,7 @@ if(editingId){await db.collection("products").doc(editingId).update(data);alert(
 else{data.time=Date.now();data.sellerId=me.id;await db.collection("products").add(data);alert("Product listed with "+imgs.length+" HD photos!")}
 cancelEdit();go("myproducts",myProdBtn);
 }catch(e){alert("Firebase Error: "+e.message)}
-listBtn.disabled=false;if(!editingId)listBtn.innerText="List Product";
+listBtn.disabled=false;if(!editingId)listBtn.innerText="➕ List Product";
 }
 let chatProduct=null,chatId=null,chatUnsub=null,allChats=[];
 let buyerId=localStorage.getItem("omnix_buyer_id");
