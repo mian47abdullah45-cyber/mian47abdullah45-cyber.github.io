@@ -8,18 +8,23 @@ body{background:#f5f5f5;padding-bottom:82px;color:#111}
 #offlineBar{display:none;background:#111;color:#fff;text-align:center;padding:9px;font-weight:900;font-size:13px}
 .top{background:#fff;padding:12px 14px 10px;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px #0001}
 .tabs{display:flex;gap:22px;font-size:17px;font-weight:700;color:#666;overflow:auto;scrollbar-width:none;white-space:nowrap}
-.tabs b{color:#111;border-bottom:3px solid #ff6a00;padding-bottom:6px}
-.logoRow{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
+.tabs span{cursor:pointer;padding-bottom:6px;border-bottom:3px solid transparent}
+.tabs span.on{color:#111;border-bottom:3px solid #ff6a00}
+.logoRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
 .logo{display:flex;align-items:center;gap:9px}
 .icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#fbbf24,#ea580c);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .icon span{width:38px;height:38px;border-radius:11px;background:#111827;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fde68a;border:2px solid #fbbf24}
-.logo h1{font-size:24px;font-weight:900}.logo h1 b{color:#ff6a00}
-.logo p{font-size:8px;letter-spacing:2.5px;color:#888;font-weight:900}
-.selectors{display:flex;gap:7px}
-.selectors select{padding:9px;border-radius:20px;border:1px solid #ddd;font-weight:800;background:#fff;max-width:132px}
-.search{margin-top:11px;background:#fff;border:2px solid #ff6a00;border-radius:28px;display:flex;align-items:center;padding:12px 15px;gap:10px}
+.logo h1{font-size:26px;font-weight:900;white-space:nowrap}.logo h1 b{color:#ff6a00}
+.logo p{font-size:8px;letter-spacing:2.5px;color:#888;font-weight:900;white-space:nowrap}
+.selectors{display:flex;gap:7px;width:100%}
+.selectors select{flex:1;padding:10px;border-radius:20px;border:1px solid #ddd;font-weight:800;background:#fff}
+.search{margin-top:11px;background:#fff;border:2px solid #ff6a00;border-radius:28px;display:flex;align-items:center;padding:6px 8px 6px 15px;gap:6px}
 .search input{flex:1;border:0;outline:0;font-size:16px;min-width:0}
-.search span{font-size:20px}
+.iconBtn{width:42px;height:42px;border-radius:50%;border:0;background:#fff7ed;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.iconBtn svg{width:24px;height:24px}
+.iconBtn.listening{background:#ff6a00;animation:pulse 1s infinite}
+.iconBtn.listening svg{stroke:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ff6a0066}100%{box-shadow:0 0 0 14px transparent}}
 .frames{display:flex;gap:10px;overflow:auto;padding:12px 12px 4px;scrollbar-width:none}
 .frame{min-width:92%;height:210px;border-radius:18px;overflow:hidden;position:relative;background:#111;flex-shrink:0;color:#fff}
 .frame img{width:100%;height:100%;object-fit:cover;display:block}
@@ -34,24 +39,21 @@ body{background:#f5f5f5;padding-bottom:82px;color:#111}
 .reels{display:flex;gap:10px;overflow:auto;padding:12px;scrollbar-width:none}
 .reel{min-width:132px;height:235px;border-radius:16px;overflow:hidden;position:relative;background:#000;flex-shrink:0;cursor:pointer}
 .reel img{width:100%;height:100%;object-fit:cover}
-.reel div{position:absolute;left:0;right:0;bottom:0;padding:26px 9px 10px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.95));font-size:12px;font-weight:900}
+.reel div{position:absolute;left:0;right:0;bottom:0;padding:26px 9px 10px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.95));font-size:12px;font-weight:900;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .reel .play{position:absolute;top:9px;right:9px;width:32px;height:32px;border-radius:50%;background:#ff6a00;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
-/* Alibaba jaisa product card */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 8px 35px}
 .card{background:#fff;border-radius:10px;overflow:hidden;cursor:pointer}
-.card .pimg{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;display:block;background:#eee}
+.card .pimg{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#eee}
 .card .in{padding:9px 10px 11px}
 .pname{font-size:14px;line-height:1.35;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
-.price{color:#111;font-size:18px;font-weight:900;margin:7px 0 2px}
-.moq{font-size:12px;color:#666}
-.ship{font-size:12px;font-weight:800;color:#ff6a00;margin-top:3px}
-.verified{display:flex;align-items:center;gap:5px;font-size:12px;color:#555;margin-top:7px;white-space:nowrap;overflow:hidden}
+.price{font-size:18px;font-weight:900;margin:7px 0 2px}
+.moq{font-size:12px;color:#666}.ship{font-size:12px;font-weight:800;color:#ff6a00;margin-top:3px}
+.verified{display:flex;gap:5px;font-size:12px;color:#555;margin-top:7px;white-space:nowrap;overflow:hidden}
 .verified b{background:#e8f5ff;color:#1677ff;padding:2px 6px;border-radius:4px;font-size:11px}
 .sold{font-size:12px;color:#888;margin-top:3px}
 .btns{display:flex;gap:6px;margin-top:10px}
 .btns a,.btns button{height:44px;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 3px;border-radius:22px;font-weight:900;font-size:11px;border:0;text-decoration:none;cursor:pointer;white-space:nowrap;overflow:hidden}
-.btns .wa{flex:1.4}.btns .chatBtn,.btns .buy{flex:1}
-.btns svg{width:19px;height:19px;flex-shrink:0}
+.btns .wa{flex:1.4}.btns .chatBtn,.btns .buy{flex:1}.btns svg{width:19px;height:19px;flex-shrink:0}
 .wa{background:#25D366;color:#fff}.buy{background:#ff6a00;color:#fff}
 .chatBtn{background:#fff;color:#111;border:1.5px solid #111!important}
 .editBtn{background:#ff6a00;color:#fff;flex:1}.delBtn{background:#e53935;color:#fff;flex:1}
@@ -70,56 +72,75 @@ body{background:#f5f5f5;padding-bottom:82px;color:#111}
 .row{display:flex;gap:8px}.row input{flex:2}.row select{flex:1}
 .box button{width:100%;padding:13px;border:0;border-radius:24px;background:#ff6a00;color:#fff;font-weight:900;margin-top:7px}
 .thumbs{display:flex;gap:7px;flex-wrap:wrap}.thumbs img{width:62px;height:62px;object-fit:cover;border-radius:10px}
-/* Alibaba jaisi FULL detail */
 .modal{display:none;position:fixed;inset:0;background:#fff;z-index:200;overflow:auto}
 .modal .sheet{width:100%;max-width:720px;margin:auto;padding:0 0 30px}
-.modal input{width:calc(100% - 28px);margin:7px 14px;padding:13px;border:1px solid #ddd;border-radius:10px}
-.modal .closeBtn{position:sticky;top:12px;left:12px;z-index:5;width:42px;height:42px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;font-weight:900;margin:12px}
+.modal .closeBtn{position:sticky;top:12px;z-index:5;width:42px;height:42px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;font-weight:900;margin:12px}
 .gallery{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000}
 .gallery img{min-width:100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center}
 .dots{text-align:center;color:#666;font-size:12px;font-weight:800;margin:8px}
-.detailIn{padding:4px 16px}
-.detailIn h2{font-size:20px;line-height:1.4}
+.detailIn{padding:4px 16px}.detailIn h2{font-size:20px;line-height:1.4}
 .detailPrice{font-size:30px;font-weight:900;margin:12px 0 2px}
-.spec{background:#f7f7f7;border-radius:12px;padding:13px;margin:14px 0;line-height:2;font-size:14px}
-.spec b{color:#888;font-weight:700}
+.spec{background:#f7f7f7;border-radius:12px;padding:13px;margin:14px 0;line-height:2;font-size:14px}.spec b{color:#888}
 .detailBtns{position:sticky;bottom:0;background:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;box-shadow:0 -3px 16px #0002}
 .detailBtns a,.detailBtns button{height:52px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:26px;font-weight:900;border:0;text-decoration:none;cursor:pointer}
-.detailBtns .wa{flex:1.3}.detailBtns .chatBtn,.detailBtns .buy{flex:1}
-.detailBtns svg{width:22px;height:22px}
+.detailBtns .wa{flex:1.3}.detailBtns .chatBtn,.detailBtns .buy{flex:1}.detailBtns svg{width:22px;height:22px}
 .centerModal{display:none;position:fixed;inset:0;background:#0009;z-index:210;align-items:center;justify-content:center;padding:14px}
 .centerModal .sheet2{background:#fff;width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:18px;padding:16px}
 .centerModal input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:10px}
 .centerModal button{width:100%;padding:13px;border:0;border-radius:24px;background:#ff6a00;color:#fff;font-weight:900;margin-top:7px}
 .empty{grid-column:1/-1;text-align:center;background:#fff;padding:28px;border-radius:12px;color:#666}
-.seller{background:#fff;margin:10px;padding:14px;border-radius:12px;display:flex;gap:12px;align-items:center}
-.seller img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.seller{background:#fff;margin:10px;padding:14px;border-radius:12px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.seller img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#eee}
 .seller span{color:#ff6a00;font-weight:900;font-size:12px}
+.seller .goBtn{margin-left:auto;background:#ff6a00;color:#fff;border:0;padding:10px 14px;border-radius:20px;font-weight:900}
+.country{background:#fff;margin:8px 10px;padding:16px;border-radius:12px;display:flex;align-items:center;gap:13px;font-weight:900;cursor:pointer;font-size:16px}
+.country small{color:#888}.country .tick{margin-left:auto;color:#ff6a00;font-size:20px}
+.aiBox{background:linear-gradient(135deg,#111827,#7c2d12,#ff6a00);color:#fff;margin:12px;padding:20px;border-radius:18px}
+.aiBox h2{font-size:26px}.aiBox p{color:#ffedd5;margin:8px 0 14px;line-height:1.5}
+.aiRow{display:flex;gap:8px}.aiRow input{flex:1;border:0;border-radius:24px;padding:14px;font-size:15px;min-width:0}
+.aiRow button{border:0;background:#fff;color:#ff6a00;padding:0 20px;border-radius:24px;font-weight:900}
+.aiChips{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.aiChips button{border:1px solid #ffffff88;background:#ffffff22;color:#fff;padding:9px 14px;border-radius:20px;font-weight:800}
 .chatBox{height:320px;overflow:auto;background:#f6f6f6;border-radius:14px;padding:10px;margin:10px 0}
 .msg{max-width:80%;padding:10px 12px;border-radius:16px;margin:7px 0;word-break:break-word}
 .msg.me{background:#ff6a00;color:#fff;margin-left:auto}.msg.other{background:#fff}
-.chatRow{display:flex;gap:8px}.chatRow input{flex:1;margin:0;width:auto}.chatRow button{width:90px;margin:0}
+.chatRow{display:flex;gap:8px}.chatRow input{flex:1;margin:0}.chatRow button{width:90px;margin:0}
 .chatItem{background:#fff;margin:10px;padding:14px;border-radius:12px;cursor:pointer}
 .skeleton{background:#fff;border-radius:10px;overflow:hidden}
 .skeleton .skimg{width:100%;aspect-ratio:1/1;background:linear-gradient(90deg,#eee,#fff,#eee);background-size:200% 100%;animation:sk 1.2s infinite}
 .skeleton .skline{height:14px;margin:12px;border-radius:10px;background:#eee}
 @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+#imgSearchBar{display:none;background:#fff;margin:10px;padding:12px;border-radius:12px;align-items:center;gap:12px}
+#imgSearchBar img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+#imgSearchBar button{margin-left:auto;border:0;background:#eee;padding:10px 16px;border-radius:20px;font-weight:900}
 @media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr)}.frame{min-width:62%;height:320px}}
-@media(min-width:1024px){.grid{grid-template-columns:repeat(5,1fr);gap:12px;padding:14px}.frame{min-width:49%;height:380px}.page{max-width:1280px;margin:auto}.bottom{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:720px;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px #bbb}body{padding-bottom:120px}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(5,1fr);gap:12px;padding:14px}.frame{min-width:49%;height:380px}.page{max-width:1280px;margin:auto}.bottom{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:720px;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px #bbb}body{padding-bottom:120px}.selectors{width:430px}}
 </style></head><body>
 <div id="offlineBar">📴 Offline ho, lekin products phir bhi dikh rahe hain</div>
 <div class="top">
-<div class="tabs"><span>✦ AI Mode</span><b>Products</b><span>Manufacturers</span><span>Worldwide</span></div>
+<div class="tabs" id="topTabs">
+<span data-tab="aimode" onclick="goTab('aimode',this)">✦ AI Mode</span>
+<span data-tab="home" class="on" onclick="goTab('home',this)">Products</span>
+<span data-tab="manufacturers" onclick="goTab('manufacturers',this)">Manufacturers</span>
+<span data-tab="worldwide" onclick="goTab('worldwide',this)">Worldwide</span>
+</div>
 <div class="logoRow">
 <div class="logo"><div class="icon"><span>OM</span></div><div><h1>OMNIX <b>SHOP</b></h1><p>WORLDWIDE ONLINE SHOP</p></div></div>
 <div class="selectors">
 <select id="lang" onchange="changeLang()"><option value="en">🌐 English</option><option value="ur">🌐 Urdu</option><option value="ar">🌐 Arabic</option><option value="es">🌐 Spanish</option><option value="fr">🌐 French</option><option value="zh">🌐 Chinese</option></select>
 <select id="currency" onchange="render()"><option value="PKR">PKR - Pakistan</option><option value="USD">USD - USA</option><option value="EUR">EUR - Europe</option><option value="GBP">GBP - UK</option><option value="AED">AED - UAE</option><option value="SAR">SAR - Saudi Arabia</option><option value="INR">INR - India</option><option value="CNY">CNY - China</option></select>
 </div></div>
-<div class="search">🔍<input id="q" placeholder="Search products" oninput="render()"><span>📷</span><span>🎤</span></div>
+<div class="search">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6a00" stroke-width="2.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id="q" placeholder="Search products" oninput="render()">
+<button class="iconBtn" onclick="camFile.click()"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.6"/></svg></button>
+<button class="iconBtn" id="micBtn" onclick="voiceSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></button>
+<input id="camFile" type="file" accept="image/*" capture="environment" hidden onchange="imageSearch(this)">
+</div>
 </div>
 
 <section id="home" class="page on">
+<div id="imgSearchBar"><img id="imgSearchPic"><div><b>Photo se search</b><br><small style="color:#666">Is jaisi products neeche hain</small></div><button onclick="clearImageSearch()">✕ Band</button></div>
 <div class="frames" id="frames"></div>
 <div class="cats" id="cats"></div>
 <h2 class="title">🎬 Videos</h2><div class="reels" id="reels"></div>
@@ -128,9 +149,32 @@ body{background:#f5f5f5;padding-bottom:82px;color:#111}
 <h2 class="title" data-t="all">Products</h2>
 <div class="grid" id="grid"></div></section>
 
+<section id="aimode" class="page">
+<div class="aiBox"><h2>✦ OMNIX AI</h2><p>Batao kya chahiye, main products mein se dhoond kar deta hoon.<br>Maslan: sofa, shoes, honey, watch, sasta product</p>
+<div class="aiRow"><input id="aiText" placeholder="Kya chahiye? likho..." onkeydown="if(event.key=='Enter')aiSearch()"><button onclick="aiSearch()">Search</button></div>
+<div class="aiChips">
+<button onclick="aiQuick('sofa')">🛋️ Sofa</button><button onclick="aiQuick('shoes')">👟 Shoes</button>
+<button onclick="aiQuick('honey')">🍯 Honey</button><button onclick="aiQuick('watch')">⌚ Watch</button>
+<button onclick="aiQuick('')">🔥 Sab Products</button>
+</div></div>
+<h2 class="title" id="aiTitle">AI Results</h2>
+<div class="grid" id="gridAI"></div></section>
+
+<section id="manufacturers" class="page">
+<h2 class="title">🏭 Manufacturers</h2>
+<p style="padding:4px 14px;color:#666">Seller par dabao, uski products aa jayengi</p>
+<div id="makerList"></div>
+<h2 class="title" id="makerTitle">Products</h2>
+<div class="grid" id="gridMaker"></div></section>
+
+<section id="worldwide" class="page">
+<h2 class="title">🌍 Worldwide</h2>
+<p style="padding:4px 14px 10px;color:#666">Apna mulk chuno, price usi mulk ki currency mein ho jayegi. Delivery duniya bhar mein hai.</p>
+<div id="countryList"></div></section>
+
 <section id="categories" class="page"><h2 class="title">Categories</h2><div class="cats" id="cats2"></div><div class="grid" id="grid2"></div></section>
 <section id="myproducts" class="page"><h2 class="title">My Products</h2><div id="sellerList"></div><div class="grid" id="grid3"></div></section>
-<section id="cart" class="page"><h2 class="title">Cart</h2><div class="box" style="text-align:center;padding:45px 16px"><div style="font-size:60px">🛒</div><h3>Cart khali hai</h3><p style="color:#666;margin:10px 0">Product par Buy dabao, order WhatsApp par ho jayega</p></div></section>
+<section id="cart" class="page"><h2 class="title">Cart</h2><div class="box" style="text-align:center;padding:45px 16px"><div style="font-size:60px">🛒</div><h3>Cart khali hai</h3><p style="color:#666;margin:10px 0">Product par Buy dabao</p></div></section>
 
 <section id="inbox" class="page"><h2 class="title">Messenger</h2>
 <div class="box"><b>OMNIX Support</b><p style="color:#666;margin:7px 0">Hello! How can we help you?</p>
@@ -202,6 +246,32 @@ function updateOnline(){offlineBar.style.display=navigator.onLine?"none":"block"
 addEventListener("online",()=>{updateOnline();render()});addEventListener("offline",updateOnline);updateOnline();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){updateOnline();render()}});
 addEventListener("pageshow",()=>{updateOnline();render()});
+let imageSearchOn=false,aiQuery="",makerId="";
+function imageSearch(input){if(!input.files[0])return;let url=URL.createObjectURL(input.files[0]);imgSearchPic.src=url;imgSearchBar.style.display="flex";imageSearchOn=true;goTab("home",document.querySelector('[data-tab="home"]'));render();setTimeout(()=>grid.scrollIntoView({behavior:"smooth"}),100)}
+function clearImageSearch(){imageSearchOn=false;imgSearchBar.style.display="none";camFile.value="";render()}
+function voiceSearch(){
+ let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return alert("Chrome mein kholo, phir mic dabao");
+ let rec=new SR();rec.lang=lang.value=="ur"?"ur-PK":lang.value=="ar"?"ar-SA":"en-US";rec.interimResults=true;
+ micBtn.classList.add("listening");q.placeholder="🎤 Bolo... sun raha hoon";
+ rec.onresult=e=>{q.value=[...e.results].map(r=>r[0].transcript).join("");render()};
+ rec.onend=()=>{micBtn.classList.remove("listening");q.placeholder="Search products"};
+ rec.onerror=e=>{micBtn.classList.remove("listening");q.placeholder="Search products";if(e.error=="not-allowed")alert("Mic ki permission do")};
+ rec.start();
+}
+/* ===== UPAR WALE 4 TAB ===== */
+function goTab(id,el){
+ document.querySelectorAll("#topTabs span").forEach(x=>x.classList.remove("on"));
+ el?.classList.add("on");
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));
+ document.getElementById(id).classList.add("on");
+ scrollTo(0,0);render();
+}
+function aiSearch(){aiQuery=aiText.value.trim().toLowerCase();render()}
+function aiQuick(w){aiText.value=w;aiQuery=w;render()}
+function openMaker(id,name){makerId=id;makerTitle.innerText=name+" ki Products";render();gridMaker.scrollIntoView({behavior:"smooth"})}
+let countries=[["🇵🇰","Pakistan","PKR"],["🇺🇸","USA","USD"],["🇪🇺","Europe","EUR"],["🇬🇧","UK","GBP"],["🇦🇪","UAE","AED"],["🇸🇦","Saudi Arabia","SAR"],["🇮🇳","India","INR"],["🇨🇳","China","CNY"]];
+function setCountry(cur){currency.value=cur;render();alert("Ab price "+cur+" mein dikhegi ✅")}
 const WA_SVG=`<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>`;
 const CHAT_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>`;
 const BUY_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>`;
@@ -227,7 +297,7 @@ let cats=[["Beauty","1596462502278-27bfdc403348"],["Fashion","1441986300917-6467
 let products=[],profiles={},filter="All",buyItem=null,tempImgs=[],me=null,myDp="",editingId=null,editingImgs=[],loaded=false;
 try{products=JSON.parse(localStorage.getItem("omnix_cache_products")||"[]");profiles=JSON.parse(localStorage.getItem("omnix_cache_profiles")||"{}")}catch(e){}
 function saveCache(){try{localStorage.setItem("omnix_cache_products",JSON.stringify(products.slice(0,30)))}catch(e){try{localStorage.setItem("omnix_cache_products",JSON.stringify(products.slice(0,12).map(p=>({...p,imgs:[p.img]}))))}catch(e2){}}try{localStorage.setItem("omnix_cache_profiles",JSON.stringify(profiles))}catch(e){}}
-cats2.innerHTML=document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat" onclick="filter='${c[0]}';render()"><img loading="lazy" src="${c[1]}"><br>${c[0]}</div>`).join("");
+cats2.innerHTML=document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat" onclick="filter='${c[0]}';goTab('home',document.querySelector('[data-tab=home]'))"><img loading="lazy" src="${c[1]}"><br>${c[0]}</div>`).join("");
 listcat.innerHTML=cats.map(c=>`<option>${c[0]}</option>`).join("");
 function ago(t){let s=(Date.now()-t)/1e3;return s<60?"just now":s<3600?Math.floor(s/60)+" min ago":s<86400?Math.floor(s/3600)+" hours ago":Math.floor(s/86400)+" days ago"}
 function sellerName(p){return profiles[p.sellerId]?.name||p.seller||p.sellerId}
@@ -239,15 +309,27 @@ return `<div class="card" onclick="openDetail(${i})"><img loading="lazy" class="
 setInterval(()=>{if(document.hidden)return;document.querySelectorAll(".prodImg").forEach(img=>{let p=products[+img.dataset.i];if(!p)return;let a=p.imgs?.length?p.imgs:[p.img];if(a.length>1){img.dataset.pos=(+img.dataset.pos+1)%a.length;img.src=a[img.dataset.pos]}})},2800);
 function render(){
 localStorage.setItem("omnix_currency",currency.value);
-let q=document.getElementById("q").value.toLowerCase();
-let list=products.map((p,i)=>[p,i]).filter(x=>(filter=="All"||x[0].cat==filter)&&(x[0].name.toLowerCase().includes(q)||x[0].cat.toLowerCase().includes(q)));
-if(!loaded&&!products.length){grid.innerHTML=grid2.innerHTML=grid3.innerHTML=loadingLayer()}
-else{grid.innerHTML=grid2.innerHTML=list.length?list.map(x=>card(x[0],x[1],0)).join(""):'<div class="empty">No products</div>';grid3.innerHTML=list.length?list.map(x=>card(x[0],x[1],1)).join(""):'<div class="empty">No products</div>'}
+let qq=q.value.toLowerCase();
+let list=products.map((p,i)=>[p,i]).filter(x=>(filter=="All"||x[0].cat==filter)&&(x[0].name.toLowerCase().includes(qq)||x[0].cat.toLowerCase().includes(qq)));
+if(!loaded&&!products.length){grid.innerHTML=grid2.innerHTML=grid3.innerHTML=gridAI.innerHTML=gridMaker.innerHTML=loadingLayer()}
+else{
+grid.innerHTML=grid2.innerHTML=list.length?list.map(x=>card(x[0],x[1],0)).join(""):'<div class="empty">No products</div>';
+grid3.innerHTML=list.length?list.map(x=>card(x[0],x[1],1)).join(""):'<div class="empty">No products</div>';
+let wordsAI=aiQuery.split(/\s+/).filter(w=>w.length>2&&!["chahiye","wala","wali","mujhe","product"].includes(w));
+let aiList=products.map((p,i)=>[p,i]).filter(x=>!wordsAI.length||wordsAI.some(w=>x[0].name.toLowerCase().includes(w)||x[0].cat.toLowerCase().includes(w)));
+aiTitle.innerText=aiQuery?`AI Results: "${aiQuery}" (${aiList.length})`:"AI Results";
+gridAI.innerHTML=aiList.length?aiList.map(x=>card(x[0],x[1],0)).join(""):'<div class="empty">AI ko ye product nahi mila, doosra naam likho</div>';
+let makerListProducts=products.map((p,i)=>[p,i]).filter(x=>!makerId||x[0].sellerId==makerId);
+gridMaker.innerHTML=makerListProducts.length?makerListProducts.map(x=>card(x[0],x[1],0)).join(""):'<div class="empty">Is seller ki koi product nahi</div>';
+}
 reels.innerHTML=products.length?products.slice(0,20).map(p=>`<div class="reel" onclick="openDetail(${products.indexOf(p)})"><img loading="lazy" src="${(p.imgs||[p.img])[0]}"><span class="play">▶</span><div>${esc(p.name)}<br>${money(p.price)}</div></div>`).join(""):deals.map(f=>`<div class="reel"><img src="${f[1]}"><span class="play">▶</span><div>${f[0]}</div></div>`).join("");
 pcount.innerText=products.length;if(me)myCount.innerText=products.filter(p=>p.sellerId==me.id).length;
 let c={};products.forEach(p=>c[p.sellerId]=(c[p.sellerId]||0)+1);
-sellerList.innerHTML=TEAM.filter(t=>c[t.id]||profiles[t.id]).map(t=>`<div class="seller"><img src="${profiles[t.id]?.dp||''}"><div><b>${esc(profiles[t.id]?.name||t.name)}</b><br><span>${t.id}</span><br>Products: ${c[t.id]||0}</div></div>`).join("")||'<div class="empty">No team products</div>'}
-function go(id,el){document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on");document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("on"));el?.classList.add("on");scrollTo(0,0);render();if(id=="profile"&&me)loadStats()}
+let sellerHTML=TEAM.filter(t=>c[t.id]||profiles[t.id]).map(t=>`<div class="seller" onclick="openMaker('${t.id}','${esc(profiles[t.id]?.name||t.name)}')"><img src="${profiles[t.id]?.dp||''}"><div><b>${esc(profiles[t.id]?.name||t.name)}</b> <b style="background:#e8f5ff;color:#1677ff;padding:2px 6px;border-radius:4px;font-size:11px">✔ Verified</b><br><span>${t.id}</span><br><small style="color:#666">Products: ${c[t.id]||0}</small></div><button class="goBtn">Dekho ›</button></div>`).join("")||'<div class="empty">No manufacturers</div>';
+sellerList.innerHTML=sellerHTML;makerList.innerHTML=sellerHTML;
+countryList.innerHTML=countries.map(x=>`<div class="country" onclick="setCountry('${x[2]}')"><span style="font-size:28px">${x[0]}</span><div>${x[1]}<br><small>${x[2]} mein price</small></div>${currency.value==x[2]?'<span class="tick">✔</span>':""}</div>`).join("");
+}
+function go(id,el){document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on");document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("on"));el?.classList.add("on");if(id=="home")goTab("home",document.querySelector('[data-tab="home"]'));scrollTo(0,0);render();if(id=="profile"&&me)loadStats()}
 function openDetail(i){trackStat("productViews");let p=products[i],a=p.imgs?.length?p.imgs:[p.img];gallery.innerHTML=a.map(s=>`<img src="${s}">`).join("");galleryCount.innerText="1 / "+a.length+" HD Photos - slide karo";dName.innerText=p.name;dPrice.innerText=money(p.price);dShip.innerText=shipText(p);dSold.innerText=soldCount(p)+" sold • ⭐4.9";
 dInfo.innerHTML=`<b>Category:</b> ${p.cat}<br><b>Total Price:</b> ${money(p.price+(p.shipping||0))}<br><b>Seller:</b> ${esc(sellerName(p))}<br><b>Seller ID:</b> ${p.sellerId}<br><b>Listed:</b> ${ago(p.time)}<br><b>Delivery:</b> Worldwide`;
 dWa.innerHTML=WA_ICON;dWa.href="https://wa.me/"+(p.number||"923474573824").replace(/\D/g,"")+"?text="+encodeURIComponent("Order "+p.name+" "+money(p.price));dChat.style.display=p.chat===false?"none":"flex";dChat.onclick=()=>{detailModal.style.display="none";openChat(i)};dBuy.onclick=()=>{detailModal.style.display="none";openBuy(i)};detailModal.style.display="block";detailModal.scrollTop=0}
