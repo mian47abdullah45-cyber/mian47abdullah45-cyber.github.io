@@ -303,7 +303,6 @@ function todayKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1
 function trackStat(f){if(!navigator.onLine)return;let o={};o[f]=firebase.firestore.FieldValue.increment(1);db.collection("stats").doc(todayKey()).set(o,{merge:true}).catch(()=>{})}
 trackStat("visits");
 async function loadStats(){if(!me)return;try{let s=await db.collection("stats").get(),a=[0,0,0,0,0,0,0,0];s.docs.forEach(d=>{let x=d.data();a[2]+=x.visits||0;a[5]+=x.orders||0;a[6]+=x.waClicks||0;a[7]+=x.productViews||0;if(x.visits)a[3]++;if(d.id==todayKey()){a[0]=x.visits||0;a[4]=x.orders||0}if(new Date(d.id)>=new Date(Date.now()-6*864e5))a[1]+=x.visits||0});[stTodayVisit,st7Visit,stTotalVisit,stDays,stTodayOrder,stTotalOrder,stWa,stViews].forEach((e,i)=>e.innerText=a[i].toLocaleString("en-US"))}catch(e){}}
-/* Search ke neeche BARA FRAME, company products ki 4 images, khud scroll */
 let companyImgs=[
 ["OMNIX SHOP","All Pakistan Delivery • 1 Piece Bhi Mangwao","1542291026-7eec264c27ff"],
 ["OMNIX SHOP","Shoes • Fashion • Beauty","1441986300917-64674bd600d8"],
@@ -358,11 +357,22 @@ function cancelEdit(){editingId=null;editingImgs=tempImgs=[];newp.value=newprice
 async function deleteProduct(i){if(products[i].sellerId!=me?.id)return;if(confirm("Delete?")){await db.collection("products").doc(products[i].id).delete();alert("Deleted ✅")}}
 function openBuy(i){buyItem=products[i];buyInfo.innerHTML=esc(buyItem.name)+"<br>Price: "+money(buyItem.price)+"<br>"+shipText(buyItem)+(buyItem.tax?"<br>4% Govt Tax: "+money(taxAmt(buyItem)):"")+"<br><b>Total: "+money(totalAmt(buyItem))+"</b>";buyModal.style.display="flex"}
 function confirmBuy(){if(!bname.value||!bphone.value||!baddr.value)return alert("Sab likho");trackStat("orders");open("https://wa.me/"+(buyItem.number||"923474573824").replace(/\D/g,"")+"?text="+encodeURIComponent(`ORDER\n${buyItem.name}\nPrice: ${money(buyItem.price)}\nShipping: ${shipText(buyItem)}\n${buyItem.tax?"4% Govt Tax: "+money(taxAmt(buyItem))+"\n":""}Total: ${money(totalAmt(buyItem))}\n${bname.value}\n${bphone.value}\n${baddr.value}`))}
-async function login(){me=TEAM.find(t=>t.h==codeHash(loginCode.value.trim()));if(!me)return alert("Code galat");loginCode.value="";loginBox.style.display="none";myProfile.style.display="block";profileId.innerText="ID: "+me.id;
+async function openMyProfile(){
+loginBox.style.display="none";myProfile.style.display="block";profileId.innerText="ID: "+me.id;
 if(me.id=="OMNIX-OWNER"){ownerIdsBox.style.display="block";ownerIds.innerHTML=TEAM.map(t=>`${esc(profiles[t.id]?.name||t.name)} — <span style="color:#ff6a00">${t.id}</span> — Products: ${products.filter(p=>p.sellerId==t.id).length}`).join("<br>")}
 else ownerIdsBox.style.display="none";
-let p=profiles[me.id]||{};try{let d=await db.collection("profiles").doc(me.id).get();if(d.exists)p=d.data()}catch(e){}myName.value=p.name||me.name;myNumber.value=p.number||"923474573824";myDp=p.dp||"";dp.src=myDp;profileName.innerText=myName.value;render();loadStats();loadChatList()}
-function logout(){me=null;ownerIdsBox.style.display="none";loginBox.style.display="block";myProfile.style.display="none";go("home",document.querySelector(".bottom button"))}
+let p=profiles[me.id]||{};try{let d=await db.collection("profiles").doc(me.id).get();if(d.exists)p=d.data()}catch(e){}
+myName.value=p.name||me.name;myNumber.value=p.number||"923474573824";myDp=p.dp||"";dp.src=myDp;profileName.innerText=myName.value;
+render();loadStats();loadChatList();
+}
+async function login(){
+me=TEAM.find(t=>t.h==codeHash(loginCode.value.trim()));
+if(!me)return alert("Code galat");
+loginCode.value="";
+localStorage.setItem("omnix_login_id",me.id);
+openMyProfile();
+}
+function logout(){me=null;localStorage.removeItem("omnix_login_id");ownerIdsBox.style.display="none";loginBox.style.display="block";myProfile.style.display="none";go("home",document.querySelector(".bottom button"))}
 function setDP(i){let img=new Image();img.onload=()=>{let c=document.createElement("canvas");c.width=c.height=600;c.getContext("2d").drawImage(img,0,0,600,600);myDp=c.toDataURL("image/jpeg",.85);dp.src=myDp;alert("HD DP ready")};img.src=URL.createObjectURL(i.files[0])}
 async function saveProfile(s){let n=myNumber.value.replace(/\D/g,"");if(n[0]=="0")n="92"+n.slice(1);await db.collection("profiles").doc(me.id).set({name:myName.value||me.name,number:n,dp:myDp,id:me.id},{merge:true});if(s)alert("Saved")}
 function previewPics(input){if(input.files.length>8)return alert("Max 8");pthumbs.innerHTML="HD Loading...";tempImgs=[];let f=[...input.files],done=0;f.forEach((file,i)=>{let img=new Image();img.onload=()=>{let c=document.createElement("canvas");c.width=c.height=1200;let x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,1200,1200);let s=Math.max(1200/img.width,1200/img.height),w=img.width*s,h=img.height*s;x.imageSmoothingQuality="high";x.drawImage(img,(1200-w)/2,(1200-h)/2,w,h);let q=.87,small=c.toDataURL("image/jpeg",q);while(small.length>115000&&q>.45){q-=.08;small=c.toDataURL("image/jpeg",q)}tempImgs[i]=small;if(++done==f.length)pthumbs.innerHTML=tempImgs.map(v=>`<img src="${v}">`).join("")+`<p style="width:100%;font-weight:900;color:green">HD ${Math.round(tempImgs.join("").length/1024)} KB ✅</p>`};img.src=URL.createObjectURL(file)})}
@@ -377,10 +387,10 @@ function openChatFromList(i){let m=window._g[i];chatId=m.chatId;chatProduct=prod
 function loadChatList(){let g={};allChats.filter(m=>[m.sender,m.sellerId,m.buyerId].includes(myChatId())).forEach(m=>{if(!g[m.chatId]||m.time>g[m.chatId].time)g[m.chatId]=m});window._g=Object.values(g).sort((a,b)=>b.time-a.time);chatList.innerHTML=window._g.map((m,i)=>`<div class="chatItem" onclick="openChatFromList(${i})"><b>💬 ${esc(m.productName)}</b><br>${esc(m.text)}</div>`).join("")||'<div class="empty">No chat</div>'}
 db.collection("chats").onSnapshot(s=>{allChats=s.docs.map(d=>d.data());loadChatList()},()=>{});
 db.collection("profiles").onSnapshot(s=>{let fresh={};s.docs.forEach(d=>fresh[d.id]=d.data());if(Object.keys(fresh).length)profiles=fresh;saveCache();render()},()=>{render()});
-/* Products gum nahi hongi: khali data aaye to purani products nahi hatengi */
 db.collection("products").orderBy("time","desc").onSnapshot(s=>{loaded=true;let fresh=s.docs.map(d=>({id:d.id,...d.data()}));if(fresh.length){products=fresh;saveCache()}render()},()=>{loaded=true;updateOnline();render()});
 if(localStorage.omnix_lang){lang.value=localStorage.omnix_lang;changeLang()}
 if(localStorage.omnix_currency)currency.value=localStorage.omnix_currency;
-localStorage.removeItem("omnix_my_code");
 render();
+let savedId=localStorage.getItem("omnix_login_id");
+if(savedId){me=TEAM.find(t=>t.id==savedId);if(me)openMyProfile()}
 </script></body></html>
