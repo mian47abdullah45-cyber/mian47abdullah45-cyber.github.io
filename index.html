@@ -44,7 +44,10 @@ body{background:#f5f5f5;padding-bottom:82px;color:#111}
 .reel .play{position:absolute;top:9px;right:9px;width:32px;height:32px;border-radius:50%;background:#ff6a00;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 8px 35px}
 .card{background:#fff;border-radius:10px;overflow:hidden;cursor:pointer}
+.imgWrap{position:relative}
 .card .pimg{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#eee}
+.hdBadge{position:absolute;top:8px;left:8px;background:#111827;color:#fde68a;border:1.5px solid #fbbf24;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:900;letter-spacing:1px}
+.videoBadge{position:absolute;top:8px;right:8px;background:#ff6a00;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
 .card .in{padding:9px 10px 11px}
 .pname{font-size:14px;line-height:1.35;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
 .price{font-size:18px;font-weight:900;margin:7px 0 2px}
@@ -55,15 +58,17 @@ body{background:#f5f5f5;padding-bottom:82px;color:#111}
 .sold{font-size:12px;color:#888;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .btns a,.btns button{height:42px;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;border-radius:22px;font-weight:900;font-size:12px;border:0;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btns .wa{flex:1.4}.btns .chatBtn{flex:1}.btns .buy{flex:1 1 100%;height:44px;font-size:13px}
+.btns .wa{flex:1}.btns .chatBtn{flex:1.25;background:#111827;color:#fff}.btns .buy{flex:1 1 100%;height:44px;font-size:13px}
 .btns svg{width:17px;height:17px;flex-shrink:0}
 .wa{background:#25D366;color:#fff}.buy{background:#ff6a00;color:#fff}
-.chatBtn{background:#fff;color:#111;border:1.5px solid #111!important}
-.editBtn{background:#ff6a00;color:#fff;flex:1!important}.delBtn{background:#e53935;color:#fff;flex:1!important}
+.chatBtn svg{stroke:#fff}
+.editBtn{background:#111827;color:#fff;flex:1!important}.delBtn{background:#e53935;color:#fff;flex:1!important}
 .page{display:none}.page.on{display:block}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #e5e5e5;z-index:99;padding-bottom:env(safe-area-inset-bottom)}
-.bottom button{flex:1;background:none;border:0;padding:7px 1px;font-weight:700;color:#666;font-size:11px}
-.bottom button.on{color:#ff6a00}.bottom svg{width:27px;height:27px;display:block;margin:auto}
+.bottom button{flex:1;background:none;border:0;padding:7px 1px;font-weight:700;color:#666;font-size:10px;position:relative}
+.bottom button.on{color:#ff6a00}.bottom svg{width:25px;height:25px;display:block;margin:auto}
+.chatBadge{display:none;position:absolute;top:2px;right:18%;background:#e53935;color:#fff;min-width:19px;height:19px;border-radius:10px;font-size:11px;font-weight:900;align-items:center;justify-content:center;padding:0 5px}
+#myProductsBtn{display:none}
 .profile{text-align:center;background:#fff;padding:26px 16px}
 .dp{width:105px;height:105px;border-radius:50%;object-fit:cover;border:4px solid #ff6a00}
 .stats{display:flex;justify-content:center;gap:30px;margin:17px 0}
@@ -78,7 +83,7 @@ body{background:#f5f5f5;padding-bottom:82px;color:#111}
 .modal{display:none;position:fixed;inset:0;background:#fff;z-index:200;overflow:auto}
 .modal .sheet{width:100%;max-width:720px;margin:auto;padding:0 0 30px}
 .modal .closeBtn{position:sticky;top:12px;z-index:5;width:42px;height:42px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;font-weight:900;margin:12px}
-.gallery{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000}
+.gallery{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000;position:relative}
 .gallery img{min-width:100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center}
 .dots{text-align:center;color:#666;font-size:12px;font-weight:800;margin:8px}
 .detailIn{padding:4px 16px}.detailIn h2{font-size:20px;line-height:1.4}
@@ -87,7 +92,7 @@ body{background:#f5f5f5;padding-bottom:82px;color:#111}
 video,iframe.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;margin-top:12px}
 .detailBtns{position:sticky;bottom:0;background:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;box-shadow:0 -3px 16px #0002}
 .detailBtns a,.detailBtns button{height:52px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:26px;font-weight:900;border:0;text-decoration:none;cursor:pointer}
-.detailBtns .wa{flex:1.3}.detailBtns .chatBtn,.detailBtns .buy{flex:1}.detailBtns svg{width:22px;height:22px}
+.detailBtns .wa{flex:1}.detailBtns .chatBtn{flex:1.3;background:#111827;color:#fff}.detailBtns .buy{flex:1}.detailBtns svg{width:22px;height:22px}
 .centerModal{display:none;position:fixed;inset:0;background:#0009;z-index:210;align-items:center;justify-content:center;padding:14px}
 .centerModal .sheet2{background:#fff;width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:18px;padding:16px}
 .centerModal input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:10px}
@@ -104,11 +109,20 @@ video,iframe.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;backgr
 .aiRow button{border:0;background:#fff;color:#ff6a00;padding:0 20px;border-radius:24px;font-weight:900}
 .aiChips{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
 .aiChips button{border:1px solid #ffffff88;background:#ffffff22;color:#fff;padding:9px 14px;border-radius:20px;font-weight:800}
-.chatBox{height:320px;overflow:auto;background:#f6f6f6;border-radius:14px;padding:10px;margin:10px 0}
-.msg{max-width:80%;padding:10px 12px;border-radius:16px;margin:7px 0;word-break:break-word}
-.msg.me{background:#ff6a00;color:#fff;margin-left:auto}.msg.other{background:#fff}
+.chatHead{display:flex;gap:11px;align-items:center}
+.chatHead img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#eee}
+.chatHead small{color:#25D366;font-weight:900}
+.chatBox{height:340px;overflow:auto;background:#f6f6f6;border-radius:14px;padding:10px;margin:10px 0}
+.msg{max-width:82%;padding:10px 12px;border-radius:16px;margin:7px 0;word-break:break-word;line-height:1.4}
+.msg.me{background:#ff6a00;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg.other{background:#fff;border-bottom-left-radius:4px}
+.msg small{display:block;opacity:.75;font-size:10px;margin-top:4px;text-align:right}
 .chatRow{display:flex;gap:8px}.chatRow input{flex:1;margin:0}.chatRow button{width:90px;margin:0}
-.chatItem{background:#fff;margin:10px;padding:14px;border-radius:12px;cursor:pointer}
+.quickChat{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.quickChat button{width:auto!important;padding:8px 12px!important;margin:0!important;background:#fff7ed!important;color:#111!important;border:1px solid #ff6a00!important;font-size:12px}
+.chatItem{background:#fff;margin:10px;padding:14px;border-radius:12px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.chatItem img{width:54px;height:54px;border-radius:12px;object-fit:cover;background:#eee}
+.chatItem small{color:#888}
 .skeleton{background:#fff;border-radius:10px;overflow:hidden}
 .skeleton .skimg{width:100%;aspect-ratio:1/1;background:linear-gradient(90deg,#eee,#fff,#eee);background-size:200% 100%;animation:sk 1.2s infinite}
 .skeleton .skline{height:14px;margin:12px;border-radius:10px;background:#eee}
@@ -117,7 +131,7 @@ video,iframe.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;backgr
 #imgSearchBar img{width:64px;height:64px;border-radius:10px;object-fit:cover}
 #imgSearchBar button{margin-left:auto;border:0;background:#eee;padding:10px 16px;border-radius:20px;font-weight:900}
 @media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr)}.frame{height:340px}}
-@media(min-width:1024px){.grid{grid-template-columns:repeat(5,1fr);gap:12px;padding:14px}.frame{height:420px}.page{max-width:1280px;margin:auto}.bottom{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:720px;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px #bbb}body{padding-bottom:120px}.selectors{width:430px}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(5,1fr);gap:12px;padding:14px}.frame{height:420px}.page{max-width:1280px;margin:auto}.bottom{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:820px;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px #bbb}body{padding-bottom:120px}.selectors{width:430px}}
 </style></head><body>
 <div id="offlineBar">📴 Offline ho, lekin products phir bhi dikh rahe hain</div>
 <div class="top">
@@ -175,10 +189,16 @@ video,iframe.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;backgr
 <div id="countryList"></div></section>
 
 <section id="categories" class="page"><h2 class="title">Categories</h2><div class="cats" id="cats2"></div><div class="grid" id="grid2"></div></section>
-<section id="myproducts" class="page"><h2 class="title">My Products</h2><div id="sellerList"></div><div class="grid" id="grid3"></div></section>
+
+<section id="myproducts" class="page">
+<h2 class="title">📦 My Products</h2>
+<p style="padding:4px 14px;color:#666" id="myProductsInfo">Sirf tumhari products yahan hain. Edit karne ke liye Edit dabao.</p>
+<div class="grid" id="grid3"></div></section>
+
 <section id="cart" class="page"><h2 class="title">Cart</h2><div class="box" style="text-align:center;padding:45px 16px"><div style="font-size:60px">🛒</div><h3>Cart khali hai</h3><p style="color:#666;margin:10px 0">Product par Buy dabao</p></div></section>
 
-<section id="inbox" class="page"><h2 class="title">Messenger</h2>
+<section id="inbox" class="page"><h2 class="title">💬 Messenger</h2>
+<p style="padding:4px 14px;color:#666">WhatsApp na ho to yahin supplier se chat karo</p>
 <div class="box"><b>OMNIX Support</b><p style="color:#666;margin:7px 0">Hello! How can we help you?</p>
 <a id="supportWa" href="https://wa.me/923474573824" style="display:flex;justify-content:center;align-items:center;gap:8px;background:#25D366;color:#fff;padding:14px;border-radius:24px;text-decoration:none;font-weight:900"></a></div>
 <h2 class="title">💬 My Chats</h2><div id="chatList"></div></section>
@@ -188,6 +208,7 @@ video,iframe.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;backgr
 <div id="myProfile" style="display:none">
 <div class="profile"><img id="dp" class="dp"><h2 id="profileName"></h2><p id="profileId" style="font-weight:900;color:#ff6a00"></p>
 <div class="stats"><div><b id="myCount">0</b><br><small>My Products</small></div><div><b id="pcount">0</b><br><small>Products</small></div><div><b>4.9★</b><br><small>Rating</small></div></div>
+<button onclick="go('myproducts',document.getElementById('myProductsBtn'))" style="padding:13px 24px;border:0;border-radius:24px;background:#111827;color:#fff;font-weight:900;margin-bottom:10px">📦 My Products Dekho / Edit Karo</button><br>
 <button onclick="dpfile.click()" style="padding:11px 22px;border:0;border-radius:22px;background:#ff6a00;color:#fff;font-weight:900">📷 Upload DP</button>
 <input id="dpfile" type="file" accept="image/*" hidden onchange="setDP(this)"></div>
 <div class="box" id="ownerIdsBox" style="display:none"><h3>🔒 Sirf Owner Ke Liye: Team IDs</h3><div id="ownerIds" style="line-height:2;font-weight:700"></div></div>
@@ -237,15 +258,24 @@ video,iframe.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;backgr
 <input id="bname" placeholder="Your Name"><input id="bphone" placeholder="Mobile"><input id="baddr" placeholder="Address">
 <button onclick="confirmBuy()">✅ Confirm Order</button><button onclick="buyModal.style.display='none'" style="background:#eee;color:#111">Close</button></div></div>
 
-<div class="centerModal" id="chatModal"><div class="sheet2"><h2 id="chatTitle"></h2><p id="chatSub"></p><div class="chatBox" id="chatBox"></div>
-<div class="chatRow"><input id="chatText" placeholder="Message..." onkeydown="if(event.key=='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
+<div class="centerModal" id="chatModal"><div class="sheet2">
+<div class="chatHead"><img id="chatDp"><div><h2 id="chatTitle" style="font-size:18px"></h2><small>● Online • OMNIX SHOP Supplier</small><p id="chatSub" style="color:#666;font-size:13px"></p></div></div>
+<div class="chatBox" id="chatBox"></div>
+<div class="quickChat">
+<button onclick="quickSend('Assalam o Alaikum, ye product available hai?')">Available hai?</button>
+<button onclick="quickSend('Price kam ho sakti hai?')">Price kam?</button>
+<button onclick="quickSend('Delivery kitne din mein hogi?')">Delivery?</button>
+<button onclick="quickSend('Main 1 piece order karna chahta hoon')">1 piece order</button>
+</div>
+<div class="chatRow"><input id="chatText" placeholder="Supplier ko message likho..." onkeydown="if(event.key=='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
 <button onclick="closeChat()" style="background:#eee;color:#111">Close</button></div></div>
 
 <nav class="bottom">
 <button class="on" onclick="go('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5V21H3z"/></svg>Home</button>
 <button onclick="go('categories',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Categories</button>
-<button onclick="go('inbox',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Messenger</button>
+<button onclick="go('inbox',this)"><span class="chatBadge" id="chatBadge">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Messenger</button>
 <button onclick="go('cart',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>Cart</button>
+<button id="myProductsBtn" onclick="go('myproducts',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>My Products</button>
 <button onclick="go('profile',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>My OMNIX</button>
 </nav>
 
@@ -286,9 +316,9 @@ function shipChanged(){if(shipSelect.value!="custom"){newship.value=shipSelect.v
 let countries=[["🇵🇰","Pakistan","PKR"],["🇺🇸","USA","USD"],["🇪🇺","Europe","EUR"],["🇬🇧","UK","GBP"],["🇦🇪","UAE","AED"],["🇸🇦","Saudi Arabia","SAR"],["🇮🇳","India","INR"],["🇨🇳","China","CNY"]];
 function setCountry(cur){currency.value=cur;render();alert("Ab price "+cur+" mein dikhegi ✅")}
 const WA_SVG=`<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>`;
-const CHAT_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>`;
+const CHAT_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>`;
 const BUY_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>`;
-const WA_ICON=WA_SVG+"WhatsApp",CHAT_ICON=CHAT_SVG+"Chat",BUY_ICON=BUY_SVG+"Buy Now";
+const WA_ICON=WA_SVG+"WhatsApp",CHAT_ICON=CHAT_SVG+"Chat Now",BUY_ICON=BUY_SVG+"Buy Now";
 supportWa.innerHTML=WA_ICON;dChat.innerHTML=CHAT_ICON;dBuy.innerHTML=BUY_ICON;
 const TEAM=[{h:1984353246,id:"OMNIX-OWNER",name:"Mian Abdullah Gulzar"},{h:747661933,id:"OMNIX-001",name:"Team 1"},{h:242103308,id:"OMNIX-002",name:"Team 2"},{h:4031511979,id:"OMNIX-003",name:"Team 3"},{h:3525953354,id:"OMNIX-004",name:"Team 4"},{h:3020394729,id:"OMNIX-005",name:"Team 5"},{h:2514836104,id:"OMNIX-006",name:"Team 6"},{h:2009277479,id:"OMNIX-007",name:"Team 7"},{h:1503718854,id:"OMNIX-008",name:"Team 8"},{h:998160229,id:"OMNIX-009",name:"Team 9"},{h:742686381,id:"OMNIX-010",name:"Team 10"}];
 function codeHash(c){let s="OMNIX-SALT-"+c+"-OMNIX",h=7;for(let i=0;i<s.length;i++){h=((h*31)+s.charCodeAt(i))>>>0;h=((h<<5)-h)>>>0}return h}
@@ -326,7 +356,7 @@ function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function soldCount(p){let n=0;for(let ch of String(p.id||p.name))n+=ch.charCodeAt(0);return (n%180)+1}
 function loadingLayer(){return Array(6).fill('<div class="skeleton"><div class="skimg"></div><div class="skline"></div><div class="skline" style="width:60%"></div></div>').join("")}
 function card(p,i,edit){let imgs=p.imgs?.length?p.imgs:[p.img],num=(p.number||"923474573824").replace(/\D/g,"");
-return `<div class="card" onclick="openDetail(${i})"><img loading="lazy" class="pimg prodImg" data-i="${i}" data-pos="0" src="${imgs[0]}"><div class="in"><div class="pname">${esc(p.name)} ${p.video?"🎬":""}</div><p class="price">${money(p.price)}</p><div class="moq">MOQ: 1 piece</div><div class="ship">${shipText(p)}</div>${p.tax?`<div class="tax">🏛️ + 4% Govt Tax: ${money(taxAmt(p))}</div>`:""}<div class="tax"><b>Total: ${money(totalAmt(p))}</b></div><div class="verified"><b>✔ Verified</b><span>OMNIX SHOP</span></div><div class="sold">${soldCount(p)} sold • ⭐4.9 • ${ago(p.time)}</div><div class="btns"><a class="wa" onclick="event.stopPropagation();trackStat('waClicks')" href="https://wa.me/${num}?text=${encodeURIComponent('Order '+p.name+' Total '+money(totalAmt(p)))}">${WA_ICON}</a>${p.chat===false?"":`<button class="chatBtn" onclick="event.stopPropagation();openChat(${i})">${CHAT_ICON}</button>`}<button class="buy" onclick="event.stopPropagation();openBuy(${i})">${BUY_ICON}</button></div>${edit&&me&&p.sellerId==me.id?`<div class="btns"><button class="editBtn" onclick="event.stopPropagation();editProduct(${i})">✏️ Edit</button><button class="delBtn" onclick="event.stopPropagation();deleteProduct(${i})">🗑️ Delete</button></div>`:""}</div></div>`}
+return `<div class="card" onclick="openDetail(${i})"><div class="imgWrap"><img loading="lazy" class="pimg prodImg" data-i="${i}" data-pos="0" src="${imgs[0]}"><span class="hdBadge">HD</span>${p.video?'<span class="videoBadge">▶</span>':''}</div><div class="in"><div class="pname">${esc(p.name)}</div><p class="price">${money(p.price)}</p><div class="moq">MOQ: 1 piece</div><div class="ship">${shipText(p)}</div>${p.tax?`<div class="tax">🏛️ + 4% Govt Tax: ${money(taxAmt(p))}</div>`:""}<div class="tax"><b>Total: ${money(totalAmt(p))}</b></div><div class="verified"><b>✔ Verified</b><span>OMNIX SHOP</span></div><div class="sold">${soldCount(p)} sold • ⭐4.9 • ${ago(p.time)}</div><div class="btns"><a class="wa" onclick="event.stopPropagation();trackStat('waClicks')" href="https://wa.me/${num}?text=${encodeURIComponent('Order '+p.name+' Total '+money(totalAmt(p)))}">${WA_ICON}</a><button class="chatBtn" onclick="event.stopPropagation();openChat(${i})">${CHAT_ICON}</button><button class="buy" onclick="event.stopPropagation();openBuy(${i})">${BUY_ICON}</button></div>${edit&&me&&p.sellerId==me.id?`<div class="btns"><button class="editBtn" onclick="event.stopPropagation();editProduct(${i})">✏️ Edit</button><button class="delBtn" onclick="event.stopPropagation();deleteProduct(${i})">🗑️ Delete</button></div>`:""}</div></div>`}
 setInterval(()=>{if(document.hidden)return;document.querySelectorAll(".prodImg").forEach(img=>{let p=products[+img.dataset.i];if(!p)return;let a=p.imgs?.length?p.imgs:[p.img];if(a.length>1){img.dataset.pos=(+img.dataset.pos+1)%a.length;img.src=a[img.dataset.pos]}})},2800);
 function render(){
 localStorage.setItem("omnix_currency",currency.value);
@@ -335,7 +365,10 @@ let list=products.map((p,i)=>[p,i]).filter(x=>(filter=="All"||x[0].cat==filter)&
 if(!products.length&&!loaded){grid.innerHTML=grid2.innerHTML=grid3.innerHTML=gridAI.innerHTML=gridMaker.innerHTML=loadingLayer()}
 else{
 grid.innerHTML=grid2.innerHTML=gridMaker.innerHTML=list.length?list.map(x=>card(x[0],x[1],0)).join(""):'<div class="empty">Products load ho rahi hain...</div>';
-grid3.innerHTML=list.length?list.map(x=>card(x[0],x[1],1)).join(""):'<div class="empty">Products load ho rahi hain...</div>';
+if(!me){grid3.innerHTML='<div class="empty">🔐 Pehle My OMNIX mein login karo, phir tumhari products yahan aayengi</div>';myProductsInfo.innerText="Login karo, sirf tumhari products yahan show hongi"}
+else{let mine=products.map((p,i)=>[p,i]).filter(x=>x[0].sellerId==me.id);
+myProductsInfo.innerText="Sirf tumhari "+mine.length+" products yahan hain. Edit karne ke liye Edit dabao.";
+grid3.innerHTML=mine.length?mine.map(x=>card(x[0],x[1],1)).join(""):'<div class="empty">Tumhari koi product nahi hai. My OMNIX se List Product karo</div>'}
 let wordsAI=aiQuery.split(/\s+/).filter(w=>w.length>2&&!["chahiye","wala","wali","mujhe","product"].includes(w));
 let aiList=products.map((p,i)=>[p,i]).filter(x=>!wordsAI.length||wordsAI.some(w=>x[0].name.toLowerCase().includes(w)||x[0].cat.toLowerCase().includes(w)));
 aiTitle.innerText=aiQuery?`AI Results: "${aiQuery}" (${aiList.length})`:"AI Results";
@@ -344,21 +377,23 @@ gridAI.innerHTML=aiList.length?aiList.map(x=>card(x[0],x[1],0)).join(""):'<div c
 reels.innerHTML=products.length?products.slice(0,20).map(p=>`<div class="reel" onclick="openDetail(${products.indexOf(p)})"><img loading="lazy" src="${(p.imgs||[p.img])[0]}"><span class="play">▶</span><div>${esc(p.name)}<br>${money(p.price)}</div></div>`).join(""):deals.map(f=>`<div class="reel"><img src="${f[1]}"><span class="play">▶</span><div>${f[0]}</div></div>`).join("");
 pcount.innerText=products.length;if(me)myCount.innerText=products.filter(p=>p.sellerId==me.id).length;
 let sellerHTML=`<div class="seller"><img src="${profiles['OMNIX-OWNER']?.dp||''}"><div><b>OMNIX SHOP</b> <b style="background:#e8f5ff;color:#1677ff;padding:2px 6px;border-radius:4px;font-size:11px">✔ Verified</b><br><small style="color:#666">All Products • All Pakistan Delivery</small></div><button class="goBtn">Dekho ›</button></div>`;
-sellerList.innerHTML=sellerHTML;makerList.innerHTML=sellerHTML;
+makerList.innerHTML=sellerHTML;
 countryList.innerHTML=countries.map(x=>`<div class="country" onclick="setCountry('${x[2]}')"><span style="font-size:28px">${x[0]}</span><div>${x[1]}<br><small>${x[2]} mein price</small></div>${currency.value==x[2]?'<span class="tick">✔</span>':""}</div>`).join("");
 }
-function go(id,el){document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on");document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("on"));el?.classList.add("on");document.querySelector(".search").style.display=id=="home"?"flex":"none";if(id=="home")goTab("home",document.querySelector('[data-tab="home"]'));scrollTo(0,0);render();if(id=="profile"&&me)loadStats()}
+function go(id,el){
+if(id=="myproducts"&&!me){alert("Pehle My OMNIX mein login karo");id="profile"}
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on");document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("on"));el?.classList.add("on");document.querySelector(".search").style.display=id=="home"?"flex":"none";if(id=="home")goTab("home",document.querySelector('[data-tab="home"]'));scrollTo(0,0);render();loadChatList();if(id=="profile"&&me)loadStats()}
 function videoHTML(url){if(!url)return"";let m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]+)/);if(m)return `<iframe class="vid" src="https://www.youtube.com/embed/${m[1]}" allowfullscreen></iframe>`;return `<video controls src="${esc(url)}"></video>`}
-function openDetail(i){trackStat("productViews");let p=products[i],a=p.imgs?.length?p.imgs:[p.img];gallery.innerHTML=a.map(s=>`<img src="${s}">`).join("");galleryCount.innerText="1 / "+a.length+" HD Photos - slide karo";dName.innerText=p.name;dPrice.innerText=money(p.price);dShip.innerText=shipText(p);dVideo.innerHTML=videoHTML(p.video);dSold.innerText=soldCount(p)+" sold • ⭐4.9";
-dInfo.innerHTML=`<b>Category:</b> ${p.cat}<br><b>Price:</b> ${money(p.price)}<br><b>Shipping:</b> ${shipText(p)}<br>${p.tax?`<b>4% Government Tax:</b> ${money(taxAmt(p))}<br>`:""}<b>Total Price:</b> ${money(totalAmt(p))}<br><b>Seller:</b> OMNIX SHOP<br><b>Listed:</b> ${ago(p.time)}<br><b>Delivery:</b> All Pakistan`;
-dWa.innerHTML=WA_ICON;dWa.href="https://wa.me/"+(p.number||"923474573824").replace(/\D/g,"")+"?text="+encodeURIComponent("Order "+p.name+" Total "+money(totalAmt(p)));dChat.style.display=p.chat===false?"none":"flex";dChat.onclick=()=>{detailModal.style.display="none";openChat(i)};dBuy.onclick=()=>{detailModal.style.display="none";openBuy(i)};detailModal.style.display="block";detailModal.scrollTop=0}
-function editProduct(i){let p=products[i];if(p.sellerId!=me?.id)return alert("Ye tumhara nahi");editingId=p.id;editingImgs=[...(p.imgs||[p.img])];tempImgs=[];newp.value=p.name;listcat.value=p.cat;listcurrency.value="PKR";newprice.value=Math.round(p.price);shipcurrency.value="PKR";newship.value=Math.round(p.shipping||0);shipNote.value=p.shipNote||"All Pakistan Shipping";shipSelect.value=(p.shipping==300)?"300":(p.shipping?"custom":"0");newtax.checked=!!p.tax;newvideo.value=p.video||"";newchat.checked=p.chat!==false;pthumbs.innerHTML=editingImgs.map(s=>`<img src="${s}">`).join("");listTitle.innerText="✏️ Edit";listBtn.innerText="Update";cancelEditBtn.style.display="block";go("profile",document.querySelectorAll(".bottom button")[4])}
+function openDetail(i){trackStat("productViews");let p=products[i],a=p.imgs?.length?p.imgs:[p.img];gallery.innerHTML=a.map(s=>`<img src="${s}">`).join("");galleryCount.innerText="HD • 1 / "+a.length+" Photos - slide karo";dName.innerText=p.name;dPrice.innerText=money(p.price);dShip.innerText=shipText(p);dVideo.innerHTML=videoHTML(p.video);dSold.innerText=soldCount(p)+" sold • ⭐4.9";
+dInfo.innerHTML=`<b>Category:</b> ${p.cat}<br><b>Price:</b> ${money(p.price)}<br><b>Shipping:</b> ${shipText(p)}<br>${p.tax?`<b>4% Government Tax:</b> ${money(taxAmt(p))}<br>`:""}<b>Total Price:</b> ${money(totalAmt(p))}<br><b>Seller:</b> OMNIX SHOP ✔ Verified<br><b>Listed:</b> ${ago(p.time)}<br><b>Delivery:</b> All Pakistan`;
+dWa.innerHTML=WA_ICON;dWa.href="https://wa.me/"+(p.number||"923474573824").replace(/\D/g,"")+"?text="+encodeURIComponent("Order "+p.name+" Total "+money(totalAmt(p)));dChat.style.display="flex";dChat.onclick=()=>{detailModal.style.display="none";openChat(i)};dBuy.onclick=()=>{detailModal.style.display="none";openBuy(i)};detailModal.style.display="block";detailModal.scrollTop=0}
+function editProduct(i){let p=products[i];if(p.sellerId!=me?.id)return alert("Ye tumhara nahi");editingId=p.id;editingImgs=[...(p.imgs||[p.img])];tempImgs=[];newp.value=p.name;listcat.value=p.cat;listcurrency.value="PKR";newprice.value=Math.round(p.price);shipcurrency.value="PKR";newship.value=Math.round(p.shipping||0);shipNote.value=p.shipNote||"All Pakistan Shipping";shipSelect.value=(p.shipping==300)?"300":(p.shipping?"custom":"0");newtax.checked=!!p.tax;newvideo.value=p.video||"";newchat.checked=p.chat!==false;pthumbs.innerHTML=editingImgs.map(s=>`<img src="${s}">`).join("");listTitle.innerText="✏️ Edit Product";listBtn.innerText="✅ Update Product";cancelEditBtn.style.display="block";go("profile",document.querySelectorAll(".bottom button")[5]);setTimeout(()=>listBox.scrollIntoView({behavior:"smooth"}),100)}
 function cancelEdit(){editingId=null;editingImgs=tempImgs=[];newp.value=newprice.value=newvideo.value="";newship.value=300;shipSelect.value="300";shipNote.value="All Pakistan Shipping";newtax.checked=true;pthumbs.innerHTML="";listTitle.innerText="➕ List Product";listBtn.innerText="➕ List Product";cancelEditBtn.style.display="none"}
 async function deleteProduct(i){if(products[i].sellerId!=me?.id)return;if(confirm("Delete?")){await db.collection("products").doc(products[i].id).delete();alert("Deleted ✅")}}
 function openBuy(i){buyItem=products[i];buyInfo.innerHTML=esc(buyItem.name)+"<br>Price: "+money(buyItem.price)+"<br>"+shipText(buyItem)+(buyItem.tax?"<br>4% Govt Tax: "+money(taxAmt(buyItem)):"")+"<br><b>Total: "+money(totalAmt(buyItem))+"</b>";buyModal.style.display="flex"}
 function confirmBuy(){if(!bname.value||!bphone.value||!baddr.value)return alert("Sab likho");trackStat("orders");open("https://wa.me/"+(buyItem.number||"923474573824").replace(/\D/g,"")+"?text="+encodeURIComponent(`ORDER\n${buyItem.name}\nPrice: ${money(buyItem.price)}\nShipping: ${shipText(buyItem)}\n${buyItem.tax?"4% Govt Tax: "+money(taxAmt(buyItem))+"\n":""}Total: ${money(totalAmt(buyItem))}\n${bname.value}\n${bphone.value}\n${baddr.value}`))}
 async function openMyProfile(){
-loginBox.style.display="none";myProfile.style.display="block";profileId.innerText="ID: "+me.id;
+loginBox.style.display="none";myProfile.style.display="block";myProductsBtn.style.display="block";profileId.innerText="ID: "+me.id;
 if(me.id=="OMNIX-OWNER"){ownerIdsBox.style.display="block";ownerIds.innerHTML=TEAM.map(t=>`${esc(profiles[t.id]?.name||t.name)} — <span style="color:#ff6a00">${t.id}</span> — Products: ${products.filter(p=>p.sellerId==t.id).length}`).join("<br>")}
 else ownerIdsBox.style.display="none";
 let p=profiles[me.id]||{};try{let d=await db.collection("profiles").doc(me.id).get();if(d.exists)p=d.data()}catch(e){}
@@ -372,25 +407,46 @@ loginCode.value="";
 localStorage.setItem("omnix_login_id",me.id);
 openMyProfile();
 }
-function logout(){me=null;localStorage.removeItem("omnix_login_id");ownerIdsBox.style.display="none";loginBox.style.display="block";myProfile.style.display="none";go("home",document.querySelector(".bottom button"))}
+function logout(){me=null;localStorage.removeItem("omnix_login_id");myProductsBtn.style.display="none";ownerIdsBox.style.display="none";loginBox.style.display="block";myProfile.style.display="none";go("home",document.querySelector(".bottom button"));loadChatList()}
 function setDP(i){let img=new Image();img.onload=()=>{let c=document.createElement("canvas");c.width=c.height=600;c.getContext("2d").drawImage(img,0,0,600,600);myDp=c.toDataURL("image/jpeg",.85);dp.src=myDp;alert("HD DP ready")};img.src=URL.createObjectURL(i.files[0])}
 async function saveProfile(s){let n=myNumber.value.replace(/\D/g,"");if(n[0]=="0")n="92"+n.slice(1);await db.collection("profiles").doc(me.id).set({name:myName.value||me.name,number:n,dp:myDp,id:me.id},{merge:true});if(s)alert("Saved")}
 function previewPics(input){if(input.files.length>8)return alert("Max 8");pthumbs.innerHTML="HD Loading...";tempImgs=[];let f=[...input.files],done=0;f.forEach((file,i)=>{let img=new Image();img.onload=()=>{let c=document.createElement("canvas");c.width=c.height=1200;let x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,1200,1200);let s=Math.max(1200/img.width,1200/img.height),w=img.width*s,h=img.height*s;x.imageSmoothingQuality="high";x.drawImage(img,(1200-w)/2,(1200-h)/2,w,h);let q=.87,small=c.toDataURL("image/jpeg",q);while(small.length>115000&&q>.45){q-=.08;small=c.toDataURL("image/jpeg",q)}tempImgs[i]=small;if(++done==f.length)pthumbs.innerHTML=tempImgs.map(v=>`<img src="${v}">`).join("")+`<p style="width:100%;font-weight:900;color:green">HD ${Math.round(tempImgs.join("").length/1024)} KB ✅</p>`};img.src=URL.createObjectURL(file)})}
-async function listProduct(){if(!navigator.onLine)return alert("Offline ho");if(!me)return alert("Login karo");let imgs=tempImgs.filter(Boolean).length?tempImgs.filter(Boolean):editingImgs;if(!newp.value||!newprice.value||!imgs.length)return alert("Name, price, photos lazmi");if(JSON.stringify(imgs).length>9e5)return alert("Photos bari hain");listBtn.disabled=true;listBtn.innerText="Listing...";try{await saveProfile();let d={name:newp.value,price:+newprice.value/rates[listcurrency.value],shipping:+(newship.value||0)/rates[shipcurrency.value],shipNote:shipNote.value,tax:newtax.checked,video:newvideo.value.trim(),chat:newchat.checked,cat:listcat.value,img:imgs[0],imgs,seller:"OMNIX SHOP",number:myNumber.value.replace(/\D/g,"")};if(editingId)await db.collection("products").doc(editingId).update(d);else await db.collection("products").add({...d,time:Date.now(),sellerId:me.id});alert("Listed ✅");cancelEdit();go("myproducts")}catch(e){alert(e.message)}listBtn.disabled=false;listBtn.innerText="➕ List Product"}
+async function listProduct(){if(!navigator.onLine)return alert("Offline ho");if(!me)return alert("Login karo");let imgs=tempImgs.filter(Boolean).length?tempImgs.filter(Boolean):editingImgs;if(!newp.value||!newprice.value||!imgs.length)return alert("Name, price, photos lazmi");if(JSON.stringify(imgs).length>9e5)return alert("Photos bari hain");listBtn.disabled=true;listBtn.innerText="Listing...";try{await saveProfile();let d={name:newp.value,price:+newprice.value/rates[listcurrency.value],shipping:+(newship.value||0)/rates[shipcurrency.value],shipNote:shipNote.value,tax:newtax.checked,video:newvideo.value.trim(),chat:newchat.checked,cat:listcat.value,img:imgs[0],imgs,seller:"OMNIX SHOP",number:myNumber.value.replace(/\D/g,"")};if(editingId){await db.collection("products").doc(editingId).update(d);alert("Product Edit ho gayi ✅")}else{await db.collection("products").add({...d,time:Date.now(),sellerId:me.id});alert("Listed ✅")}cancelEdit();go("myproducts",myProductsBtn)}catch(e){alert(e.message)}listBtn.disabled=false;listBtn.innerText="➕ List Product"}
+/* ===== Website Chat, Alibaba jaisi, WhatsApp ke baghair ===== */
 let chatProduct,chatId,chatUnsub,allChats=[],buyerId=localStorage.getItem("omnix_buyer_id")||"BUYER-"+Math.random().toString(36).slice(2,9).toUpperCase();localStorage.setItem("omnix_buyer_id",buyerId);
 function myChatId(){return me?me.id:buyerId}
-function openChat(i){chatProduct=products[i];if(me?.id==chatProduct.sellerId)return alert("Tumhara product hai");chatId=[myChatId(),chatProduct.sellerId,chatProduct.id].sort().join("_");startChat(chatProduct.name,"OMNIX SHOP")}
-function startChat(t,s){chatTitle.innerText="💬 "+t;chatSub.innerText=s;chatModal.style.display="flex";chatUnsub?.();chatUnsub=db.collection("chats").where("chatId","==",chatId).onSnapshot(sn=>{let m=sn.docs.map(d=>d.data()).sort((a,b)=>a.time-b.time);chatBox.innerHTML=m.map(x=>`<div class="msg ${x.sender==myChatId()?'me':'other'}"><b>${esc(x.senderName)}</b><br>${esc(x.text)}</div>`).join("")||"Message likho";chatBox.scrollTop=1e9},()=>{})}
-async function sendChat(){if(!chatText.value.trim())return;let t=chatText.value;chatText.value="";await db.collection("chats").add({chatId,productId:chatProduct.id,productName:chatProduct.name,sellerId:chatProduct.sellerId,buyerId,sender:myChatId(),senderName:me?"OMNIX SHOP":"Customer",text:t,time:Date.now()})}
-function closeChat(){chatModal.style.display="none";chatUnsub?.()}
-function openChatFromList(i){let m=window._g[i];chatId=m.chatId;chatProduct=products.find(p=>p.id==m.productId)||{id:m.productId,name:m.productName,sellerId:m.sellerId};startChat(m.productName,"OMNIX SHOP")}
-function loadChatList(){let g={};allChats.filter(m=>[m.sender,m.sellerId,m.buyerId].includes(myChatId())).forEach(m=>{if(!g[m.chatId]||m.time>g[m.chatId].time)g[m.chatId]=m});window._g=Object.values(g).sort((a,b)=>b.time-a.time);chatList.innerHTML=window._g.map((m,i)=>`<div class="chatItem" onclick="openChatFromList(${i})"><b>💬 ${esc(m.productName)}</b><br>${esc(m.text)}</div>`).join("")||'<div class="empty">No chat</div>'}
+function openChat(i){chatProduct=products[i];if(me&&me.id==chatProduct.sellerId)return alert("Ye tumhari apni product hai, customer ki chat Messenger mein aayegi");
+chatId=[buyerId,chatProduct.sellerId,chatProduct.id].sort().join("_");
+if(me)chatId=[me.id,chatProduct.sellerId,chatProduct.id].sort().join("_");
+startChat(chatProduct)}
+function startChat(p){chatTitle.innerText="OMNIX SHOP";chatSub.innerText=p.name+" • "+money(p.price);chatDp.src=profiles[p.sellerId]?.dp||(p.imgs||[p.img])[0];
+chatModal.style.display="flex";chatUnsub?.();
+chatUnsub=db.collection("chats").where("chatId","==",chatId).onSnapshot(sn=>{
+let m=sn.docs.map(d=>d.data()).sort((a,b)=>a.time-b.time);
+chatBox.innerHTML=m.length?m.map(x=>`<div class="msg ${x.sender==myChatId()?'me':'other'}"><b>${esc(x.senderName)}</b><br>${esc(x.text)}<small>${ago(x.time)}</small></div>`).join(""):'<div class="msg other"><b>OMNIX SHOP</b><br>Assalam o Alaikum! Is product ke baray mein poochna hai to message likho, hum yahin jawab dein ge.</div>';
+chatBox.scrollTop=1e9},e=>alert("Chat nahi khuli: "+e.message))}
+async function sendChatText(t){if(!t.trim())return;
+await db.collection("chats").add({chatId,productId:chatProduct.id,productName:chatProduct.name,productImg:(chatProduct.imgs||[chatProduct.img])[0],sellerId:chatProduct.sellerId,buyerId:me&&me.id==chatProduct.sellerId?chatProduct.buyerId||buyerId:buyerId,sender:myChatId(),senderName:me?"OMNIX SHOP":"Customer",text:t,time:Date.now()})}
+async function sendChat(){let t=chatText.value;chatText.value="";await sendChatText(t)}
+function quickSend(t){sendChatText(t)}
+function closeChat(){chatModal.style.display="none";chatUnsub?.();loadChatList()}
+function openChatFromList(i){let m=window._g[i];chatId=m.chatId;
+chatProduct=products.find(p=>p.id==m.productId)||{id:m.productId,name:m.productName,price:0,sellerId:m.sellerId,img:m.productImg,buyerId:m.buyerId};
+startChat(chatProduct)}
+function loadChatList(){
+let mine=allChats.filter(m=>me?(m.sellerId==me.id||m.sender==me.id):(m.buyerId==buyerId||m.sender==buyerId));
+let g={};mine.forEach(m=>{if(!g[m.chatId]||m.time>g[m.chatId].time)g[m.chatId]=m});
+window._g=Object.values(g).sort((a,b)=>b.time-a.time);
+chatList.innerHTML=window._g.length?window._g.map((m,i)=>`<div class="chatItem" onclick="openChatFromList(${i})"><img src="${m.productImg||''}"><div><b>💬 ${esc(m.productName)}</b><br>${esc(m.text)}<br><small>${ago(m.time)}</small></div></div>`).join(""):'<div class="empty">Abhi koi chat nahi hai.<br>Product par <b>Chat Now</b> dabao, supplier se yahin baat hogi</div>';
+let unread=window._g.filter(m=>m.sender!=myChatId()).length;
+chatBadge.innerText=unread;chatBadge.style.display=unread?"flex":"none";
+}
 db.collection("chats").onSnapshot(s=>{allChats=s.docs.map(d=>d.data());loadChatList()},()=>{});
 db.collection("profiles").onSnapshot(s=>{let fresh={};s.docs.forEach(d=>fresh[d.id]=d.data());if(Object.keys(fresh).length)profiles=fresh;saveCache();render()},()=>{render()});
 db.collection("products").orderBy("time","desc").onSnapshot(s=>{loaded=true;let fresh=s.docs.map(d=>({id:d.id,...d.data()}));if(fresh.length){products=fresh;saveCache()}render()},()=>{loaded=true;updateOnline();render()});
 if(localStorage.omnix_lang){lang.value=localStorage.omnix_lang;changeLang()}
 if(localStorage.omnix_currency)currency.value=localStorage.omnix_currency;
-render();
+render();loadChatList();
 let savedId=localStorage.getItem("omnix_login_id");
 if(savedId){me=TEAM.find(t=>t.id==savedId);if(me)openMyProfile()}
 </script></body></html>
